@@ -1,0 +1,13 @@
+{
+ "paquete": "paquete_autor_v1",
+ "certificacion": "NO_CERTIFICADA",
+ "fecha_utc": "2026-11-08T21:55:24+00:00",
+ "archivos": {
+  "INSTRUCCIONES_AUTOR_INDEPENDIENTE_V21.md": "21c50632e710baa2d191cbfa05dc3a6cdf4c8232ea0271d772482db33dd38e44",
+  "cobertura_requerida.json": "35572af89e7d8e92e00cbe14bc1a02b88fe4b3b06a10b4b52079296565e92121",
+  "esquema_los_betos.mschema.txt": "b8a01275891c7ad6e3be49ee37953afa84539bad9117c46caac916752126a219",
+  "plantilla_caso.json": "80852bd35fb9b51419dd6c64b921a9839b9357d973bcfbf91698b8a7f3780b9e",
+  "vocabulario_contrato.json": "09c93d0e24a8c5bb2437b9df641c78e52cc672a7b66567a504fd3a8b45cfe7fb"
+ },
+ "contiene_sql_de_casos_anteriores": false
+}

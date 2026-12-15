@@ -1,0 +1,38 @@
+{
+  "project": "XiYanSQL Los Betos",
+  "candidate": "v1.8.2 scope-first (NO entrenar)",
+  "source_dataset": "v1.8.1_quality_patch",
+  "source_size": 400,
+  "distribution": {
+    "sales": 127,
+    "purchases": 77,
+    "accounting": 86,
+    "inventory": 46,
+    "cross_domain": 64
+  },
+  "accounting_total": 86,
+  "accounting_original": 19,
+  "accounting_temporal": 55,
+  "accounting_structural_uncertified": 12,
+  "distinct_accounting_original_families": 19,
+  "accounting_metrics": {
+    "total_debit": 63,
+    "total_credit": 63,
+    "journal_entry_count": 12,
+    "sales_linked_entry_count": 5,
+    "purchase_linked_entry_count": 5
+  },
+  "contains_explicit_saldo_cuenta_metric": false,
+  "mentions_dish_or_supply_sql": 77,
+  "historical_validation_total": 7,
+  "historical_validation_accounting": 1,
+  "historical_validation_included_in_training": false,
+  "test_frozen_used": false,
+  "semantic_postgresql_validation_done": false,
+  "original_gold_semantic_status": "Historically verified per original v1.7 manifest, not independently reverified",
+  "temporal_semantic_status": "Historically date variants execution checked; not independently semantically reviewed",
+  "structural_semantic_status": "Metamorphic derivation checked; no conclusive business certification",
+  "training_recommendation": "DO NOT TRAIN: need official accounting scope & new independent validation for balance query",
+  "sha256_accounting_86": "f63c22d5ec132b2e6961807d54514834dc7d56f84e88cf15fe4c2317599a6aef",
+  "sha256_base_temporal_74": "a1e109e7427b8cef2fe3b7b19c1ce3710ed831c9a7627ea6742979d1ec3c1e97"
+}

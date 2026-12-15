@@ -1,0 +1,204 @@
+[
+  {
+    "id": "LB-GOLD-0019",
+    "clasificacion": "REFERENCIA_TECNICA_INEVITABLE",
+    "justificacion": "Fórmula idéntica a la definición del catálogo de condiciones (payment_difference_nonzero); cambiarla rompería la trazabilidad con la fuente de confianza.",
+    "sha256_evidencia_original": "f5c00303588d7012944c5a33a805dc712768c06c1c2173a9e0bb0ca31814b88f",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0019",
+      "LB-GOLD-0019-TMP-202512",
+      "LB-GOLD-0019-TMP-202601"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA"
+  },
+  {
+    "id": "LB-GOLD-0028",
+    "clasificacion": "REFERENCIA_TECNICA_INEVITABLE",
+    "justificacion": "Igual que 0019 para compras.",
+    "sha256_evidencia_original": "c3a5f239a3c6ed9aeb790dee2ed8b3a7f28bb3752feeca96e36edf44aa32613f",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0028",
+      "LB-GOLD-0028-TMP-202511",
+      "LB-GOLD-0028-TMP-202601"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA"
+  },
+  {
+    "id": "LB-GOLD-0005",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "La distinción es semántica, pero 'Use COUNT(DISTINCT ...)' dicta la implementación.",
+    "sha256_evidencia_original": "2ffbdcfbe090134e36d4a4039d801f2f80bf580e300a1ab086c20c83374d17c3",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0005",
+      "LB-GOLD-0005-TMP-202503",
+      "LB-GOLD-0005-TMP-202508",
+      "LB-GOLD-0005-TMP-202602"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "The invoiced amount is stored in sales_invoice.total_amount. Journal entries related to a sales invoice use journal_entry.sales_invoice_id. Debit and credit amounts are stored in journal_entry_detail.debit and journal_entry_detail.credit. Report how many distinct journal entries are linked to each invoice, so that an invoice without accounting entries can be told apart from an entry whose debit and credit totals are zero.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  },
+  {
+    "id": "LB-GOLD-0049",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "Igual que 0005 para compras.",
+    "sha256_evidencia_original": "1b01e0457c3d8ffdb56b0564d0415c2a9e6f3791ed1e225638b1dc5f865e99be",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0049",
+      "LB-GOLD-0049-TMP-202505",
+      "LB-GOLD-0049-TMP-202601"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "The invoiced purchase amount is purchase_invoice.total_amount. Journal entries related to a purchase invoice use journal_entry.purchase_invoice_id. Debit and credit amounts are stored in journal_entry_detail. Report how many distinct journal entries are linked to each purchase invoice, so that an invoice without accounting entries can be told apart from an entry whose totals are zero. Keep purchase invoices even when no related journal entry exists.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  },
+  {
+    "id": "LB-GOLD-0056",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "'Group by dish' repite la dimensión del contrato con vocabulario SQL.",
+    "sha256_evidencia_original": "d994e558697998caabde0f1e3cfad76994de1bb31a327720d284d3715d163620",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0056",
+      "LB-GOLD-0056-TMP-202501",
+      "LB-GOLD-0056-TMP-202508",
+      "LB-GOLD-0056-TMP-202510",
+      "LB-GOLD-0056-TMP-202603",
+      "LB-GOLD-0056-TMP-202605",
+      "LB-GOLD-0056-TMP-202607"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "Historical unit price is order_item.unit_price, averaged per dish over the orders of the requested period.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  },
+  {
+    "id": "LB-GOLD-0061",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "'Sum payments with COALESCE' dicta la implementación del cero.",
+    "sha256_evidencia_original": "0b097c3731f9c0b56ce551baef8fbec0c4defce9c70a726f0de8d1b18d97a5bb",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0061",
+      "LB-GOLD-0061-TMP-202501",
+      "LB-GOLD-0061-TMP-202502",
+      "LB-GOLD-0061-TMP-202505",
+      "LB-GOLD-0061-TMP-202509",
+      "LB-GOLD-0061-TMP-202606"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "Keep invoices even without payments; an invoice without payments reports 0 paid and 0 payments.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  },
+  {
+    "id": "LB-GOLD-0073",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "Igual que 0061 para compras.",
+    "sha256_evidencia_original": "abbc0cf8ba1c091f1170321a8f6af21a7dde5dfd5db47d9eae4381dd8c6f1496",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0073"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "Keep purchase invoices even without payments; an invoice without payments reports 0 paid and 0 payments.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  },
+  {
+    "id": "LB-GOLD-0062",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "'LEFT JOIN and COUNT()=0' dicta el patrón de anti-join.",
+    "sha256_evidencia_original": "b3b56d3c5709f595194bdf6ae38e6e259e684d99aacc13b32d77be0544052aec",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0062",
+      "LB-GOLD-0062-TMP-202502",
+      "LB-GOLD-0062-TMP-202508",
+      "LB-GOLD-0062-TMP-202509",
+      "LB-GOLD-0062-TMP-202604",
+      "LB-GOLD-0062-TMP-202607"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "An invoice is unpaid when no sales_payment row references it.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  },
+  {
+    "id": "LB-GOLD-0074",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "Igual que 0062 para compras.",
+    "sha256_evidencia_original": "66a4ead7a70d725fbcee6198606c1228a5db1e93f09837b7f49cbb5284874fea",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0074"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "A purchase invoice is unpaid when no purchase_payment row references it.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  },
+  {
+    "id": "LB-GOLD-0096",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "Igual patrón para cuentas.",
+    "sha256_evidencia_original": "09786ee93665c3574092dd0da7fba808e6e0f454faec190d259768a5866b8af8",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0096"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "An account has no movements when no journal_entry_detail row references it.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  },
+  {
+    "id": "LB-GOLD-0107",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "'then join ... and COALESCE missing sides' dicta la estructura; la agregación independiente es funcional.",
+    "sha256_evidencia_original": "af82d8cd1fa8183ed33ba6041c70dcd52207af6c7dcfa3ee2ae40b27c5e9ca29",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0107"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "Sales and purchase payments are totalled separately per payment type to avoid mixing their rows; a payment type with movements on only one side reports 0 for the other side.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  },
+  {
+    "id": "LB-GOLD-0108",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "'COALESCE missing invoice payments to zero' dicta la implementación; la preagregación por factura y la regla de período son restricciones semánticas.",
+    "sha256_evidencia_original": "1d60db3718e29d9da6fbd2102a2e0381ddfc3ff489209443b69fc9333f4e9c53",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0108",
+      "LB-GOLD-0108-TMP-202505",
+      "LB-GOLD-0108-TMP-202508",
+      "LB-GOLD-0108-TMP-202509",
+      "LB-GOLD-0108-TMP-202603",
+      "LB-GOLD-0108-TMP-202610",
+      "LB-GOLD-0108-TMP-202504"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "Payments are totalled per invoice first so that invoice amounts are not repeated for each payment; invoices without payments contribute 0 paid. For invoices issued in the requested period, include only payments on those invoices whose paid_at is also inside the requested period.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  },
+  {
+    "id": "LB-GOLD-0109",
+    "clasificacion": "PISTA_ARTIFICIAL",
+    "justificacion": "Igual que 0108 para compras.",
+    "sha256_evidencia_original": "1c93185482bbb4d10ef4e31bdbcbee486202c20a20340ce88d991717b3d0bf3b",
+    "veredicto_auditor_original": "RECHAZAR_O_REESCRIBIR",
+    "registros_staging_afectados": [
+      "LB-GOLD-0109",
+      "LB-GOLD-0109-TMP-202508",
+      "LB-GOLD-0109-TMP-202512",
+      "LB-GOLD-0109-TMP-202605",
+      "LB-GOLD-0109-TMP-202610",
+      "LB-GOLD-0109-TMP-202511",
+      "LB-GOLD-0109-TMP-202505"
+    ],
+    "estado": "PROPUESTA_NO_APLICADA",
+    "redaccion_alternativa": "Purchase payments are totalled per purchase invoice first so that invoice amounts are not repeated for each payment; invoices without payments contribute 0 paid. For invoices issued in the requested period, include only payments on those invoices whose paid_at is also inside the requested period.",
+    "veredicto_auditor_alternativa": "ACEPTABLE"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "fecha_utc": "2026-11-08T03:22:08+00:00",
+  "reejecucion_equivalencias": false,
+  "motivo": "informes completos (0 escenarios no cargables) y hashes de entrada y de ficheros protegidos coinciden",
+  "informes_completos_y_vigentes": true,
+  "hash_protegidos_coinciden": {
+    "data/candidates/dev_v2_pilot/certification_ledger.jsonl": true,
+    "data/candidates/dev_v2_pilot/pilot_20.jsonl": true,
+    "data/candidates/dev_v2_pilot/pilot_20_fixtures.json": true,
+    "src/benchmarks/dev_v2_pilot/cases_phase5.py": true
+  },
+  "hash_entrada_coincide": true,
+  "escenarios": {
+    "total": 63,
+    "comparados": 63,
+    "no_cargables": 0,
+    "iguales_en_columnas_comunes": 63,
+    "errores_sql_ia": 0
+  },
+  "aprobaciones_registradas": 0,
+  "reconocimientos_registrados": 0,
+  "revisiones_humanas_en_reviews": [
+    "import_20261107T163522Z.json",
+    "import_20261107T163610Z.json"
+  ],
+  "sha256": {
+    "data/candidates/dev_v2_pilot/pilot_20.jsonl": "c83b5350930d2a1811904a9a701e83fb361eba8bfc5e672e1d8e9e5094b6e197",
+    "data/candidates/dev_v2_pilot/pilot_20_fixtures.json": "ea9f90041a713006c5d1c1f4742863ac8b8615adbd12de3fd4b2774989f99343",
+    "data/candidates/dev_v2_pilot/certification_ledger.jsonl": "f77b61410b5cf573c8615ca7a78dd71593748168c110d2e1aa932966e7e1bbb8",
+    "src/benchmarks/dev_v2_pilot/cases_phase5.py": "00d2b1c5bd9519d5e246db7d4d390b5b913cce38804bfde60e9b3dcd98e64f76",
+    "configs/business_approvals_v2.0.json": "9fc2f45a0b7fc0d67e5c857b83e848af91d7b87ebf91c503736a58fff8870b47",
+    "configs/training_gate_v20_acknowledgements.yaml": "d55e2e8cfca58e79b43fa3b780aadea16954cf2c138ab21574bcbbc437ff50a5",
+    "configs/qlora_v20_grid.yaml": "d6e09928397d786cba8811f47cb88c16bb49258d8349d1b84498095b471c0d58",
+    "configs/g7_memory_policy_v2.yaml": "ce30ff1fe564da02c51a03ca55eb823822ec0f2e00710c90b1b0e69e782ffa57",
+    "src/training/full_training_guard.py": "b679a788095355a0f859007181a9063a8d0647f38a8612ad526dc23758c65d47",
+    "data/contract_parity/production_example_TEMPLATE.json": "61b6616887b0343d0e71ab8805c2e64abed5c3a8eb49dc51420c066dbb45d5e2",
+    "audits/review_ia/comparacion_ia_piloto20_20261108T025634Z.json": "5fcac43cc095c94564dcb679ca12ff42e8ec9b45354e2f695a51af21745c0d10",
+    "audits/review_ia/genericos_normalizados_ia_piloto20_20261108T025710Z.json": "223563f1c8165ad112aa7244dd6a67eff2570745558e91571999ed1fc1a4bb0e",
+    "data/candidates/dev_v2_pilot/reviews_ia/revision_ia_piloto20.jsonl": "74bcd884cb2ac99f1f3e4d385fb38655aa5619a007441de24cf19cc943f6ac6f"
+  }
+}

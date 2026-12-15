@@ -1,0 +1,618 @@
+{
+  "criterios": "s56-v1",
+  "criterios_sha256": "844a028917689d61130fde21c61bee409f81215d404fbc0719029ea2a1fc8e3d",
+  "casos": {
+    "BDEV2-0001": {
+      "acepta_s56": false,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": false,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 0,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 10,
+        "equivalentes_probados": 2,
+        "borde": "1.00 (3)",
+        "predicado": "1.00 (3)",
+        "global": "1.00 (8)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0002": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 6,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 7,
+        "equivalentes_probados": 1,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (2)",
+        "global": "1.00 (6)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0003": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 4,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 5,
+        "equivalentes_probados": 0,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (2)",
+        "global": "1.00 (5)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0004": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": false,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 7,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 5,
+        "equivalentes_probados": 2,
+        "borde": "1.00 (0)",
+        "predicado": "1.00 (1)",
+        "global": "1.00 (3)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0005": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 5,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 8,
+        "equivalentes_probados": 1,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (4)",
+        "global": "1.00 (7)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0006": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 7,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 18,
+        "equivalentes_probados": 1,
+        "borde": "1.00 (4)",
+        "predicado": "1.00 (5)",
+        "global": "1.00 (17)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0007": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": false,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 7,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 4,
+        "equivalentes_probados": 1,
+        "borde": "1.00 (0)",
+        "predicado": "1.00 (1)",
+        "global": "1.00 (3)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0008": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 7,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 7,
+        "equivalentes_probados": 1,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (2)",
+        "global": "1.00 (6)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0009": {
+      "acepta_s56": false,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": false,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 0,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 8,
+        "equivalentes_probados": 1,
+        "borde": "1.00 (3)",
+        "predicado": "1.00 (4)",
+        "global": "1.00 (7)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0010": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": false,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 8,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 2,
+        "equivalentes_probados": 0,
+        "borde": "1.00 (1)",
+        "predicado": "1.00 (1)",
+        "global": "1.00 (2)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0011": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": false,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 8,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 5,
+        "equivalentes_probados": 0,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (2)",
+        "global": "1.00 (5)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0012": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 6,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 8,
+        "equivalentes_probados": 1,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (4)",
+        "global": "1.00 (7)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0013": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 6,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 8,
+        "equivalentes_probados": 2,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (2)",
+        "global": "1.00 (6)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0014": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 6,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 9,
+        "equivalentes_probados": 2,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (2)",
+        "global": "1.00 (7)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0015": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 5,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 6,
+        "equivalentes_probados": 0,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (3)",
+        "global": "1.00 (6)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0016": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": false,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 7,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 5,
+        "equivalentes_probados": 2,
+        "borde": "1.00 (0)",
+        "predicado": "1.00 (1)",
+        "global": "1.00 (3)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0017": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 8,
+        "dirigidos": 2
+      },
+      "mutantes": {
+        "total": 13,
+        "equivalentes_probados": 1,
+        "borde": "1.00 (4)",
+        "predicado": "1.00 (4)",
+        "global": "1.00 (12)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0018": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 7,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 9,
+        "equivalentes_probados": 1,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (4)",
+        "global": "1.00 (8)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0019": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 7,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 5,
+        "equivalentes_probados": 0,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (2)",
+        "global": "1.00 (5)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    "BDEV2-0020": {
+      "acepta_s56": true,
+      "reglas": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "R6": true
+      },
+      "r1": {
+        "aplica": true,
+        "inicio_presente": true,
+        "fin_exclusivo_presente": true,
+        "ok": true
+      },
+      "escenarios_no_vacios": {
+        "genericos": 7,
+        "dirigidos": 1
+      },
+      "mutantes": {
+        "total": 8,
+        "equivalentes_probados": 1,
+        "borde": "1.00 (2)",
+        "predicado": "1.00 (4)",
+        "global": "1.00 (7)"
+      },
+      "supervivientes_no_equivalentes": [],
+      "revision_independiente": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    }
+  },
+  "aceptados_s56": 18,
+  "certificados": 0
+}

@@ -1,0 +1,19 @@
+{
+  "version": "v2.0_phase4_pilot",
+  "certificado": false,
+  "revision_independiente": "PENDIENTE (20/20)",
+  "sha256": {
+    "data/candidates/dev_v2_pilot/pilot_20.jsonl": "c83b5350930d2a1811904a9a701e83fb361eba8bfc5e672e1d8e9e5094b6e197",
+    "data/candidates/dev_v2_pilot/pilot_20_assertions.json": "2bab35e38ceaf7a5d06b41862f5699849eeee0e324f03b8191821f93670a3c9a",
+    "data/candidates/dev_v2_pilot/pilot_20_fixtures.json": "ea9f90041a713006c5d1c1f4742863ac8b8615adbd12de3fd4b2774989f99343",
+    "data/candidates/dev_v2_pilot/pilot_20_mutants.json": "c06cbf2e9f67a5cd5bb50f7b98edb3c2275bd0812eeee965587de4eab56b1a25",
+    "audits/v2.0_phase4/leakage_audit.json": "734333ad252b950e7c363bb8426b9a656d923b0432fd062619fdf5b816842a1f",
+    "audits/v2.0_phase4/hard_cases_phase4.csv": "c5e8ee1f71846fd646e96c3aa067ae4251917159b5a12d65deb4d8cee72bd08f",
+    "audits/v2.0_phase4/coverage_phase3_vs_phase4.json": "9243c622ec6f66b17dd069b7793e16e348b08ce4ec030d44e033446852170541",
+    "audits/v2.0_phase4/pilot_validator_phase4.json": "c6a575084cef6230e7df50712dcf6dab2e3243024358b28893743f9957b53e5c",
+    "configs/canonical_policies_v2.0_phase4_candidate.json": "866dd9479469f0fd686bc88992dba1c1ef4e547ad575f07179236a6baf2ec9a0",
+    "src/benchmarks/dev_v2_pilot/cases.py": "2806d801260e136bae6f8fb05f4f36e607965d9901ebc306a51201bbb76c6a65",
+    "src/data/phase4_v20.py": "186d67afb2e85d3acd6fd6e14ce7efb25012e64738d4d8fa16c1222dfe2c36fc",
+    "src/data/validate_benchmark_dev_v2.py": "677e90fd4a25869786b6833de56eebfdc644e8609bf0bfa612aead58786302a2"
+  }
+}

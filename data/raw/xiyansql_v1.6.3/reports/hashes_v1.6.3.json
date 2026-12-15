@@ -1,0 +1,7 @@
+{
+  "gold/expansion_gold_verified_v1.6.3.jsonl": "0dc621cb485afa408039f5c860a6959fce2323f565befb838cf799db7b32b3c3",
+  "gold/dataset_master_v1.6.3_gold_verified.jsonl": "4c6ba167070954b5c0296da6c2eed226254f04bc2fff117450d0ecca36bb1cae",
+  "splits/train_100.jsonl": "5481ea1bb5d20d0db8fc00c6618a96549b28bd19c15b66df31244843a32000c1",
+  "splits/validation_7_frozen.jsonl": "1522afad2f8d462413672f33c81ff7d47e9f2abf0c66c8550ba4a646e3cd2f56",
+  "splits/test_7_frozen.jsonl": "4029958bef23d93b7f33532ee448d29a535321a49a56c8c028c9bc7a7844baed"
+}

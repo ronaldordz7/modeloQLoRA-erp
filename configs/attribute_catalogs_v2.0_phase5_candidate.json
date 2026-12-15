@@ -1,0 +1,87 @@
+{
+  "version": "phase5-candidate",
+  "estado": "PROPUESTA — ninguna aprobación de negocio otorgada",
+  "P-DIM-OPC": {
+    "sales_invoice|purchase_invoice": {
+      "obligatorio": [
+        "id"
+      ],
+      "predeterminado": [
+        "series",
+        "number",
+        "voucher_type"
+      ],
+      "predeterminado_contextual": {
+        "issued_at": "R-DOC-DATE: fecha propia del documento cuando cada fila de salida es un documento (intent list/detail/comparison con la factura como dimensión). Uso observado: 8/10 ventas, 6/8 compras."
+      },
+      "metrica_no_atributo": {
+        "total_amount": "R-METRIC-SOURCE: es la fuente de invoiced_sales_total / purchase_invoiced_total; se rige por request.metrics. PENDIENTE: añadir la métrica al contrato o eliminar la columna."
+      },
+      "opcional_solicitable": {
+        "subtotal": "desglose tributario; sin métrica catalogada. PENDIENTE",
+        "igv": "desglose tributario; sin métrica catalogada. PENDIENTE"
+      }
+    },
+    "supply": {
+      "obligatorio": [
+        "id"
+      ],
+      "predeterminado": [
+        "name",
+        "unit_of_measure"
+      ],
+      "opcional_solicitable": {
+        "type": "R-DIM-ATTR: solicitable como dimensión supply_type. Uso observado 5/20; conservar o eliminar es decisión PENDIENTE"
+      }
+    },
+    "accounting_account": {
+      "obligatorio": [
+        "id"
+      ],
+      "predeterminado": [
+        "code",
+        "name"
+      ],
+      "opcional_solicitable": {
+        "type": "R-DIM-ATTR: solicitable como dimensión account_type. PENDIENTE"
+      }
+    }
+  },
+  "P-ATTR": {
+    "identificador_de_fila": {
+      "regla": "R-ROW-PK: la PK de la entidad que forma cada fila del listado es predeterminada (journal_entry_detail.id, inventory_movement.id, purchase_order_item.id)",
+      "estado": "PROPUESTA_TECNICA"
+    },
+    "fecha_del_evento": {
+      "regla": "R-EVENT-DATE: inventory_movement.moved_at es predeterminada en listados de movimientos con ventana temporal sobre esa fecha",
+      "estado": "PROPUESTA_TECNICA"
+    },
+    "metricas_por_fila": {
+      "regla": "Solo si se solicitan en metrics (line_debit/line_credit, inventory_movement_quantity); quantity_received/unit_price no solicitados quedan PENDIENTES",
+      "estado": "PROPUESTA_TECNICA"
+    },
+    "texto_libre_operativo": {
+      "columnas": [
+        "journal_entry_detail.description",
+        "inventory_movement.reason"
+      ],
+      "evidencia_observada": "5/5 listados de líneas contables y 2/2 de movimientos",
+      "estado": "APROBACION_NEGOCIO_PENDIENTE",
+      "motivo": "el contrato y los catálogos no lo definen; la frecuencia observada no basta"
+    },
+    "costos_operativos": {
+      "columnas": [
+        "inventory_movement.unit_cost",
+        "purchase_order_item.unit_price"
+      ],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    "fk_sin_dimension": {
+      "columnas": [
+        "journal_entry_detail.account_id"
+      ],
+      "regla": "R-FK-NODIM: un id de entidad no solicitada como dimensión no es predeterminado",
+      "estado": "APROBACION_NEGOCIO_PENDIENTE (eliminar o declarar la dimensión)"
+    }
+  }
+}

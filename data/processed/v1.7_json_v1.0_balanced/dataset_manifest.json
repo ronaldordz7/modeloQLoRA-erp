@@ -1,0 +1,21 @@
+{
+  "dataset_version": "v1.7-temporal-sft",
+  "contract_version": "1.0",
+  "original_train_sha256": "5481ea1bb5d20d0db8fc00c6618a96549b28bd19c15b66df31244843a32000c1",
+  "candidate_source_sha256": "2f6c6468f2977c0ef8196cd087a00ff1a67a3fd65902609af8dd47ec423af7cc",
+  "accepted_first_sha256": "dd1d66ea9d398f94f3c1c2b68b6f4cc844b24a80f5c0eeeb1c8c9e77fdf0be55",
+  "accepted_recheck_sha256": "c66c917e87d3c38aceba786cc4a7ada87e2fbc5ebec9bfb837c154eb0e425e28",
+  "validation_source": "v1.6.3 frozen validation (not modified)",
+  "frozen_test_used": false,
+  "postgres_reexecuted": false,
+  "semantic_status": "Originals previously Gold verified; date variants execution verified, not independently semantically reviewed",
+  "max_tokens": 1024,
+  "split": "train",
+  "selection": "balanced",
+  "original_examples": 100,
+  "synthetic_temporal_examples": 300,
+  "total_train_examples": 400,
+  "distinct_synthetic_origin_ids": 62,
+  "distinct_synthetic_families": 51,
+  "training_file_sha256": "081394f7ff24b07e7ddc445ebf900f6daaba265bd94d237467ef3bf9a3cb19c9"
+}

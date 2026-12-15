@@ -1,0 +1,152 @@
+{
+  "fecha_utc": "2026-11-08T04:17:23+00:00",
+  "certificacion": "NO_CERTIFICADA",
+  "candidatos": 269,
+  "aprobados_verificacion": 250,
+  "seleccionados": 235,
+  "objetivo": {
+    "EXISTS": 60,
+    "GROUPBY_LIST": 50,
+    "CTE_MULTI": 40,
+    "JERARQUIA": 30,
+    "HAVING": 30,
+    "JOIN3": 30
+  },
+  "por_categoria": {
+    "EXISTS": {
+      "candidatos": 62,
+      "aprobados": 57,
+      "seleccionados": 57
+    },
+    "GROUPBY_LIST": {
+      "candidatos": 53,
+      "aprobados": 52,
+      "seleccionados": 50
+    },
+    "CTE_MULTI": {
+      "candidatos": 41,
+      "aprobados": 41,
+      "seleccionados": 40
+    },
+    "JERARQUIA": {
+      "candidatos": 36,
+      "aprobados": 30,
+      "seleccionados": 30
+    },
+    "HAVING": {
+      "candidatos": 35,
+      "aprobados": 28,
+      "seleccionados": 28
+    },
+    "JOIN3": {
+      "candidatos": 42,
+      "aprobados": 42,
+      "seleccionados": 30
+    }
+  },
+  "motivos_rechazo": {
+    "coincide con DEV": 11,
+    "positiva": 5,
+    "coincide con validación histórica": 2,
+    "negativa": 1
+  },
+  "esqueletos": {
+    "distintos_en_seleccion": 221,
+    "max_por_esqueleto": 2,
+    "seleccion_con_esqueleto_del_TRAIN": 0
+  },
+  "muestra_revision_manual": {
+    "semilla": 20261108,
+    "n": 24,
+    "ids": [
+      "LB-XSTR-CTEMUL-002",
+      "LB-XSTR-CTEMUL-009",
+      "LB-XSTR-CTEMUL-013",
+      "LB-XSTR-CTEMUL-034",
+      "LB-XSTR-CTEMUL-035",
+      "LB-XSTR-EXISTS-001",
+      "LB-XSTR-EXISTS-004",
+      "LB-XSTR-EXISTS-021",
+      "LB-XSTR-EXISTS-031",
+      "LB-XSTR-GROUPB-001",
+      "LB-XSTR-GROUPB-020",
+      "LB-XSTR-GROUPB-027",
+      "LB-XSTR-GROUPB-040",
+      "LB-XSTR-GROUPB-043",
+      "LB-XSTR-GROUPB-048",
+      "LB-XSTR-HAVING-003",
+      "LB-XSTR-HAVING-021",
+      "LB-XSTR-HAVING-032",
+      "LB-XSTR-JERARQ-031",
+      "LB-XSTR-JOIN3-014",
+      "LB-XSTR-JOIN3-019",
+      "LB-XSTR-JOIN3-020",
+      "LB-XSTR-JOIN3-025",
+      "LB-XSTR-JOIN3-026"
+    ],
+    "estado": "PENDIENTE_REVISION_MANUAL"
+  },
+  "entradas_sha256": {
+    "candidatos.jsonl": "b56cb1e8d258855a4682200fd6297fe71a4f3c0e7f76fbb53fb94d40772d4b9c",
+    "train_v17": "081394f7ff24b07e7ddc445ebf900f6daaba265bd94d237467ef3bf9a3cb19c9"
+  },
+  "rechazos": {
+    "LB-XSTR-EXISTS-025": [
+      "coincide con DEV (firmas ['firma_solicitud', 'firma_plantilla'])"
+    ],
+    "LB-XSTR-EXISTS-027": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-EXISTS-030": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-EXISTS-041": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-EXISTS-042": [
+      "coincide con DEV (firmas ['firma_solicitud', 'firma_plantilla'])"
+    ],
+    "LB-XSTR-GROUPB-039": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XSTR-JERARQ-011": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-JERARQ-012": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-JERARQ-015": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-JERARQ-016": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-JERARQ-023": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-JERARQ-024": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-HAVING-009": [
+      "positiva: alternativa INCONCLUSO_SIN_FILAS"
+    ],
+    "LB-XSTR-HAVING-020": [
+      "positiva: alternativa INCONCLUSO_SIN_FILAS"
+    ],
+    "LB-XSTR-HAVING-024": [
+      "positiva: alternativa INCONCLUSO_SIN_FILAS"
+    ],
+    "LB-XSTR-HAVING-025": [
+      "coincide con validación histórica (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-HAVING-026": [
+      "coincide con validación histórica (firmas ['firma_solicitud'])"
+    ],
+    "LB-XSTR-HAVING-029": [
+      "positiva: alternativa INCONCLUSO_SIN_FILAS"
+    ],
+    "LB-XSTR-HAVING-031": [
+      "positiva: alternativa INCONCLUSO_SIN_FILAS"
+    ]
+  }
+}

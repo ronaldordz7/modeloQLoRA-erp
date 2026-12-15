@@ -1,0 +1,40 @@
+{
+  "source": "v1.6.3 train_100 only",
+  "source_sha256": "5481ea1bb5d20d0db8fc00c6618a96549b28bd19c15b66df31244843a32000c1",
+  "target_version": "v1.7-temporal-candidates",
+  "source_train_examples": 100,
+  "distinct_source_temporal_cases": 62,
+  "candidate_examples": 1302,
+  "distinct_semantic_families": 51,
+  "months": [
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "counts": {
+    "candidates": 1302,
+    "original_window": 62,
+    "not_temporal": 836
+  },
+  "status": "UNVERIFIED; not suitable as independent evaluation data",
+  "notes": "Do not split temporal variants across train/validation/test. Months may have no records and can produce degenerate training signal. No production data was exported."
+}

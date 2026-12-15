@@ -1,0 +1,37 @@
+{
+ "total_casos": {
+  "min": 15,
+  "max": 20
+ },
+ "categorias": {
+  "DOS_RUTAS": {
+   "min": 4,
+   "max": 6
+  },
+  "JERARQUIA": {
+   "min": 3,
+   "max": 5
+  },
+  "AGREGACION": {
+   "min": 3,
+   "max": 5
+  },
+  "FUERA_ALCANCE": {
+   "min": 3,
+   "max": 5
+  }
+ },
+ "tipos_escenario": [
+  "DUPLICACION_IMPORTES",
+  "ENTIDAD_SIN_ACTIVIDAD",
+  "LIMITE_FECHAS",
+  "ERROR_JOIN"
+ ],
+ "minimo_casos_por_tipo": 5,
+ "DOS_RUTAS_cubre_todos_los_tipos": true,
+ "por_caso": {
+  "escenarios_min": 2,
+  "errores_habituales_min": 2,
+  "escenario_con_filas_min": 1
+ }
+}

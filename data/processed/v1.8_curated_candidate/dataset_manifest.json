@@ -1,0 +1,25 @@
+{
+  "version": "v1.8_curated_candidate",
+  "status": "CANDIDATO_NO_CERTIFICADO_SEMANTICAMENTE_NO_ENTRENAR_SIN_REVISION",
+  "model_id": "XGenerationLab/XiYanSQL-QwenCoder-7B-2504",
+  "source_v17_sha256": "081394f7ff24b07e7ddc445ebf900f6daaba265bd94d237467ef3bf9a3cb19c9",
+  "source_v171_sha256": "c0a0d93597980fa79f80c7bbf87f68d274e7832699e085a243a3e2e1c75b5baf",
+  "output_sha256": "7205cc0217ca632830d008f1a682916b8aa0c2ba15e59af77ee85af460a5cdb8",
+  "base_gold_original": 100,
+  "temporal_variants_retained": 240,
+  "temporal_variants_dropped": 60,
+  "structural_candidates_selected": {
+    "having": 20,
+    "bounded": 20,
+    "reverse": 20
+  },
+  "selected_total": 400,
+  "cte_sql_examples": 43,
+  "cte_distinct_parent_gold_ids": 13,
+  "syntax_status": "Provenance: inputs user-reported earlier AST check; not rerun in current container (sqlglot unavailable)",
+  "source_structural_candidates_status": "564 verified executable historically; no independent semantic certification",
+  "baseline_eval": "7 heldout cases; no new model evaluation done",
+  "validation_source": "data/processed/v1.6.3_json_v1.0/validation_xiyansql.jsonl",
+  "heldout_test_used": false,
+  "validation_used_for_curation": false
+}

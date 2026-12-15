@@ -1,0 +1,164 @@
+{
+  "adapter": "/home/ronaldo/proyectos/modeloQLoRA/outputs/adapters/xiyansql_v183_saldo_warmstart_full",
+  "note": "Misma familia y 4 preguntas sintéticas; A/B prompt, sin test congelado. No mide EX ni F1 general.",
+  "summary": {
+    "A_original": {
+      "set_proxy": 0,
+      "projection_exact": 0,
+      "unnecessary_order_by": 4,
+      "ast_f1_mean_unweighted": 0.6471
+    },
+    "B_instruccion": {
+      "set_proxy": 0,
+      "projection_exact": 4,
+      "unnecessary_order_by": 1,
+      "ast_f1_mean_unweighted": 0.9575
+    }
+  },
+  "results": [
+    {
+      "case_id": "SALDO-SONDA-2028-01",
+      "variant": "A_original",
+      "parse_ok": true,
+      "read_only_shape": true,
+      "set_proxy": false,
+      "ast_f1": 0.647059,
+      "exact_gold_projection": false,
+      "extra_order_by": true,
+      "has_cte": false,
+      "select_aliases": [
+        "account_id",
+        "account_code",
+        "account_name",
+        "account_type",
+        "total_debit",
+        "total_credit"
+      ]
+    },
+    {
+      "case_id": "SALDO-SONDA-2028-01",
+      "variant": "B_instruccion",
+      "parse_ok": true,
+      "read_only_shape": true,
+      "set_proxy": false,
+      "ast_f1": 0.965517,
+      "exact_gold_projection": true,
+      "extra_order_by": false,
+      "has_cte": false,
+      "select_aliases": [
+        "account_code",
+        "account_type",
+        "total_debit",
+        "total_credit"
+      ]
+    },
+    {
+      "case_id": "SALDO-SONDA-2028-02",
+      "variant": "A_original",
+      "parse_ok": true,
+      "read_only_shape": true,
+      "set_proxy": false,
+      "ast_f1": 0.647059,
+      "exact_gold_projection": false,
+      "extra_order_by": true,
+      "has_cte": false,
+      "select_aliases": [
+        "account_id",
+        "account_code",
+        "account_name",
+        "account_type",
+        "total_debit",
+        "total_credit"
+      ]
+    },
+    {
+      "case_id": "SALDO-SONDA-2028-02",
+      "variant": "B_instruccion",
+      "parse_ok": true,
+      "read_only_shape": true,
+      "set_proxy": false,
+      "ast_f1": 0.965517,
+      "exact_gold_projection": true,
+      "extra_order_by": false,
+      "has_cte": false,
+      "select_aliases": [
+        "account_code",
+        "account_type",
+        "total_debit",
+        "total_credit"
+      ]
+    },
+    {
+      "case_id": "SALDO-SONDA-2028-03",
+      "variant": "A_original",
+      "parse_ok": true,
+      "read_only_shape": true,
+      "set_proxy": false,
+      "ast_f1": 0.647059,
+      "exact_gold_projection": false,
+      "extra_order_by": true,
+      "has_cte": false,
+      "select_aliases": [
+        "account_id",
+        "account_code",
+        "account_name",
+        "account_type",
+        "total_debit",
+        "total_credit"
+      ]
+    },
+    {
+      "case_id": "SALDO-SONDA-2028-03",
+      "variant": "B_instruccion",
+      "parse_ok": true,
+      "read_only_shape": true,
+      "set_proxy": false,
+      "ast_f1": 0.933333,
+      "exact_gold_projection": true,
+      "extra_order_by": true,
+      "has_cte": false,
+      "select_aliases": [
+        "account_code",
+        "account_type",
+        "total_debit",
+        "total_credit"
+      ]
+    },
+    {
+      "case_id": "SALDO-SONDA-2028-04",
+      "variant": "A_original",
+      "parse_ok": true,
+      "read_only_shape": true,
+      "set_proxy": false,
+      "ast_f1": 0.647059,
+      "exact_gold_projection": false,
+      "extra_order_by": true,
+      "has_cte": false,
+      "select_aliases": [
+        "account_id",
+        "account_code",
+        "account_name",
+        "account_type",
+        "total_debit",
+        "total_credit"
+      ]
+    },
+    {
+      "case_id": "SALDO-SONDA-2028-04",
+      "variant": "B_instruccion",
+      "parse_ok": true,
+      "read_only_shape": true,
+      "set_proxy": false,
+      "ast_f1": 0.965517,
+      "exact_gold_projection": true,
+      "extra_order_by": false,
+      "has_cte": false,
+      "select_aliases": [
+        "account_code",
+        "account_type",
+        "total_debit",
+        "total_credit"
+      ]
+    }
+  ]
+}

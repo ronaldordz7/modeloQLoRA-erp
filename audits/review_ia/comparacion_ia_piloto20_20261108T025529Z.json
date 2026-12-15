@@ -1,0 +1,4001 @@
+{
+  "fecha_utc": "2026-11-08T02:55:29+00:00",
+  "naturaleza": "Segunda opinión técnica por IA. NO es revisión humana independiente; no certifica, no avanza el ledger y no se importa en reviews/.",
+  "revisor": "ChatGPT GPT-6 (revisión técnica IA)",
+  "revisor_humano_independiente": false,
+  "entrada": {
+    "archivo": "data/candidates/dev_v2_pilot/reviews_ia/revision_ia_piloto20.jsonl",
+    "sha256": "74bcd884cb2ac99f1f3e4d385fb38655aa5619a007441de24cf19cc943f6ac6f",
+    "casos": 20,
+    "escenarios": 42
+  },
+  "ejecucion": "PostgreSQL local (pgserver, socket Unix); esquema y rol temporales; READ ONLY; timeout 5 s",
+  "ficheros_protegidos_sin_cambios": {
+    "data/candidates/dev_v2_pilot/certification_ledger.jsonl": "f77b61410b5cf573c8615ca7a78dd71593748168c110d2e1aa932966e7e1bbb8",
+    "data/candidates/dev_v2_pilot/pilot_20.jsonl": "c83b5350930d2a1811904a9a701e83fb361eba8bfc5e672e1d8e9e5094b6e197",
+    "data/candidates/dev_v2_pilot/pilot_20_fixtures.json": "ea9f90041a713006c5d1c1f4742863ac8b8615adbd12de3fd4b2774989f99343",
+    "src/benchmarks/dev_v2_pilot/cases_phase5.py": "00d2b1c5bd9519d5e246db7d4d390b5b913cce38804bfde60e9b3dcd98e64f76"
+  },
+  "casos": {
+    "BDEV2-0001": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Suma y cuenta de cobros registrados por cliente en el período, HAVING estrictamente mayor a 500. Los clientes sin cobros no se listan.",
+      "ambiguedades_ia": [
+        "El catálogo marca document_number como predeterminado_recomendado pero no está aprobado como salida obligatoria. Se usa obligatorio+predeterminado."
+      ],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 1,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "customer_id",
+            "first_name",
+            "last_name",
+            "document_number",
+            "sales_payments_total",
+            "sales_payment_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "first_name",
+            "last_name",
+            "sales_payments_total",
+            "sales_payment_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "customer_id": 0,
+            "first_name": 0,
+            "last_name": 0,
+            "document_number": 0,
+            "sales_payments_total": 0,
+            "sales_payment_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "first_name": 0,
+            "last_name": 0,
+            "sales_payments_total": 0,
+            "sales_payment_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "customer_id": "id",
+              "first_name": "first_name",
+              "last_name": "last_name",
+              "sales_payments_total": "sales_payments_total",
+              "sales_payment_count": "sales_payment_count"
+            },
+            "solo_gold": [
+              "document_number"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "1",
+              "Ana",
+              "Rios",
+              "10000001",
+              "5.5E+2",
+              "2"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "1",
+              "Ana",
+              "Rios",
+              "5.5E+2",
+              "2"
+            ]
+          ]
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "umbral_exacto_vs_mayor",
+          "proposito": "Cliente 1 tiene exactamente 500 y no aparece; cliente 2 supera el umbral",
+          "no_cargable": "ForeignKeyViolation: insert or update on table \"sales_payment\" violates foreign key constraint \"sales_payment_payment_type_id_fkey\"\nDETAIL:  Key (payment_type_id)=(1) is not present in table \"payment_type\"."
+        },
+        {
+          "escenario": "umbral_justo_superado",
+          "proposito": "Una centésima hace que el grupo cumpla HAVING estricto",
+          "no_cargable": "ForeignKeyViolation: insert or update on table \"sales_payment\" violates foreign key constraint \"sales_payment_payment_type_id_fkey\"\nDETAIL:  Key (payment_type_id)=(1) is not present in table \"payment_type\"."
+        },
+        {
+          "escenario": "bordes_y_exclusiones",
+          "proposito": "Inicio incluido y fin exclusivo; importes fuera del trimestre no cuentan",
+          "no_cargable": "ForeignKeyViolation: insert or update on table \"sales_payment\" violates foreign key constraint \"sales_payment_payment_type_id_fkey\"\nDETAIL:  Key (payment_type_id)=(1) is not present in table \"payment_type\"."
+        }
+      ],
+      "mutantes_having_distinguidos_por_escenarios_ia": "0/3",
+      "resumen": {
+        "escenarios_comparados": 1,
+        "ex_valores_tipos": 0,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 1,
+        "motivos": {
+          "nº de columnas": 1
+        },
+        "errores_ia": 0,
+        "escenarios_no_cargables": 3,
+        "gold_coincide_con_esperado_ia": []
+      }
+    },
+    "BDEV2-0002": {
+      "ordenado_por_contrato": true,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Top tres métodos por número de cobros; desempate ascendente por PK del método.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 3,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 3,
+          "columnas_gold": [
+            "payment_type_id",
+            "name",
+            "sales_payment_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "sales_payment_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "payment_type_id": 0,
+            "name": 0,
+            "sales_payment_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "sales_payment_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "payment_type_id": "id",
+              "name": "name",
+              "sales_payment_count": "sales_payment_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "top_ties",
+          "proposito": "Empate por segundo lugar: desempate por id",
+          "no_cargable": "ForeignKeyViolation: insert or update on table \"sales_payment\" violates foreign key constraint \"sales_payment_sales_invoice_id_fkey\"\nDETAIL:  Key (sales_invoice_id)=(10) is not present in table \"sales_invoice\"."
+        },
+        {
+          "escenario": "mes_exclusivo",
+          "proposito": "Pago de abril excluido; top tres ordenado por frecuencia",
+          "no_cargable": "ForeignKeyViolation: insert or update on table \"sales_payment\" violates foreign key constraint \"sales_payment_sales_invoice_id_fkey\"\nDETAIL:  Key (sales_invoice_id)=(10) is not present in table \"sales_invoice\"."
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 1,
+        "ex_valores_tipos": 1,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 1,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 2,
+        "gold_coincide_con_esperado_ia": []
+      }
+    },
+    "BDEV2-0003": {
+      "ordenado_por_contrato": true,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "EQUIVALENTE_EN_ESCENARIOS",
+      "interpretacion_ia": "Serie por fecha civil de paid_at; no rellenar días vacíos.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 3,
+          "ex": true,
+          "ex_contrato": true,
+          "motivo": "",
+          "filas_pred": 3,
+          "columnas_gold": [
+            "payment_day",
+            "sales_payment_count"
+          ],
+          "columnas_ia": [
+            "payment_day",
+            "sales_payment_count"
+          ],
+          "tipos_gold": [
+            "date",
+            "num"
+          ],
+          "tipos_ia": [
+            "date",
+            "num"
+          ],
+          "nulos_gold": {
+            "payment_day": 0,
+            "sales_payment_count": 0
+          },
+          "nulos_ia": {
+            "payment_day": 0,
+            "sales_payment_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "payment_day": "payment_day",
+              "sales_payment_count": "sales_payment_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "dos_dias",
+          "proposito": "Dos pagos el mismo día, un pago el siguiente",
+          "no_cargable": "ForeignKeyViolation: insert or update on table \"sales_payment\" violates foreign key constraint \"sales_payment_payment_type_id_fkey\"\nDETAIL:  Key (payment_type_id)=(1) is not present in table \"payment_type\"."
+        },
+        {
+          "escenario": "fin_exclusivo_y_huecos",
+          "proposito": "No aparecen días sin pagos ni el día final excluido",
+          "no_cargable": "ForeignKeyViolation: insert or update on table \"sales_payment\" violates foreign key constraint \"sales_payment_payment_type_id_fkey\"\nDETAIL:  Key (payment_type_id)=(1) is not present in table \"payment_type\"."
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 1,
+        "ex_valores_tipos": 1,
+        "ex_contrato_nombres": 1,
+        "iguales_en_columnas_emparejadas": 1,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 2,
+        "gold_coincide_con_esperado_ia": []
+      }
+    },
+    "BDEV2-0004": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Detalle agrupado por plato dentro del pedido identificado por su código; no devolver cada línea por separado.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "dish_id",
+            "name",
+            "item_quantity",
+            "order_items_subtotal"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "item_quantity",
+            "order_items_subtotal"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "dish_id": 0,
+            "name": 0,
+            "item_quantity": 0,
+            "order_items_subtotal": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "item_quantity": 0,
+            "order_items_subtotal": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "dish_id": "id",
+              "name": "name",
+              "item_quantity": "item_quantity",
+              "order_items_subtotal": "order_items_subtotal"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "lineas_repetidas",
+          "proposito": "Un plato repetido en el pedido se suma una sola vez por línea",
+          "ordenado_segun_ia": false,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "dish_id",
+            "name",
+            "item_quantity",
+            "order_items_subtotal"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "item_quantity",
+            "order_items_subtotal"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "dish_id": 0,
+            "name": 0,
+            "item_quantity": 0,
+            "order_items_subtotal": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "item_quantity": 0,
+            "order_items_subtotal": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "dish_id": "id",
+              "name": "name",
+              "item_quantity": "item_quantity",
+              "order_items_subtotal": "order_items_subtotal"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "solo_pedido_objetivo",
+          "proposito": "No mezclar ítems de otros pedidos con igual plato",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "dish_id",
+            "name",
+            "item_quantity",
+            "order_items_subtotal"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "item_quantity",
+            "order_items_subtotal"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "dish_id": 0,
+            "name": 0,
+            "item_quantity": 0,
+            "order_items_subtotal": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "item_quantity": 0,
+            "order_items_subtotal": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "dish_id": "id",
+              "name": "name",
+              "item_quantity": "item_quantity",
+              "order_items_subtotal": "order_items_subtotal"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 3,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          true,
+          true
+        ]
+      }
+    },
+    "BDEV2-0005": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Listado de facturas sin ninguna fila de pagos, independientemente de la fecha del pago.",
+      "ambiguedades_ia": [
+        "voucher_type y ruc están marcados como predeterminado_recomendado; la salida excluye estos campos hasta aprobación de P-DIM."
+      ],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "purchase_invoice_id",
+            "series",
+            "number",
+            "voucher_type",
+            "supplier_id",
+            "business_name",
+            "ruc"
+          ],
+          "columnas_ia": [
+            "id",
+            "series",
+            "number",
+            "supplier_id",
+            "business_name"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "num",
+            "text",
+            "num",
+            "text",
+            "text"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num",
+            "text"
+          ],
+          "nulos_gold": {
+            "purchase_invoice_id": 0,
+            "series": 0,
+            "number": 0,
+            "voucher_type": 0,
+            "supplier_id": 0,
+            "business_name": 0,
+            "ruc": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "series": 0,
+            "number": 0,
+            "supplier_id": 0,
+            "business_name": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "purchase_invoice_id": "id",
+              "series": "series",
+              "number": "number",
+              "supplier_id": "supplier_id",
+              "business_name": "business_name"
+            },
+            "solo_gold": [
+              "voucher_type",
+              "ruc"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "1",
+              "E001",
+              "1",
+              "FAC",
+              "1",
+              "Proveedor 1",
+              "20500000001"
+            ],
+            [
+              "3",
+              "E001",
+              "3",
+              "FAC",
+              "2",
+              "Proveedor 2",
+              "20500000002"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "1",
+              "E001",
+              "1",
+              "1",
+              "Proveedor 1"
+            ],
+            [
+              "3",
+              "E001",
+              "3",
+              "2",
+              "Proveedor 2"
+            ]
+          ]
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "factura_sin_pago",
+          "proposito": "Una factura sin ninguna fila de pago; otra con pago excluida",
+          "no_cargable": "ValueError: purchase_payment.payment_type_id: FK obligatoria sin valor en el fixture"
+        },
+        {
+          "escenario": "periodo_y_pago_fuera",
+          "proposito": "Un pago en otro mes igualmente descalifica la factura",
+          "no_cargable": "ValueError: purchase_payment.payment_type_id: FK obligatoria sin valor en el fixture"
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 1,
+        "ex_valores_tipos": 0,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 1,
+        "motivos": {
+          "nº de columnas": 1
+        },
+        "errores_ia": 0,
+        "escenarios_no_cargables": 2,
+        "gold_coincide_con_esperado_ia": []
+      }
+    },
+    "BDEV2-0006": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Dos totales con filtros temporales propios y sin multiplicación de filas por joins entre facturas y pagos.",
+      "ambiguedades_ia": [
+        "ruc de proveedor es predeterminado_recomendado; solo se devuelven id y business_name.",
+        "El contrato no dice si deben aparecer proveedores sin actividad; se excluyen si ambos lados no tienen registros."
+      ],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supplier_id",
+            "business_name",
+            "ruc",
+            "purchase_invoiced_total",
+            "purchase_payments_total"
+          ],
+          "columnas_ia": [
+            "id",
+            "business_name",
+            "purchase_invoiced_total",
+            "purchase_payments_total"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supplier_id": 0,
+            "business_name": 0,
+            "ruc": 0,
+            "purchase_invoiced_total": 0,
+            "purchase_payments_total": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "business_name": 0,
+            "purchase_invoiced_total": 0,
+            "purchase_payments_total": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supplier_id": "id",
+              "business_name": "business_name",
+              "purchase_invoiced_total": "purchase_invoiced_total",
+              "purchase_payments_total": "purchase_payments_total"
+            },
+            "solo_gold": [
+              "ruc"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "1",
+              "Proveedor 1",
+              "20500000001",
+              "1E+2",
+              "5E+1"
+            ],
+            [
+              "2",
+              "Proveedor 2",
+              "20500000002",
+              "7E+1",
+              "2E+1"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "1",
+              "Proveedor 1",
+              "1E+2",
+              "5E+1"
+            ],
+            [
+              "2",
+              "Proveedor 2",
+              "7E+1",
+              "2E+1"
+            ]
+          ]
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "fuentes_y_fechas_independientes",
+          "proposito": "Importes facturados dentro del trimestre y cobros de facturas antiguas, sin multiplicar facturas por pagos",
+          "no_cargable": "ValueError: purchase_payment.payment_type_id: FK obligatoria sin valor en el fixture"
+        },
+        {
+          "escenario": "fuente_solo_en_un_lado",
+          "proposito": "Proveedor con cobro únicamente y proveedor sin actividad omitido",
+          "no_cargable": "ValueError: purchase_payment.payment_type_id: FK obligatoria sin valor en el fixture"
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 1,
+        "ex_valores_tipos": 0,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 1,
+        "motivos": {
+          "nº de columnas": 1
+        },
+        "errores_ia": 0,
+        "escenarios_no_cargables": 2,
+        "gold_coincide_con_esperado_ia": []
+      }
+    },
+    "BDEV2-0007": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Agrupar las líneas cuya cantidad recibida es NULL y calcular AVG simple del precio por línea.",
+      "ambiguedades_ia": [
+        "average_purchase_unit_price se interpreta como AVG simple de líneas, sin ponderación por quantity_ordered."
+      ],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "ordered_quantity",
+            "average_purchase_unit_price"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "ordered_quantity",
+            "average_purchase_unit_price"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "ordered_quantity": 0,
+            "average_purchase_unit_price": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "ordered_quantity": 0,
+            "average_purchase_unit_price": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "ordered_quantity": "ordered_quantity",
+              "average_purchase_unit_price": "average_purchase_unit_price"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "null_no_es_cero",
+          "proposito": "Solo líneas pendientes de recepción NULL, no las de cantidad recibida cero",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "ordered_quantity",
+            "average_purchase_unit_price"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "ordered_quantity",
+            "average_purchase_unit_price"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "ordered_quantity": 0,
+            "average_purchase_unit_price": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "ordered_quantity": 0,
+            "average_purchase_unit_price": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "ordered_quantity": "ordered_quantity",
+              "average_purchase_unit_price": "average_purchase_unit_price"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "promedio_no_ponderado",
+          "proposito": "AVG de precios por línea, no promedio ponderado por cantidad",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "ordered_quantity",
+            "average_purchase_unit_price"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "ordered_quantity",
+            "average_purchase_unit_price"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "ordered_quantity": 0,
+            "average_purchase_unit_price": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "ordered_quantity": 0,
+            "average_purchase_unit_price": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "ordered_quantity": "ordered_quantity",
+              "average_purchase_unit_price": "average_purchase_unit_price"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 3,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          true,
+          true
+        ]
+      }
+    },
+    "BDEV2-0008": {
+      "ordenado_por_contrato": true,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Ranking semestral de proveedores por número de facturas; desempate por PK.",
+      "ambiguedades_ia": [
+        "ruc es recomendado pero no obligatorio en el catálogo; se excluye."
+      ],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supplier_id",
+            "business_name",
+            "ruc",
+            "purchase_invoice_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "business_name",
+            "purchase_invoice_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "supplier_id": 0,
+            "business_name": 0,
+            "ruc": 0,
+            "purchase_invoice_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "business_name": 0,
+            "purchase_invoice_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supplier_id": "id",
+              "business_name": "business_name",
+              "purchase_invoice_count": "purchase_invoice_count"
+            },
+            "solo_gold": [
+              "ruc"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "2",
+              "Proveedor 2",
+              "20500000002",
+              "3"
+            ],
+            [
+              "1",
+              "Proveedor 1",
+              "20500000001",
+              "2"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "2",
+              "Proveedor 2",
+              "3"
+            ],
+            [
+              "1",
+              "Proveedor 1",
+              "2"
+            ]
+          ]
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "desempate_por_pk",
+          "proposito": "Dos proveedores empatan en primero: ordenar por id asc",
+          "ordenado_segun_ia": true,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": false
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supplier_id",
+            "business_name",
+            "ruc",
+            "purchase_invoice_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "business_name",
+            "purchase_invoice_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "supplier_id": 0,
+            "business_name": 0,
+            "ruc": 0,
+            "purchase_invoice_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "business_name": 0,
+            "purchase_invoice_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supplier_id": "id",
+              "business_name": "business_name",
+              "purchase_invoice_count": "purchase_invoice_count"
+            },
+            "solo_gold": [
+              "ruc"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "1",
+              "Proveedor1",
+              "x",
+              "2"
+            ],
+            [
+              "2",
+              "Proveedor2",
+              "x",
+              "2"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "1",
+              "Proveedor1",
+              "2"
+            ],
+            [
+              "2",
+              "Proveedor2",
+              "2"
+            ]
+          ]
+        },
+        {
+          "escenario": "fin_semestre_exclusivo",
+          "proposito": "Facturas de julio no cuentan para limitar top2",
+          "ordenado_segun_ia": true,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": false
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supplier_id",
+            "business_name",
+            "ruc",
+            "purchase_invoice_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "business_name",
+            "purchase_invoice_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "supplier_id": 0,
+            "business_name": 0,
+            "ruc": 0,
+            "purchase_invoice_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "business_name": 0,
+            "purchase_invoice_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supplier_id": "id",
+              "business_name": "business_name",
+              "purchase_invoice_count": "purchase_invoice_count"
+            },
+            "solo_gold": [
+              "ruc"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "3",
+              "Proveedor3",
+              "x",
+              "2"
+            ],
+            [
+              "2",
+              "Proveedor2",
+              "x",
+              "1"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "3",
+              "Proveedor3",
+              "2"
+            ],
+            [
+              "2",
+              "Proveedor2",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 0,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {
+          "nº de columnas": 3
+        },
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          false,
+          false
+        ]
+      }
+    },
+    "BDEV2-0009": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Ajustes de inventario por insumo con COUNT >2 y período semiabierto.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "inventory_movement_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "inventory_movement_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "inventory_movement_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "inventory_movement_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "inventory_movement_count": "inventory_movement_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "umbral_exacto_vs_mayor",
+          "proposito": "2 ajustes son insuficientes; 3 ajustes deben aparecer",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "inventory_movement_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "inventory_movement_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "inventory_movement_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "inventory_movement_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "inventory_movement_count": "inventory_movement_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "justo_superado",
+          "proposito": "Un tercer ajuste válido hace que el insumo aparezca",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "inventory_movement_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "inventory_movement_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "inventory_movement_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "inventory_movement_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "inventory_movement_count": "inventory_movement_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "bordes_y_otro_tipo",
+          "proposito": "Inicio incluido, fin excluido y tipo de movimiento exacto",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "inventory_movement_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "inventory_movement_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "inventory_movement_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "inventory_movement_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "inventory_movement_count": "inventory_movement_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "mutantes_having_distinguidos_por_escenarios_ia": "2/2",
+      "resumen": {
+        "escenarios_comparados": 4,
+        "ex_valores_tipos": 4,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 4,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "BDEV2-0010": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Listar insumos con current_stock <= 0 e incluir su last_cost.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "last_cost"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "last_cost"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "last_cost": "last_cost"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "stock_cero_y_negativo",
+          "proposito": "El stock exactamente cero y negativo cumple la condición",
+          "ordenado_segun_ia": false,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "last_cost"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "last_cost"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "last_cost": "last_cost"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "cero_frente_minimo",
+          "proposito": "No confundir stock cero con stock inferior al mínimo",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "last_cost"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "last_cost"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "last_cost": "last_cost"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 3,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          true,
+          true
+        ]
+      }
+    },
+    "BDEV2-0011": {
+      "ordenado_por_contrato": true,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Listar insumos con stock positivo hasta mínimo inclusive; ordenar por last_cost-average_cost descendente.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 3,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 3,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "last_cost",
+            "average_cost",
+            "cost_difference"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "last_cost",
+            "average_cost",
+            "cost_difference"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0,
+            "average_cost": 0,
+            "cost_difference": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0,
+            "average_cost": 0,
+            "cost_difference": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "last_cost": "last_cost",
+              "average_cost": "average_cost",
+              "cost_difference": "cost_difference"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "rango_stock_y_orden",
+          "proposito": "Dos insumos cumplen y se ordenan por la diferencia descendente",
+          "ordenado_segun_ia": true,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "last_cost",
+            "average_cost",
+            "cost_difference"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "last_cost",
+            "average_cost",
+            "cost_difference"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0,
+            "average_cost": 0,
+            "cost_difference": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0,
+            "average_cost": 0,
+            "cost_difference": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "last_cost": "last_cost",
+              "average_cost": "average_cost",
+              "cost_difference": "cost_difference"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "limite_superior_inclusivo",
+          "proposito": "Stock igual al mínimo sí cuenta, stock cero no",
+          "ordenado_segun_ia": true,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "last_cost",
+            "average_cost",
+            "cost_difference"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "last_cost",
+            "average_cost",
+            "cost_difference"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0,
+            "average_cost": 0,
+            "cost_difference": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "last_cost": 0,
+            "average_cost": 0,
+            "cost_difference": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "last_cost": "last_cost",
+              "average_cost": "average_cost",
+              "cost_difference": "cost_difference"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 3,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          true,
+          true
+        ]
+      }
+    },
+    "BDEV2-0012": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Agrupar movimientos Purchase con unit_cost registrado dentro del trimestre; AVG del costo sin ponderación.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "average_movement_unit_cost",
+            "inventory_movement_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "average_movement_unit_cost",
+            "inventory_movement_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "average_movement_unit_cost": 0,
+            "inventory_movement_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "average_movement_unit_cost": 0,
+            "inventory_movement_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "average_movement_unit_cost": "average_movement_unit_cost",
+              "inventory_movement_count": "inventory_movement_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "costos_null_y_tipo",
+          "proposito": "Excluir compras sin costo, y excluir movimientos que no sean compras",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "average_movement_unit_cost",
+            "inventory_movement_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "average_movement_unit_cost",
+            "inventory_movement_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "average_movement_unit_cost": 0,
+            "inventory_movement_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "average_movement_unit_cost": 0,
+            "inventory_movement_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "average_movement_unit_cost": "average_movement_unit_cost",
+              "inventory_movement_count": "inventory_movement_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "período_exclusivo",
+          "proposito": "Solo el costo del movimiento del trimestre cuenta",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "supply_id",
+            "name",
+            "unit_of_measure",
+            "average_movement_unit_cost",
+            "inventory_movement_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "average_movement_unit_cost",
+            "inventory_movement_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supply_id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "average_movement_unit_cost": 0,
+            "inventory_movement_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "name": 0,
+            "unit_of_measure": 0,
+            "average_movement_unit_cost": 0,
+            "inventory_movement_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supply_id": "id",
+              "name": "name",
+              "unit_of_measure": "unit_of_measure",
+              "average_movement_unit_cost": "average_movement_unit_cost",
+              "inventory_movement_count": "inventory_movement_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 3,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          true,
+          true
+        ]
+      }
+    },
+    "BDEV2-0013": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Atribuir el débito de las líneas de cuentas hijas a su cuenta padre; cuentas sin padre excluidas.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "parent_account_id",
+            "parent_account_code",
+            "parent_account_name",
+            "total_debit"
+          ],
+          "columnas_ia": [
+            "id",
+            "code",
+            "name",
+            "total_debit"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "parent_account_id": 0,
+            "parent_account_code": 0,
+            "parent_account_name": 0,
+            "total_debit": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "code": 0,
+            "name": 0,
+            "total_debit": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "parent_account_id": "id",
+              "parent_account_code": "code",
+              "parent_account_name": "name",
+              "total_debit": "total_debit"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "hijos_suman_al_padre",
+          "proposito": "Dos cuentas hijas acumulan en la misma cuenta padre",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "parent_account_id",
+            "parent_account_code",
+            "parent_account_name",
+            "total_debit"
+          ],
+          "columnas_ia": [
+            "id",
+            "code",
+            "name",
+            "total_debit"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "parent_account_id": 0,
+            "parent_account_code": 0,
+            "parent_account_name": 0,
+            "total_debit": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "code": 0,
+            "name": 0,
+            "total_debit": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "parent_account_id": "id",
+              "parent_account_code": "code",
+              "parent_account_name": "name",
+              "total_debit": "total_debit"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "periodo_y_padres",
+          "proposito": "Excluir asiento fuera del periodo y cuenta sin padre",
+          "ordenado_segun_ia": false,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "parent_account_id",
+            "parent_account_code",
+            "parent_account_name",
+            "total_debit"
+          ],
+          "columnas_ia": [
+            "id",
+            "code",
+            "name",
+            "total_debit"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "parent_account_id": 0,
+            "parent_account_code": 0,
+            "parent_account_name": 0,
+            "total_debit": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "code": 0,
+            "name": 0,
+            "total_debit": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "parent_account_id": "id",
+              "parent_account_code": "code",
+              "parent_account_name": "name",
+              "total_debit": "total_debit"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 3,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          true,
+          true
+        ]
+      }
+    },
+    "BDEV2-0014": {
+      "ordenado_por_contrato": true,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Contar asientos distintos por cuenta, no líneas, y aplicar ranking con desempate PK.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "account_id",
+            "code",
+            "name",
+            "journal_entry_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "code",
+            "name",
+            "journal_entry_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "account_id": 0,
+            "code": 0,
+            "name": 0,
+            "journal_entry_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "code": 0,
+            "name": 0,
+            "journal_entry_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "account_id": "id",
+              "code": "code",
+              "name": "name",
+              "journal_entry_count": "journal_entry_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "distinct_y_empate",
+          "proposito": "Múltiples líneas de un mismo asiento no cuentan doble; top 2 desempata por PK",
+          "ordenado_segun_ia": true,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "account_id",
+            "code",
+            "name",
+            "journal_entry_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "code",
+            "name",
+            "journal_entry_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "account_id": 0,
+            "code": 0,
+            "name": 0,
+            "journal_entry_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "code": 0,
+            "name": 0,
+            "journal_entry_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "account_id": "id",
+              "code": "code",
+              "name": "name",
+              "journal_entry_count": "journal_entry_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "periodo_y_ranking",
+          "proposito": "Excluye asientos fuera de la ventana",
+          "ordenado_segun_ia": true,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "account_id",
+            "code",
+            "name",
+            "journal_entry_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "code",
+            "name",
+            "journal_entry_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "account_id": 0,
+            "code": 0,
+            "name": 0,
+            "journal_entry_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "code": 0,
+            "name": 0,
+            "journal_entry_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "account_id": "id",
+              "code": "code",
+              "name": "name",
+              "journal_entry_count": "journal_entry_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 3,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          true,
+          true
+        ]
+      }
+    },
+    "BDEV2-0015": {
+      "ordenado_por_contrato": true,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "EQUIVALENTE_EN_ESCENARIOS",
+      "interpretacion_ia": "Contar asientos del libro Diario por fecha, sin días faltantes.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 3,
+          "ex": true,
+          "ex_contrato": true,
+          "motivo": "",
+          "filas_pred": 3,
+          "columnas_gold": [
+            "journal_entry_date",
+            "journal_entry_count"
+          ],
+          "columnas_ia": [
+            "journal_entry_date",
+            "journal_entry_count"
+          ],
+          "tipos_gold": [
+            "date",
+            "num"
+          ],
+          "tipos_ia": [
+            "date",
+            "num"
+          ],
+          "nulos_gold": {
+            "journal_entry_date": 0,
+            "journal_entry_count": 0
+          },
+          "nulos_ia": {
+            "journal_entry_date": 0,
+            "journal_entry_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "journal_entry_date": "journal_entry_date",
+              "journal_entry_count": "journal_entry_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "diario_por_dia",
+          "proposito": "Agrupar solo asientos del libro Diario, con días vacíos omitidos",
+          "ordenado_segun_ia": true,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": true,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": true,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "journal_entry_date",
+            "journal_entry_count"
+          ],
+          "columnas_ia": [
+            "journal_entry_date",
+            "journal_entry_count"
+          ],
+          "tipos_gold": [
+            "date",
+            "num"
+          ],
+          "tipos_ia": [
+            "date",
+            "num"
+          ],
+          "nulos_gold": {
+            "journal_entry_date": 0,
+            "journal_entry_count": 0
+          },
+          "nulos_ia": {
+            "journal_entry_date": 0,
+            "journal_entry_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "journal_entry_date": "journal_entry_date",
+              "journal_entry_count": "journal_entry_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "extremos_del_periodo",
+          "proposito": "Excluir asiento del día 8 y uno del mes anterior",
+          "ordenado_segun_ia": true,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": true,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": true,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "journal_entry_date",
+            "journal_entry_count"
+          ],
+          "columnas_ia": [
+            "journal_entry_date",
+            "journal_entry_count"
+          ],
+          "tipos_gold": [
+            "date",
+            "num"
+          ],
+          "tipos_ia": [
+            "date",
+            "num"
+          ],
+          "nulos_gold": {
+            "journal_entry_date": 0,
+            "journal_entry_count": 0
+          },
+          "nulos_ia": {
+            "journal_entry_date": 0,
+            "journal_entry_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "journal_entry_date": "journal_entry_date",
+              "journal_entry_count": "journal_entry_count"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 3,
+        "ex_contrato_nombres": 3,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          true,
+          true
+        ]
+      }
+    },
+    "BDEV2-0016": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Sumar debe y haber por cuenta de un asiento identificado por código.",
+      "ambiguedades_ia": [],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "account_id",
+            "code",
+            "name",
+            "total_debit",
+            "total_credit"
+          ],
+          "columnas_ia": [
+            "id",
+            "code",
+            "name",
+            "total_debit",
+            "total_credit"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "account_id": 0,
+            "code": 0,
+            "name": 0,
+            "total_debit": 0,
+            "total_credit": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "code": 0,
+            "name": 0,
+            "total_debit": 0,
+            "total_credit": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "account_id": "id",
+              "code": "code",
+              "name": "name",
+              "total_debit": "total_debit",
+              "total_credit": "total_credit"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "varias_lineas_por_cuenta",
+          "proposito": "Agrupación por cuenta dentro del mismo asiento",
+          "ordenado_segun_ia": false,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "account_id",
+            "code",
+            "name",
+            "total_debit",
+            "total_credit"
+          ],
+          "columnas_ia": [
+            "id",
+            "code",
+            "name",
+            "total_debit",
+            "total_credit"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "account_id": 0,
+            "code": 0,
+            "name": 0,
+            "total_debit": 0,
+            "total_credit": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "code": 0,
+            "name": 0,
+            "total_debit": 0,
+            "total_credit": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "account_id": "id",
+              "code": "code",
+              "name": "name",
+              "total_debit": "total_debit",
+              "total_credit": "total_credit"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "escenario": "solo_codigo_solicitado",
+          "proposito": "El resto de asientos no contribuye",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": true
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": true,
+          "ex_contrato": false,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "account_id",
+            "code",
+            "name",
+            "total_debit",
+            "total_credit"
+          ],
+          "columnas_ia": [
+            "id",
+            "code",
+            "name",
+            "total_debit",
+            "total_credit"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "account_id": 0,
+            "code": 0,
+            "name": 0,
+            "total_debit": 0,
+            "total_credit": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "code": 0,
+            "name": 0,
+            "total_debit": 0,
+            "total_credit": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "account_id": "id",
+              "code": "code",
+              "name": "name",
+              "total_debit": "total_debit",
+              "total_credit": "total_credit"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 3,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          true,
+          true
+        ]
+      }
+    },
+    "BDEV2-0017": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "EQUIVALENTE_EN_ESCENARIOS",
+      "interpretacion_ia": "Comparar dos totales de fuentes y columnas temporales separadas, conservando una fila si una fuente no tiene datos.",
+      "ambiguedades_ia": [
+        "invoiced_sales_total no declara agregación explícita en catálogo, pero la evidencia pide total por período; se interpreta como SUM."
+      ],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 1,
+          "ex": true,
+          "ex_contrato": true,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "dish_sales_amount",
+            "invoiced_sales_total"
+          ],
+          "columnas_ia": [
+            "dish_sales_amount",
+            "invoiced_sales_total"
+          ],
+          "tipos_gold": [
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "dish_sales_amount": 0,
+            "invoiced_sales_total": 0
+          },
+          "nulos_ia": {
+            "dish_sales_amount": 0,
+            "invoiced_sales_total": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "dish_sales_amount": "dish_sales_amount",
+              "invoiced_sales_total": "invoiced_sales_total"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        },
+        {
+          "fixture": 1,
+          "filas_gold": 1,
+          "ex": true,
+          "ex_contrato": true,
+          "motivo": "",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "dish_sales_amount",
+            "invoiced_sales_total"
+          ],
+          "columnas_ia": [
+            "dish_sales_amount",
+            "invoiced_sales_total"
+          ],
+          "tipos_gold": [
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "dish_sales_amount": 0,
+            "invoiced_sales_total": 0
+          },
+          "nulos_ia": {
+            "dish_sales_amount": 0,
+            "invoiced_sales_total": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "dish_sales_amount": "dish_sales_amount",
+              "invoiced_sales_total": "invoiced_sales_total"
+            },
+            "solo_gold": [],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          }
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "totales_fuentes_separadas",
+          "proposito": "No multiplicar por JOIN; ordenar por fecha de su propia fuente",
+          "no_cargable": "ValueError: sales_invoice.customer_id: FK obligatoria sin valor en el fixture"
+        },
+        {
+          "escenario": "fuentes_sin_filas",
+          "proposito": "Si faltan órdenes, su total es cero sin borrar facturas",
+          "no_cargable": "ValueError: sales_invoice.customer_id: FK obligatoria sin valor en el fixture"
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 2,
+        "ex_valores_tipos": 2,
+        "ex_contrato_nombres": 2,
+        "iguales_en_columnas_emparejadas": 2,
+        "motivos": {},
+        "errores_ia": 0,
+        "escenarios_no_cargables": 2,
+        "gold_coincide_con_esperado_ia": []
+      }
+    },
+    "BDEV2-0018": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Agrupar por proveedor las facturas de compra sin referencia en journal_entry.",
+      "ambiguedades_ia": [
+        "ruc se marca recomendado pero no aprobado; se excluye."
+      ],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supplier_id",
+            "business_name",
+            "ruc",
+            "purchase_invoice_count",
+            "purchase_invoiced_total"
+          ],
+          "columnas_ia": [
+            "id",
+            "business_name",
+            "purchase_invoice_count",
+            "purchase_invoiced_total"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supplier_id": 0,
+            "business_name": 0,
+            "ruc": 0,
+            "purchase_invoice_count": 0,
+            "purchase_invoiced_total": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "business_name": 0,
+            "purchase_invoice_count": 0,
+            "purchase_invoiced_total": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supplier_id": "id",
+              "business_name": "business_name",
+              "purchase_invoice_count": "purchase_invoice_count",
+              "purchase_invoiced_total": "purchase_invoiced_total"
+            },
+            "solo_gold": [
+              "ruc"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "1",
+              "Proveedor 1",
+              "20500000001",
+              "2",
+              "7E+1"
+            ],
+            [
+              "2",
+              "Proveedor 2",
+              "20500000002",
+              "1",
+              "7E+1"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "1",
+              "Proveedor 1",
+              "2",
+              "7E+1"
+            ],
+            [
+              "2",
+              "Proveedor 2",
+              "1",
+              "7E+1"
+            ]
+          ]
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "anti_join_de_asientos",
+          "proposito": "Facturas con uno o más asientos excluidas por completo",
+          "ordenado_segun_ia": false,
+          "filas_gold": 2,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": false
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "supplier_id",
+            "business_name",
+            "ruc",
+            "purchase_invoice_count",
+            "purchase_invoiced_total"
+          ],
+          "columnas_ia": [
+            "id",
+            "business_name",
+            "purchase_invoice_count",
+            "purchase_invoiced_total"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supplier_id": 0,
+            "business_name": 0,
+            "ruc": 0,
+            "purchase_invoice_count": 0,
+            "purchase_invoiced_total": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "business_name": 0,
+            "purchase_invoice_count": 0,
+            "purchase_invoiced_total": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supplier_id": "id",
+              "business_name": "business_name",
+              "purchase_invoice_count": "purchase_invoice_count",
+              "purchase_invoiced_total": "purchase_invoiced_total"
+            },
+            "solo_gold": [
+              "ruc"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "1",
+              "Proveedor1",
+              "x",
+              "1",
+              "1E+2"
+            ],
+            [
+              "2",
+              "Proveedor2",
+              "x",
+              "1",
+              "6E+1"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "1",
+              "Proveedor1",
+              "1",
+              "1E+2"
+            ],
+            [
+              "2",
+              "Proveedor2",
+              "1",
+              "6E+1"
+            ]
+          ]
+        },
+        {
+          "escenario": "sin_asiento_y_periodo",
+          "proposito": "Excluir factura fuera del período y proveedores sin facturas elegibles",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": false
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "supplier_id",
+            "business_name",
+            "ruc",
+            "purchase_invoice_count",
+            "purchase_invoiced_total"
+          ],
+          "columnas_ia": [
+            "id",
+            "business_name",
+            "purchase_invoice_count",
+            "purchase_invoiced_total"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "text",
+            "num",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "supplier_id": 0,
+            "business_name": 0,
+            "ruc": 0,
+            "purchase_invoice_count": 0,
+            "purchase_invoiced_total": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "business_name": 0,
+            "purchase_invoice_count": 0,
+            "purchase_invoiced_total": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "supplier_id": "id",
+              "business_name": "business_name",
+              "purchase_invoice_count": "purchase_invoice_count",
+              "purchase_invoiced_total": "purchase_invoiced_total"
+            },
+            "solo_gold": [
+              "ruc"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "1",
+              "Proveedor1",
+              "x",
+              "1",
+              "25"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "1",
+              "Proveedor1",
+              "1",
+              "25"
+            ]
+          ]
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 0,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {
+          "nº de columnas": 3
+        },
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          false,
+          false
+        ]
+      }
+    },
+    "BDEV2-0019": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Listar facturas de compra con al menos un asiento y contar sus asientos.",
+      "ambiguedades_ia": [
+        "voucher_type recomendado se omite a falta de política aprobada."
+      ],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "purchase_invoice_id",
+            "series",
+            "number",
+            "voucher_type",
+            "journal_entry_count"
+          ],
+          "columnas_ia": [
+            "id",
+            "series",
+            "number",
+            "journal_entry_count"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "num",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num"
+          ],
+          "nulos_gold": {
+            "purchase_invoice_id": 0,
+            "series": 0,
+            "number": 0,
+            "voucher_type": 0,
+            "journal_entry_count": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "series": 0,
+            "number": 0,
+            "journal_entry_count": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "purchase_invoice_id": "id",
+              "series": "series",
+              "number": "number",
+              "journal_entry_count": "journal_entry_count"
+            },
+            "solo_gold": [
+              "voucher_type"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "1",
+              "E001",
+              "1",
+              "FAC",
+              "2"
+            ],
+            [
+              "3",
+              "E001",
+              "3",
+              "FAC",
+              "1"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "1",
+              "E001",
+              "1",
+              "2"
+            ],
+            [
+              "3",
+              "E001",
+              "3",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "varios_asientos_por_factura",
+          "proposito": "Factura con dos asientos aparece una sola vez con count=2",
+          "no_cargable": "ForeignKeyViolation: insert or update on table \"purchase_invoice\" violates foreign key constraint \"purchase_invoice_supplier_id_fkey\"\nDETAIL:  Key (supplier_id)=(1) is not present in table \"supplier\"."
+        },
+        {
+          "escenario": "fin_exclusivo",
+          "proposito": "Factura en abril excluida aunque tenga asiento",
+          "no_cargable": "ForeignKeyViolation: insert or update on table \"purchase_invoice\" violates foreign key constraint \"purchase_invoice_supplier_id_fkey\"\nDETAIL:  Key (supplier_id)=(1) is not present in table \"supplier\"."
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 1,
+        "ex_valores_tipos": 0,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 1,
+        "motivos": {
+          "nº de columnas": 1
+        },
+        "errores_ia": 0,
+        "escenarios_no_cargables": 2,
+        "gold_coincide_con_esperado_ia": []
+      }
+    },
+    "BDEV2-0020": {
+      "ordenado_por_contrato": false,
+      "errores_formato_envio": [],
+      "prevalidacion_sql_ia": null,
+      "equivalencia_generica": "NO_EQUIVALENTE",
+      "interpretacion_ia": "Listar facturas de venta con al menos un asiento sin duplicarlas por la multiplicidad de asientos.",
+      "ambiguedades_ia": [
+        "voucher_type y document_number son recomendados y se omiten hasta definir política de salida."
+      ],
+      "fixtures_autor": [
+        {
+          "fixture": 0,
+          "filas_gold": 2,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 2,
+          "columnas_gold": [
+            "sales_invoice_id",
+            "series",
+            "number",
+            "voucher_type",
+            "customer_id",
+            "first_name",
+            "last_name",
+            "document_number",
+            "invoiced_sales_total"
+          ],
+          "columnas_ia": [
+            "id",
+            "series",
+            "number",
+            "customer_id",
+            "first_name",
+            "last_name",
+            "invoiced_sales_total"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "num",
+            "text",
+            "num",
+            "text",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "sales_invoice_id": 0,
+            "series": 0,
+            "number": 0,
+            "voucher_type": 0,
+            "customer_id": 0,
+            "first_name": 0,
+            "last_name": 0,
+            "document_number": 0,
+            "invoiced_sales_total": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "series": 0,
+            "number": 0,
+            "customer_id": 0,
+            "first_name": 0,
+            "last_name": 0,
+            "invoiced_sales_total": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "sales_invoice_id": "id",
+              "series": "series",
+              "number": "number",
+              "customer_id": "customer_id",
+              "first_name": "first_name",
+              "last_name": "last_name",
+              "invoiced_sales_total": "invoiced_sales_total"
+            },
+            "solo_gold": [
+              "voucher_type",
+              "document_number"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "1",
+              "F001",
+              "1",
+              "FAC",
+              "1",
+              "Ana",
+              "Rios",
+              "10000001",
+              "8E+1"
+            ],
+            [
+              "3",
+              "F001",
+              "3",
+              "FAC",
+              "2",
+              "Luis",
+              "Vega",
+              "10000002",
+              "33.3"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "1",
+              "F001",
+              "1",
+              "1",
+              "Ana",
+              "Rios",
+              "8E+1"
+            ],
+            [
+              "3",
+              "F001",
+              "3",
+              "2",
+              "Luis",
+              "Vega",
+              "33.3"
+            ]
+          ]
+        }
+      ],
+      "escenarios_ia": [
+        {
+          "escenario": "multiples_asientos_sin_duplicar",
+          "proposito": "Dos asientos de una factura no duplican su fila ni el importe",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": false
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "sales_invoice_id",
+            "series",
+            "number",
+            "voucher_type",
+            "customer_id",
+            "first_name",
+            "last_name",
+            "document_number",
+            "invoiced_sales_total"
+          ],
+          "columnas_ia": [
+            "id",
+            "series",
+            "number",
+            "customer_id",
+            "first_name",
+            "last_name",
+            "invoiced_sales_total"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "num",
+            "text",
+            "num",
+            "text",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "sales_invoice_id": 0,
+            "series": 0,
+            "number": 0,
+            "voucher_type": 0,
+            "customer_id": 0,
+            "first_name": 0,
+            "last_name": 0,
+            "document_number": 0,
+            "invoiced_sales_total": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "series": 0,
+            "number": 0,
+            "customer_id": 0,
+            "first_name": 0,
+            "last_name": 0,
+            "invoiced_sales_total": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "sales_invoice_id": "id",
+              "series": "series",
+              "number": "number",
+              "customer_id": "customer_id",
+              "first_name": "first_name",
+              "last_name": "last_name",
+              "invoiced_sales_total": "invoiced_sales_total"
+            },
+            "solo_gold": [
+              "voucher_type",
+              "document_number"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "1",
+              "B001",
+              "1",
+              "x",
+              "1",
+              "Nombre1",
+              "Apellido1",
+              "x",
+              "125"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "1",
+              "B001",
+              "1",
+              "1",
+              "Nombre1",
+              "Apellido1",
+              "125"
+            ]
+          ]
+        },
+        {
+          "escenario": "limite_mes",
+          "proposito": "Factura de marzo fuera; con asiento único en febrero sí entra",
+          "ordenado_segun_ia": false,
+          "filas_gold": 1,
+          "gold_vs_esperado_ia": {
+            "con_nombres": false,
+            "solo_valores": false
+          },
+          "ia_vs_esperado_ia": true,
+          "ex": false,
+          "ex_contrato": false,
+          "motivo": "nº de columnas",
+          "filas_pred": 1,
+          "columnas_gold": [
+            "sales_invoice_id",
+            "series",
+            "number",
+            "voucher_type",
+            "customer_id",
+            "first_name",
+            "last_name",
+            "document_number",
+            "invoiced_sales_total"
+          ],
+          "columnas_ia": [
+            "id",
+            "series",
+            "number",
+            "customer_id",
+            "first_name",
+            "last_name",
+            "invoiced_sales_total"
+          ],
+          "tipos_gold": [
+            "num",
+            "text",
+            "num",
+            "text",
+            "num",
+            "text",
+            "text",
+            "text",
+            "num"
+          ],
+          "tipos_ia": [
+            "num",
+            "text",
+            "num",
+            "num",
+            "text",
+            "text",
+            "num"
+          ],
+          "nulos_gold": {
+            "sales_invoice_id": 0,
+            "series": 0,
+            "number": 0,
+            "voucher_type": 0,
+            "customer_id": 0,
+            "first_name": 0,
+            "last_name": 0,
+            "document_number": 0,
+            "invoiced_sales_total": 0
+          },
+          "nulos_ia": {
+            "id": 0,
+            "series": 0,
+            "number": 0,
+            "customer_id": 0,
+            "first_name": 0,
+            "last_name": 0,
+            "invoiced_sales_total": 0
+          },
+          "alineacion": {
+            "evaluable": true,
+            "pares": {
+              "sales_invoice_id": "id",
+              "series": "series",
+              "number": "number",
+              "customer_id": "customer_id",
+              "first_name": "first_name",
+              "last_name": "last_name",
+              "invoiced_sales_total": "invoiced_sales_total"
+            },
+            "solo_gold": [
+              "voucher_type",
+              "document_number"
+            ],
+            "solo_ia": [],
+            "filas_iguales_en_columnas_emparejadas": true
+          },
+          "muestra_solo_gold": [
+            [
+              "2",
+              "B001",
+              "2",
+              "x",
+              "2",
+              "Nombre2",
+              "Apellido2",
+              "x",
+              "9E+1"
+            ]
+          ],
+          "muestra_solo_ia": [
+            [
+              "2",
+              "B001",
+              "2",
+              "2",
+              "Nombre2",
+              "Apellido2",
+              "9E+1"
+            ]
+          ]
+        }
+      ],
+      "resumen": {
+        "escenarios_comparados": 3,
+        "ex_valores_tipos": 0,
+        "ex_contrato_nombres": 0,
+        "iguales_en_columnas_emparejadas": 3,
+        "motivos": {
+          "nº de columnas": 3
+        },
+        "errores_ia": 0,
+        "escenarios_no_cargables": 0,
+        "gold_coincide_con_esperado_ia": [
+          false,
+          false
+        ]
+      }
+    }
+  }
+}

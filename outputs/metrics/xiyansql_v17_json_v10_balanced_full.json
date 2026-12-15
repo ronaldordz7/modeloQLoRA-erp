@@ -1,0 +1,14 @@
+{
+  "experiment_id": "xiyansql_v17_json_v10_balanced",
+  "dataset_id": "v1.7_json_v1.0_balanced",
+  "dataset_contract_version": "1.0",
+  "train_examples_available": 400,
+  "train_examples_used": 400,
+  "validation_examples": 7,
+  "config_path": "configs/qlora_v17_json_v10_balanced.yaml",
+  "mode": "full",
+  "optimizer_steps": 100,
+  "train_loss_mean": 0.1682956146262586,
+  "peak_vram_gib": 9.481890678405762,
+  "validation_loss": 0.12755874704037393
+}

@@ -1,0 +1,279 @@
+{
+  "fecha_utc": "2026-11-08T16:14:43+00:00",
+  "certificacion": "NO_CERTIFICADA",
+  "revision_humana": "PENDIENTE — ninguna certificación humana declarada",
+  "uso": "solo evaluación; prohibido construir/seleccionar/corregir TRAIN con estos Gold o escenarios (el generador v2.1 solo usa sus firmas hash para excluir coincidencias)",
+  "casos": {
+    "EV21-JER-01": "fa03c696ccb0c3d265f0dd90387c78d6b694d6cc6c4bc061114bf48c73cb8864",
+    "EV21-JER-02": "64cbc8c6e106934f1d0e01e7e0cd9397dbd57cde16c022db67c00b811e0bdd03",
+    "EV21-JER-03": "5296407037d01fa12a032d7579877b6e52eddbf9bcc313ff8a5faf977e5994b2",
+    "EV21-JER-04": "3a45ead6a54d0c0cbe8246c2890bd15a9ff3afaf0b2a3f6d5fa1aec612788e01",
+    "EV21-JER-05": "9a9cbdd7be14ab7397b10b8985c1c1d72d947d1b43bc118e994eb71777c4d6a4",
+    "EV21-CTE2-01": "78dd2074d07625a69281666b799529016cdce6c033f42410d8187208eb56c10d",
+    "EV21-CTE2-02": "eb8ed034247fe011ba047b2c7ba478e216ccb7a3a837022f468c64aa1f1a77c7",
+    "EV21-CTE2-03": "9ebde7931cc0e7c909bae916307804962627aae7943dd61b3dddab591b07d8a7",
+    "EV21-CTE2-04": "741584fe901890ffb5f8ba3060bda80e2e1055dc0155690a513d98d14940a413",
+    "EV21-CTE2-05": "1dc58853ca697559d48ac034d75c6f001f80130ffb394f15d76bcec7a5f11a06",
+    "EV21-TMP-01": "7b49bf3e36e7ba957c55988701006a1b0979d6e6fa769bfc15fc21203efb920b",
+    "EV21-TMP-02": "246fe2d8f18ce1f07c0f61db66f60c31fb0fc5bfeab870aecfc18b0a89a3d01d",
+    "EV21-TMP-03": "690179a7b6bc66ce8a152030c3971e3516d2df91cf6a7078e213aaf21663a5b5",
+    "EV21-TMP-04": "2a5d3a7f80fcebb05e31cbafc2056a66675ba3b429ab330ff150af11ce386f65",
+    "EV21-TMP-05": "0eb06f175881709f807fc26f18f7aa1278cbb4e3b1eafab06d7f29a8cbf29d83",
+    "EV21-EXI-01": "46d2d68e2972e2d30e677b76488b83bf6988cc1ea66d43e194f25d4e47539d7d",
+    "EV21-EXI-02": "53c767e093645431c069c74f0f49d1fef4e7bddb7062f2edd0f081a5370ec4a0",
+    "EV21-EXI-03": "7f6a58a87af0598d2eaf5fc7abb6fecc5df7d97fce9b94a73d78d7b1183e9188",
+    "EV21-EXI-04": "419e11fe10a3135cc6c5fde574afb9b62e138b1b62d1eceb4949f59d536b0b70",
+    "EV21-EXI-05": "16da1ba474264a9e12841367242a954392d32ddf23c3316695a4b0a3941c5bab",
+    "EV21-ESC-01": "2f1903a898c5e45270b0d6518620b85e7ef0551e767d27c62e533fbf33767515",
+    "EV21-ESC-02": "010579e35539c17f9b13a1e604cfed19fe84e60a676b77f0a034867d7b10f8b9",
+    "EV21-ESC-03": "38a0637ff61c5134a786cdcc1347b44582deea59efaff47a6acee03abb3e6dea",
+    "EV21-ESC-04": "f67c18970af623dc78f9c6f02e75bc4c3a124da238a8d79f6f7f6c64e27d17d0",
+    "EV21-ESC-05": "98c610997460091dcff08bae12c1edb48929c87a7d5c0fd92abd5cdfc18d8776",
+    "EV21-PRO-01": "d0c097a93d68d42e49a01d6fb25740ac37cdbedf884018f274c679dc73e8d2bd",
+    "EV21-PRO-02": "d624089c92019ba54737c1a9311040bad1e5e22de1ace97d25df7552216b4d8d",
+    "EV21-PRO-03": "a6005006914aa946785abe2d50cd6bea9e04387de4a0d9b7414ccbb540453189",
+    "EV21-PRO-04": "5280a131cf7cdfecc653c2ff6b2363eb373492381164293e58648224383e3fc2",
+    "EV21-PRO-05": "7b86a3baccd1c32d2c612550131659d6c407730226721eab669ed227349492d9"
+  },
+  "familias": {
+    "JERARQUIA_PADRE": 5,
+    "CTE_DOS_RUTAS": 5,
+    "TEMPORAL_DERIVADA": 5,
+    "EXISTS_METRICA": 5,
+    "CTE_ESCALAR_COALESCE": 5,
+    "PROYECCION_ORDENADA": 5
+  },
+  "archivos": {
+    "eval_30.jsonl": "70f6fedb4a3c9091f1505e6a9e5cdbd9a86595943f6c3e0da68e458087c62ebe",
+    "eval_30_fixtures.json": "3cbb452dd484a11db7ef379d00e516e29190a890369b82e5b7d281f4e1597b9b"
+  },
+  "huella_exploratoria": "b3168a85997041537b00634edb310f2b5e9e94607e52779e9d6f37d59b13b12c",
+  "generador_sha256": "9a919c05ddc118af0bbb17d0afa0cb8e568e7155999c4dd61177e41908a49994",
+  "autocomprobacion_evaluador": {
+    "EX_gold": "30/30",
+    "mutantes_no_distinguidos": [
+      "EV21-CTE2-01",
+      "EV21-CTE2-02",
+      "EV21-CTE2-03",
+      "EV21-CTE2-04",
+      "EV21-CTE2-05",
+      "EV21-ESC-01",
+      "EV21-ESC-02",
+      "EV21-ESC-03",
+      "EV21-ESC-04",
+      "EV21-ESC-05",
+      "EV21-EXI-01",
+      "EV21-EXI-02",
+      "EV21-EXI-03",
+      "EV21-EXI-04",
+      "EV21-EXI-05",
+      "EV21-JER-01",
+      "EV21-JER-02",
+      "EV21-JER-03",
+      "EV21-JER-04",
+      "EV21-JER-05",
+      "EV21-PRO-01",
+      "EV21-PRO-02",
+      "EV21-PRO-03",
+      "EV21-PRO-04",
+      "EV21-PRO-05",
+      "EV21-TMP-01",
+      "EV21-TMP-02",
+      "EV21-TMP-03",
+      "EV21-TMP-04",
+      "EV21-TMP-05"
+    ]
+  },
+  "separacion": {
+    "coincidencias_DEV": 0,
+    "coincidencias_TRAIN_v20x_sql": 0,
+    "firma_plantilla_compartida_con_TRAIN_v20x": [
+      "EV21-JER-03",
+      "EV21-JER-04",
+      "EV21-PRO-05",
+      "EV21-TMP-01"
+    ]
+  },
+  "por_caso": {
+    "EV21-JER-01": {
+      "familia": "JERARQUIA_PADRE",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-JER-02": {
+      "familia": "JERARQUIA_PADRE",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-JER-03": {
+      "familia": "JERARQUIA_PADRE",
+      "escenarios": 1,
+      "errores_distinguidos": "1/1",
+      "firma_plantilla_en_train_v20x": true
+    },
+    "EV21-JER-04": {
+      "familia": "JERARQUIA_PADRE",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": true
+    },
+    "EV21-JER-05": {
+      "familia": "JERARQUIA_PADRE",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-CTE2-01": {
+      "familia": "CTE_DOS_RUTAS",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-CTE2-02": {
+      "familia": "CTE_DOS_RUTAS",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-CTE2-03": {
+      "familia": "CTE_DOS_RUTAS",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-CTE2-04": {
+      "familia": "CTE_DOS_RUTAS",
+      "escenarios": 1,
+      "errores_distinguidos": "1/1",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-CTE2-05": {
+      "familia": "CTE_DOS_RUTAS",
+      "escenarios": 1,
+      "errores_distinguidos": "1/1",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-TMP-01": {
+      "familia": "TEMPORAL_DERIVADA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": true
+    },
+    "EV21-TMP-02": {
+      "familia": "TEMPORAL_DERIVADA",
+      "escenarios": 1,
+      "errores_distinguidos": "1/1",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-TMP-03": {
+      "familia": "TEMPORAL_DERIVADA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-TMP-04": {
+      "familia": "TEMPORAL_DERIVADA",
+      "escenarios": 1,
+      "errores_distinguidos": "1/1",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-TMP-05": {
+      "familia": "TEMPORAL_DERIVADA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-EXI-01": {
+      "familia": "EXISTS_METRICA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-EXI-02": {
+      "familia": "EXISTS_METRICA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-EXI-03": {
+      "familia": "EXISTS_METRICA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-EXI-04": {
+      "familia": "EXISTS_METRICA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-EXI-05": {
+      "familia": "EXISTS_METRICA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-ESC-01": {
+      "familia": "CTE_ESCALAR_COALESCE",
+      "escenarios": 2,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-ESC-02": {
+      "familia": "CTE_ESCALAR_COALESCE",
+      "escenarios": 2,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-ESC-03": {
+      "familia": "CTE_ESCALAR_COALESCE",
+      "escenarios": 2,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-ESC-04": {
+      "familia": "CTE_ESCALAR_COALESCE",
+      "escenarios": 2,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-ESC-05": {
+      "familia": "CTE_ESCALAR_COALESCE",
+      "escenarios": 2,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-PRO-01": {
+      "familia": "PROYECCION_ORDENADA",
+      "escenarios": 1,
+      "errores_distinguidos": "1/1",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-PRO-02": {
+      "familia": "PROYECCION_ORDENADA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-PRO-03": {
+      "familia": "PROYECCION_ORDENADA",
+      "escenarios": 1,
+      "errores_distinguidos": "1/1",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-PRO-04": {
+      "familia": "PROYECCION_ORDENADA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": false
+    },
+    "EV21-PRO-05": {
+      "familia": "PROYECCION_ORDENADA",
+      "escenarios": 1,
+      "errores_distinguidos": "2/2",
+      "firma_plantilla_en_train_v20x": true
+    }
+  }
+}

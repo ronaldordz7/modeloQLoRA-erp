@@ -1,0 +1,38 @@
+{
+  "version": "v2.0_phase4_provisional",
+  "no_es_dataset_de_entrenamiento": true,
+  "aprobaciones_de_negocio_otorgadas": [],
+  "grupos": {
+    "1_VERIFICADO_SIN_CAMBIOS": 134,
+    "3A_CANDIDATO_POLITICA_PROPUESTA_PROBADO": 88,
+    "3B_BLOQUEADO_DECISION_NEGOCIO": 100,
+    "2_TRANSFORMACION_APROBADA_EQUIVALENTE": 78
+  },
+  "por_origen": {
+    "gold|1_VERIFICADO_SIN_CAMBIOS": 25,
+    "gold|2_TRANSFORMACION_APROBADA_EQUIVALENTE": 20,
+    "gold|3A_CANDIDATO_POLITICA_PROPUESTA_PROBADO": 26,
+    "gold|3B_BLOQUEADO_DECISION_NEGOCIO": 29,
+    "saldo|1_VERIFICADO_SIN_CAMBIOS": 24,
+    "variante|1_VERIFICADO_SIN_CAMBIOS": 85,
+    "variante|2_TRANSFORMACION_APROBADA_EQUIVALENTE": 58,
+    "variante|3A_CANDIDATO_POLITICA_PROPUESTA_PROBADO": 62,
+    "variante|3B_BLOQUEADO_DECISION_NEGOCIO": 71
+  },
+  "entradas_sha256": {
+    "data/processed/v2.0_safe_base_400/train_xiyansql.jsonl": "ebd2219b5bea82b434f341a2f3bc8091d5376eb83d5e97a5e85ac7cce28e4f56",
+    "configs/canonical_policies_v2.0_phase3.json": "044aab2aad598da785a6ba08d0c14ab389721a30415be0e5c4e67a89fbe0c4ea",
+    "audits/v2.0_phase3/equivalence_results_20261107T151935Z.json": "80f66444c2f043315cde78768b8ff76e66f7f24b65852cdda18c697eddc3ab27"
+  },
+  "salidas_sha256": {
+    "audits/v2.0_phase4/classification_400_phase4.csv": "6207331444a5e6bcfa7f2127b1364d8738d5e2fc13e4e2b409218ee7228c86c0",
+    "audits/v2.0_phase4/pg_results_phase4.json": "1ba57de5fd925a28691193d687b512e9d3af9e5f29feea3cfc16d26f0d1cfd78",
+    "audits/v2.0_phase4/pilot_validator_phase4.json": "c6a575084cef6230e7df50712dcf6dab2e3243024358b28893743f9957b53e5c",
+    "data/candidates/v2.0_phase4/group_1_VERIFICADO_SIN_CAMBIOS.jsonl": "514f29609f96ddaf43ba90a60b0be5e4e4d84c7cd7e726df59caa43ddae69a77",
+    "data/candidates/v2.0_phase4/group_2_TRANSFORMACION_APROBADA_EQUIVALENTE.jsonl": "2b75f577e2a7619890569cfcbefa9f2dfbf873017e84e21f11245445f0e40b2b",
+    "data/candidates/v2.0_phase4/group_3A_CANDIDATO_POLITICA_PROPUESTA_PROBADO.jsonl": "d72d37d0dee00d47e813c4c18764e59f9394327135336c6e35f2c88303e2b1e5",
+    "data/candidates/v2.0_phase4/group_3B_BLOQUEADO_DECISION_NEGOCIO.jsonl": "bb37cb13f41d399505946fc75e29600adacb95e1dc51e04521314b15b6a5e0ba",
+    "data/candidates/v2.0_phase4/resolutions_400.jsonl": "ff93ea160db09a3e4c7cb2a95cc874e830d3ae6a0ee365f5c55d7e10b5d739f0",
+    "data/candidates/v2.0_phase4/step_plan.jsonl": "642d9917ee6ca9c8029eeca64f42d052656af261a93382662771def24c69734a"
+  }
+}

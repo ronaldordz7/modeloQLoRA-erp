@@ -1,0 +1,35 @@
+{
+  "BDEV2-0005": {
+    "revisor": "IA:autoprueba-del-kit",
+    "humano_independiente": false,
+    "sql_coincide_fixtures": [
+      true
+    ],
+    "sql_coincide_genericos": "EQUIVALENTE_EN_ESCENARIOS",
+    "esperados_coinciden": null,
+    "estado": "PENDIENTE_REVISION_INDEPENDIENTE",
+    "certificado": false
+  },
+  "BDEV2-0010": {
+    "revisor": "IA:autoprueba-del-kit",
+    "humano_independiente": false,
+    "sql_coincide_fixtures": [
+      true
+    ],
+    "sql_coincide_genericos": "EQUIVALENTE_EN_ESCENARIOS",
+    "esperados_coinciden": null,
+    "estado": "PENDIENTE_REVISION_INDEPENDIENTE",
+    "certificado": false
+  },
+  "BDEV2-0015": {
+    "revisor": "IA:autoprueba-del-kit",
+    "humano_independiente": false,
+    "sql_coincide_fixtures": [
+      false
+    ],
+    "sql_coincide_genericos": "NO_EQUIVALENTE",
+    "esperados_coinciden": null,
+    "estado": "PENDIENTE_REVISION_INDEPENDIENTE",
+    "certificado": false
+  }
+}

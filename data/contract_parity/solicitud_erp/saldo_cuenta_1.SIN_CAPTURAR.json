@@ -1,0 +1,29 @@
+{
+  "estado_captura": "SIN_CAPTURAR",
+  "_instrucciones": "Un archivo por ejemplo real: production_examples/<ruta>_<n>.json. Lo suministra el responsable del ERP, sin que nadie de este proyecto acceda al ERP. Sustituir códigos de cuenta, RUC, documentos e importes por valores ficticios conservando el formato. Sin credenciales. Se valida con src/evaluation/contract_parity.py (intake_problems + check_production_example).",
+  "_por_ruta": {
+    "saldo_cuenta": "1 ejemplo: prompt exacto (con la evidencia que se envía HOY: original o parcheada v1.8.4), SQL devuelto por el modelo, columnas que exige result_adapter y si se añade P-4.",
+    "familia": "1 ejemplo por familia en uso (mínimo 1): prompt exacto, SQL devuelto y postprocesado aplicado.",
+    "libre": "1 ejemplo: prompt exacto, SQL devuelto y postprocesado aplicado."
+  },
+  "ruta": "saldo_cuenta",
+  "anonimizado": false,
+  "suministrado_por": "",
+  "fecha": "",
+  "version_erp_o_commit": "",
+  "prompt_text": "<texto exacto enviado al tokenizador, incluido ```sql final, con datos anonimizados>",
+  "mensajes_chat": [
+    {
+      "role": "user",
+      "content": "<igual a prompt_text>"
+    }
+  ],
+  "add_generation_prompt": true,
+  "sql_generado_por_el_modelo": "<SQL devuelto por el modelo, antes del postprocesado>",
+  "postprocesado_produccion": "<p. ej. filtro P-4 añadido, validaciones de result_adapter>",
+  "proyeccion_esperada_por_produccion": [
+    "<columnas exigidas por el adaptador de resultados (solo saldo_cuenta)>"
+  ],
+  "_nota_ruta": "1 ejemplo: prompt exacto (con la evidencia que se envía HOY: original o parcheada v1.8.4), SQL devuelto por el modelo, columnas que exige result_adapter y si se añade P-4.",
+  "_destino_cuando_se_capture": "data/contract_parity/production_examples/saldo_cuenta_1.json (quitar estado_captura y las claves que empiezan por _)"
+}

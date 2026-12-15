@@ -1,0 +1,129 @@
+{
+  "alcance": "Solo IDs y metadatos; no se reproduce contenido de la validación. Test congelado no abierto.",
+  "casos": [
+    {
+      "validacion_id": "LB-GOLD-0008",
+      "leakage_group": "LG05_entity_count_time",
+      "registros_entrenamiento_misma_firma": 84,
+      "ids_unicos_misma_firma": 35,
+      "familias_raiz": [
+        {
+          "familia_entrenamiento": "LB-GOLD-0059",
+          "registros": 84,
+          "template_id_igual": false,
+          "sql_family_igual": false,
+          "leakage_group_entrenamiento": null,
+          "creada_tras_diagnosticos_validacion": true,
+          "difiere_en": [
+            "dimensions",
+            "group_by",
+            "time",
+            "order_by"
+          ]
+        }
+      ],
+      "esqueleto_compartido": [
+        {
+          "dataset": "v1.7.1_json_v1.0_semantic",
+          "id": "LB-GOLD-0059-SEM-whole_period_metric-00",
+          "periodo_distinto": true
+        }
+      ]
+    },
+    {
+      "validacion_id": "LB-GOLD-0039",
+      "leakage_group": "LG05_entity_count_time",
+      "registros_entrenamiento_misma_firma": 15,
+      "ids_unicos_misma_firma": 5,
+      "familias_raiz": [
+        {
+          "familia_entrenamiento": "LB-GOLD-0099",
+          "registros": 15,
+          "template_id_igual": false,
+          "sql_family_igual": false,
+          "leakage_group_entrenamiento": null,
+          "creada_tras_diagnosticos_validacion": true,
+          "difiere_en": [
+            "dimensions",
+            "group_by",
+            "time"
+          ]
+        }
+      ],
+      "esqueleto_compartido": []
+    },
+    {
+      "validacion_id": "LB-GOLD-0026",
+      "leakage_group": "LG14_purchase_received_difference",
+      "registros_entrenamiento_misma_firma": 0,
+      "ids_unicos_misma_firma": 0,
+      "familias_raiz": [],
+      "esqueleto_compartido": []
+    },
+    {
+      "validacion_id": "LB-GOLD-0027",
+      "leakage_group": "LG14_purchase_received_difference",
+      "registros_entrenamiento_misma_firma": 0,
+      "ids_unicos_misma_firma": 0,
+      "familias_raiz": [],
+      "esqueleto_compartido": []
+    },
+    {
+      "validacion_id": "LB-GOLD-0046",
+      "leakage_group": "LG16_cross_billing_vs_payments",
+      "registros_entrenamiento_misma_firma": 0,
+      "ids_unicos_misma_firma": 0,
+      "familias_raiz": [],
+      "esqueleto_compartido": []
+    },
+    {
+      "validacion_id": "LB-GOLD-0047",
+      "leakage_group": "LG16_cross_billing_vs_payments",
+      "registros_entrenamiento_misma_firma": 0,
+      "ids_unicos_misma_firma": 0,
+      "familias_raiz": [],
+      "esqueleto_compartido": []
+    },
+    {
+      "validacion_id": "LB-GOLD-0003",
+      "leakage_group": "LG22_low_stock",
+      "registros_entrenamiento_misma_firma": 0,
+      "ids_unicos_misma_firma": 0,
+      "familias_raiz": [],
+      "esqueleto_compartido": []
+    }
+  ],
+  "resumen": {
+    "ids_unicos_con_firma_de_solicitud_compartida": 40,
+    "familias_raiz_de_entrenamiento_implicadas": [
+      "LB-GOLD-0059",
+      "LB-GOLD-0099"
+    ],
+    "validacion_afectada_por_firma": [
+      "LB-GOLD-0008",
+      "LB-GOLD-0039"
+    ],
+    "esqueletos_compartidos": [
+      [
+        "LB-GOLD-0008",
+        "LB-GOLD-0059-SEM-whole_period_metric-00",
+        "v1.7.1_json_v1.0_semantic"
+      ]
+    ],
+    "gold_train_creado_tras_diagnosticos_de_validacion": 65,
+    "generador_v1.7.1": {
+      "validation_used_for_generation": false,
+      "metodo_que_produjo_el_esqueleto": "whole_period_metric"
+    }
+  },
+  "diagnostico": {
+    "firmas": "Coincidencia estructural: misma métrica+sujeto+intención con distinto template_id, sql_family, dimensiones/agrupación y período. Inevitable con ~40 métricas; no es reutilización de familias.",
+    "esqueleto": "Colisión por derivación: la variante sintética LB-GOLD-0059-SEM-whole_period_metric-00 (solo en v1.7.1) eliminó la dimensión de una familia de entrenamiento y reprodujo la forma SQL de un caso de validación con otro mes. El generador declara no usar la validación: colisión accidental, pero el caso deja de ser independiente para el modelo v1.7.1.",
+    "sesgo_de_diseno": "65 de 100 Gold de entrenamiento se crearon después de diagnósticos sobre la validación (README: validación usada para diagnóstico y selección). Sin solapamiento de datos, pero la validación es un conjunto de desarrollo con sesgo optimista."
+  },
+  "recomendacion": [
+    "Mantener los 7 casos solo como diagnóstico de desarrollo, nunca como métrica de generalización.",
+    "Añadir advertencia: sesgo de diseño (65/100 Gold derivados tras sus diagnósticos) y colisión de esqueleto para v1.7.1 en el caso de recuento de pedidos.",
+    "No seleccionar hiperparámetros ni datos por su resultado; usar dev_v2 para desarrollo y el test congelado una sola vez al final."
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "fecha_utc": "2026-11-08T16:20:45+00:00",
+  "certificacion": "NO_CERTIFICADA",
+  "candidatos": 340,
+  "aprobados_verificacion": 236,
+  "seleccionados": 156,
+  "objetivo": {
+    "JERARQUIA_PADRE": 40,
+    "CTE_DOS_RUTAS": 40,
+    "TEMPORAL_DERIVADA": 30,
+    "EXISTS_METRICA": 30,
+    "CTE_ESCALAR_COALESCE": 20,
+    "PROYECCION_ORDENADA": 20
+  },
+  "por_categoria": {
+    "JERARQUIA_PADRE": {
+      "candidatos": 88,
+      "aprobados": 65,
+      "seleccionados": 40
+    },
+    "CTE_DOS_RUTAS": {
+      "candidatos": 80,
+      "aprobados": 57,
+      "seleccionados": 40
+    },
+    "TEMPORAL_DERIVADA": {
+      "candidatos": 51,
+      "aprobados": 16,
+      "seleccionados": 16
+    },
+    "EXISTS_METRICA": {
+      "candidatos": 48,
+      "aprobados": 43,
+      "seleccionados": 30
+    },
+    "CTE_ESCALAR_COALESCE": {
+      "candidatos": 49,
+      "aprobados": 45,
+      "seleccionados": 20
+    },
+    "PROYECCION_ORDENADA": {
+      "candidatos": 24,
+      "aprobados": 10,
+      "seleccionados": 10
+    }
+  },
+  "motivos_rechazo": {
+    "coincide con DEV": 83,
+    "negativa": 10,
+    "más de 2 ejemplos con el mismo esqueleto": 8,
+    "duplicado del TRAIN": 2,
+    "duplicado interno": 1
+  },
+  "esqueletos": {
+    "distintos_en_seleccion": 130,
+    "max_por_esqueleto": 2,
+    "seleccion_con_esqueleto_del_TRAIN": 0
+  },
+  "muestra_revision_manual": {
+    "semilla": 20261108,
+    "n": 16,
+    "ids": [
+      "LB-XS21-CTEDOS-024",
+      "LB-XS21-CTEDOS-051",
+      "LB-XS21-CTEESC-018",
+      "LB-XS21-CTEESC-019",
+      "LB-XS21-EXISTS-004",
+      "LB-XS21-EXISTS-009",
+      "LB-XS21-EXISTS-015",
+      "LB-XS21-EXISTS-022",
+      "LB-XS21-EXISTS-026",
+      "LB-XS21-JERARQ-005",
+      "LB-XS21-JERARQ-009",
+      "LB-XS21-JERARQ-028",
+      "LB-XS21-JERARQ-030",
+      "LB-XS21-JERARQ-037",
+      "LB-XS21-TEMPOR-017",
+      "LB-XS21-TEMPOR-044"
+    ],
+    "estado": "PENDIENTE_REVISION_MANUAL"
+  },
+  "entradas_sha256": {
+    "candidatos.jsonl": "4e11f15ce02bd684b1011dff014d878435ca5b8ab08cd1d76e1df0a550e223ee",
+    "train_v17": "081394f7ff24b07e7ddc445ebf900f6daaba265bd94d237467ef3bf9a3cb19c9"
+  },
+  "rechazos": {
+    "LB-XS21-JERARQ-001": [
+      "coincide con DEV (firmas ['firma_solicitud', 'firma_plantilla'])"
+    ],
+    "LB-XS21-JERARQ-002": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XS21-JERARQ-003": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XS21-JERARQ-004": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XS21-JERARQ-008": [
+      "coincide con DEV (firmas ['esqueleto'])"
+    ],
+    "LB-XS21-JERARQ-013": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-JERARQ-017": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-JERARQ-029": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-JERARQ-033": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-JERARQ-045": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XS21-JERARQ-046": [
+      "coincide con DEV (firmas ['firma_solicitud', 'firma_plantilla'])"
+    ],
+    "LB-XS21-JERARQ-047": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XS21-JERARQ-048": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XS21-JERARQ-052": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XS21-JERARQ-056": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XS21-JERARQ-060": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XS21-JERARQ-064": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XS21-JERARQ-068": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XS21-JERARQ-072": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XS21-JERARQ-076": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XS21-JERARQ-080": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XS21-JERARQ-084": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XS21-JERARQ-088": [
+      "negativa: incorrecta EQUIVALENTE_EN_ESCENARIOS"
+    ],
+    "LB-XS21-CTEDOS-001": [
+      "duplicado del TRAIN (['sql_exacto', 'sql_normalizado'])"
+    ],
+    "LB-XS21-CTEDOS-006": [
+      "duplicado del TRAIN (['sql_exacto', 'sql_normalizado'])"
+    ],
+    "LB-XS21-CTEDOS-009": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-010": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-011": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-012": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-029": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-030": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-031": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-032": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-037": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-038": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-039": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-040": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-052": [
+      "duplicado interno"
+    ],
+    "LB-XS21-CTEDOS-053": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-054": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-055": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-056": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-057": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-058": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-059": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEDOS-060": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-001": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_solicitud', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-002": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_solicitud', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-003": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_solicitud', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-004": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-005": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-006": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-007": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-008": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-009": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-012": [
+      "más de 2 ejemplos con el mismo esqueleto"
+    ],
+    "LB-XS21-TEMPOR-013": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-014": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-015": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-018": [
+      "más de 2 ejemplos con el mismo esqueleto"
+    ],
+    "LB-XS21-TEMPOR-019": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-020": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-021": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-024": [
+      "más de 2 ejemplos con el mismo esqueleto"
+    ],
+    "LB-XS21-TEMPOR-025": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XS21-TEMPOR-026": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XS21-TEMPOR-027": [
+      "coincide con DEV (firmas ['firma_solicitud'])"
+    ],
+    "LB-XS21-TEMPOR-028": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-029": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-030": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-033": [
+      "más de 2 ejemplos con el mismo esqueleto"
+    ],
+    "LB-XS21-TEMPOR-036": [
+      "más de 2 ejemplos con el mismo esqueleto"
+    ],
+    "LB-XS21-TEMPOR-039": [
+      "más de 2 ejemplos con el mismo esqueleto"
+    ],
+    "LB-XS21-TEMPOR-042": [
+      "más de 2 ejemplos con el mismo esqueleto"
+    ],
+    "LB-XS21-TEMPOR-045": [
+      "más de 2 ejemplos con el mismo esqueleto"
+    ],
+    "LB-XS21-TEMPOR-046": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-047": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-048": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-049": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-050": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-TEMPOR-051": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-EXISTS-001": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-EXISTS-014": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-EXISTS-027": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-EXISTS-028": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-EXISTS-029": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-CTEESC-001": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-CTEESC-002": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-CTEESC-008": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-CTEESC-029": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-005": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-006": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-011": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-012": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-013": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-014": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-015": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-016": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-017": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-018": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-019": [
+      "coincide con DEV (firmas ['esqueleto', 'firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-020": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-021": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ],
+    "LB-XS21-PROYEC-022": [
+      "coincide con DEV (firmas ['firma_plantilla'])"
+    ]
+  }
+}

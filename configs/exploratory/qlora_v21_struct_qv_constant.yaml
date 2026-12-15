@@ -1,0 +1,42 @@
+# EXPLORATORIO NO_CERTIFICADO — v2.1 = TRAIN v2.0x (635, intacto) + 149 ejemplos semánticos validados en PostgreSQL
+# local (data/candidates/v2.1_struct_exploratory/manifest_train.json). Receta idéntica a v1.7/v2.0x
+# (exploratory_training_v20.check lo exige); solo cambian los datos. Se entrena desde el modelo BASE.
+# Solo con: train_qlora_xiyansql_v2.py --mode exploratorio. Salidas en outputs/exploratory_v20/.
+# Evaluación adicional separada y congelada: data/candidates/v2.1_eval_extra/ (no usada para construir el TRAIN).
+experiment:
+  id: xiyansql_v21_struct_qv_constant
+exploratorio:
+  etiqueta: NO_CERTIFICADA
+  manifest_train: data/candidates/v2.1_struct_exploratory/manifest_train.json
+dataset:
+  id: v2.0x_mas_sem149_exploratorio
+  contract_version: '1.0'
+  train_examples: 784
+model:
+  id: XGenerationLab/XiYanSQL-QwenCoder-7B-2504
+  quantization: nf4
+  compute_dtype: bfloat16
+  double_quant: true
+  max_length: 1024
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+  - q_proj
+  - v_proj
+training:
+  learning_rate: 0.0001
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+  num_train_epochs: 1
+  gradient_checkpointing: true
+  bf16: true
+  seed: 42
+  lr_scheduler: constant
+  warmup_ratio: 0.0
+  max_grad_norm: null
+  weight_decay: 0.01
+paths:
+  train: data/candidates/v2.1_struct_exploratory/train_v20x_635_mas_149.jsonl
+  validation: null

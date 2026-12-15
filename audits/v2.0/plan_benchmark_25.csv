@@ -1,0 +1,26 @@
+id,familia_propuesta,sujeto,escenario,sql_gold_verificado,resultado_oraculo,split
+B01,saldo_activo_octubre,saldo_cuenta,"ACTIVO, octubre, resultados con movimientos",NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B02,saldo_pasivo_octubre,saldo_cuenta,"PASIVO, octubre, signos naturaleza",NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B03,saldo_ingresos_octubre,saldo_cuenta,"INGRESOS, octubre",NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B04,saldo_gastos_octubre,saldo_cuenta,"GASTOS, octubre",NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B05,sin_movimientos_cuenta,saldo_cuenta,Distinguir sin filas de cero,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B06,saldo_neto_cero,saldo_cuenta,Movimientos compensados con saldo 0,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B07,no_registrado_excluido,saldo_cuenta,P-4: estado falso,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B08,borde_inicio_mes,saldo_cuenta,00:00 día inicial,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B09,borde_fin_mes,saldo_cuenta,Fin exclusivo,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B10,cambio_oct_nov,saldo_cuenta,Comparación entre meses,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B11,agregado_por_libro,journal_entry,GROUP BY libro de asientos,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B12,serie_por_dia,journal_entry,Serie diaria débitos/créditos,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B13,credito_por_tipo,accounting_account,Agrupación por tipo,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B14,cuenta_huerfana_detalle,accounting_account,LEFT JOIN y ausencia,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B15,jerarquia_cuentas,accounting_account,Autounión padre-hijo,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B16,ranking_debe,journal_entry_detail,Ranking con desempate,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B17,ranking_haber,journal_entry_detail,Ranking y límite,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B18,asiento_desbalanceado,journal_entry,CTE con HAVING,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B19,comparacion_periodos,journal_entry,CTE dos ventanas,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B20,total_con_y_sin_registro,journal_entry,Comparación con filtro estado,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B21,join_factura_venta,sales_invoice,Vínculo de facturas y asientos,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B22,join_factura_compra,purchase_invoice,Vínculo de facturas y asientos,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B23,grupo_medio_pago,payment_type,JOIN y agregación,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B24,cte_saldos_por_tipo,journal_entry_detail,CTE dos niveles,NO,NO,DEV_PROPUESTO_NO_CONGELADO
+B25,sin_orden_no_orden,accounting_account,SELECT sin ORDER BY adicional,NO,NO,DEV_PROPUESTO_NO_CONGELADO

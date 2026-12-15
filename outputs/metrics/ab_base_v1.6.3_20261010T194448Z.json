@@ -1,0 +1,192 @@
+{
+  "model": "XGenerationLab/XiYanSQL-QwenCoder-7B-2504",
+  "dataset": "v1.6.3-validation",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 384
+  },
+  "results": [
+    {
+      "id": "LB-GOLD-0008",
+      "domain": "sales",
+      "difficulty": "easy",
+      "natural_question": "¿Cuántos pedidos de venta se registraron durante septiembre de 2026?",
+      "structured_request": "{\"comparison\":null,\"conditions\":[],\"dimensions\":[],\"domain\":\"sales\",\"filters\":[],\"group_by\":[],\"intent\":\"aggregate\",\"limit\":null,\"metrics\":[\"sales_order_count\"],\"order_by\":[],\"subject\":\"sales_order\",\"time\":{\"concept\":\"sales_order_date\",\"end_exclusive\":\"2026-10-01\",\"grain\":null,\"start\":\"2026-09-01\"}}",
+      "gold_sql": "SELECT COUNT(so.id) AS sales_order_count FROM sales_order AS so WHERE so.ordered_at >= TIMESTAMP '2026-09-01 00:00:00' AND so.ordered_at < TIMESTAMP '2026-10-01 00:00:00';",
+      "A": {
+        "sql": "SELECT COUNT(*) AS total_orders FROM sales_order WHERE EXTRACT(YEAR FROM ordered_at) = 2026 AND EXTRACT(MONTH FROM ordered_at) = 9;",
+        "raw_response": "SELECT COUNT(*) AS total_orders FROM sales_order WHERE EXTRACT(YEAR FROM ordered_at) = 2026 AND EXTRACT(MONTH FROM ordered_at) = 9;",
+        "input_tokens": 212,
+        "output_tokens": 39,
+        "latency_seconds": 1.345,
+        "possibly_truncated": false,
+        "text_match": false
+      },
+      "B": {
+        "sql": "SELECT COUNT(*) AS sales_order_count FROM sales_order WHERE ordered_at >= '2026-09-01' AND ordered_at < '2026-10-01';",
+        "raw_response": "SELECT COUNT(*) AS sales_order_count FROM sales_order WHERE ordered_at >= '2026-09-01' AND ordered_at < '2026-10-01';",
+        "input_tokens": 344,
+        "output_tokens": 43,
+        "latency_seconds": 1.541,
+        "possibly_truncated": false,
+        "text_match": false
+      }
+    },
+    {
+      "id": "LB-GOLD-0039",
+      "domain": "accounting",
+      "difficulty": "easy",
+      "natural_question": "¿Cuántos asientos contables tienen fecha contable en septiembre de 2026?",
+      "structured_request": "{\"comparison\":null,\"conditions\":[],\"dimensions\":[],\"domain\":\"accounting\",\"filters\":[],\"group_by\":[],\"intent\":\"aggregate\",\"limit\":null,\"metrics\":[\"journal_entry_count\"],\"order_by\":[],\"subject\":\"journal_entry\",\"time\":{\"concept\":\"journal_entry_date\",\"end_exclusive\":\"2026-10-01\",\"grain\":null,\"start\":\"2026-09-01\"}}",
+      "gold_sql": "SELECT COUNT(je.id) AS journal_entry_count FROM journal_entry AS je WHERE je.entry_date >= DATE '2026-09-01' AND je.entry_date < DATE '2026-10-01';",
+      "B": {
+        "sql": "SELECT COUNT(*) AS journal_entry_count FROM journal_entry WHERE entry_date >= '2026-09-01' AND entry_date < '2026-10-01';",
+        "raw_response": "SELECT COUNT(*) AS journal_entry_count FROM journal_entry WHERE entry_date >= '2026-09-01' AND entry_date < '2026-10-01';",
+        "input_tokens": 369,
+        "output_tokens": 43,
+        "latency_seconds": 1.484,
+        "possibly_truncated": false,
+        "text_match": false
+      },
+      "A": {
+        "sql": "SELECT COUNT(*) AS total_journal_entries FROM journal_entry WHERE entry_date >= '2026-09-01' AND entry_date < '2026-10-01';",
+        "raw_response": "SELECT COUNT(*) AS total_journal_entries FROM journal_entry WHERE entry_date >= '2026-09-01' AND entry_date < '2026-10-01';",
+        "input_tokens": 237,
+        "output_tokens": 43,
+        "latency_seconds": 1.408,
+        "possibly_truncated": false,
+        "text_match": false
+      }
+    },
+    {
+      "id": "LB-GOLD-0026",
+      "domain": "purchases",
+      "difficulty": "medium",
+      "natural_question": "Muestra por cada insumo su identificador, nombre, unidad de medida y suma de cantidades recibidas registradas en ítems de órdenes de compra. Ordena de mayor a menor, con totales nulos al final. No conviertas NULL en cero.",
+      "structured_request": "{\"comparison\":null,\"conditions\":[],\"dimensions\":[\"supply\"],\"domain\":\"purchases\",\"filters\":[],\"group_by\":[\"supply\"],\"intent\":\"aggregate\",\"limit\":null,\"metrics\":[\"received_quantity\"],\"order_by\":[{\"direction\":\"desc\",\"field\":\"received_quantity\"}],\"subject\":\"supply\",\"time\":null}",
+      "gold_sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, SUM(poi.quantity_received) AS received_quantity FROM purchase_order_item AS poi JOIN supply AS s ON s.id = poi.supply_id GROUP BY s.id, s.name, s.unit_of_measure ORDER BY received_quantity DESC NULLS LAST;",
+      "A": {
+        "sql": "SELECT s.id AS supply_id, s.name AS supply_name, s.unit_of_measure, SUM(poi.quantity_received) AS total_received_quantity FROM supply s LEFT JOIN purchase_order_item poi ON s.id = poi.supply_id GROUP BY s.id, s.name, s.unit_of_measure ORDER BY total_received_quantity DESC NULLS LAST;",
+        "raw_response": "SELECT s.id AS supply_id, s.name AS supply_name, s.unit_of_measure, SUM(poi.quantity_received) AS total_received_quantity FROM supply s LEFT JOIN purchase_order_item poi ON s.id = poi.supply_id GROUP BY s.id, s.name, s.unit_of_measure ORDER BY total_received_quantity DESC NULLS LAST;",
+        "input_tokens": 367,
+        "output_tokens": 68,
+        "latency_seconds": 2.537,
+        "possibly_truncated": false,
+        "text_match": false
+      },
+      "B": {
+        "sql": "SELECT s.id AS supply_id, s.name AS supply_name, SUM(poi.quantity_received) AS received_quantity FROM supply s JOIN purchase_order_item poi ON s.id = poi.supply_id GROUP BY s.id, s.name ORDER BY received_quantity DESC;",
+        "raw_response": "SELECT s.id AS supply_id, s.name AS supply_name, SUM(poi.quantity_received) AS received_quantity FROM supply s JOIN purchase_order_item poi ON s.id = poi.supply_id GROUP BY s.id, s.name ORDER BY received_quantity DESC;",
+        "input_tokens": 365,
+        "output_tokens": 52,
+        "latency_seconds": 1.874,
+        "possibly_truncated": false,
+        "text_match": false
+      }
+    },
+    {
+      "id": "LB-GOLD-0027",
+      "domain": "purchases",
+      "difficulty": "hard",
+      "natural_question": "Lista los ítems de órdenes de compra cuya cantidad recibida está registrada y difiere de la cantidad solicitada. Muestra identificador del ítem, identificador y nombre del insumo, cantidades solicitada y recibida, y diferencia solicitada menos recibida. Ordena por diferencia descendente.",
+      "structured_request": "{\"comparison\":null,\"conditions\":[\"recorded_received_quantity_differs\"],\"dimensions\":[\"supply\"],\"domain\":\"purchases\",\"filters\":[],\"group_by\":[],\"intent\":\"list\",\"limit\":null,\"metrics\":[\"ordered_quantity\",\"received_quantity\",\"quantity_difference\"],\"order_by\":[{\"direction\":\"desc\",\"field\":\"quantity_difference\"}],\"subject\":\"purchase_order_item\",\"time\":null}",
+      "gold_sql": "SELECT poi.id AS purchase_order_item_id, s.id AS supply_id, s.name, poi.quantity_ordered AS ordered_quantity, poi.quantity_received AS received_quantity, poi.quantity_ordered - poi.quantity_received AS quantity_difference FROM purchase_order_item AS poi JOIN supply AS s ON s.id = poi.supply_id WHERE poi.quantity_received IS NOT NULL AND poi.quantity_ordered <> poi.quantity_received ORDER BY quantity_difference DESC;",
+      "B": {
+        "sql": "SELECT p.supply_id AS supply_id, p.quantity_ordered AS ordered_quantity, p.quantity_received AS received_quantity, (p.quantity_ordered - p.quantity_received) AS quantity_difference FROM purchase_order_item p WHERE p.quantity_received IS NOT NULL ORDER BY quantity_difference DESC;",
+        "raw_response": "SELECT p.supply_id AS supply_id, p.quantity_ordered AS ordered_quantity, p.quantity_received AS received_quantity, (p.quantity_ordered - p.quantity_received) AS quantity_difference FROM purchase_order_item p WHERE p.quantity_received IS NOT NULL ORDER BY quantity_difference DESC;",
+        "input_tokens": 400,
+        "output_tokens": 54,
+        "latency_seconds": 1.91,
+        "possibly_truncated": false,
+        "text_match": false
+      },
+      "A": {
+        "sql": "SELECT poi.id AS item_id, s.id AS supply_id, s.name AS supply_name, poi.quantity_ordered AS ordered_quantity, poi.quantity_received AS received_quantity, (poi.quantity_ordered - poi.quantity_received) AS difference FROM purchase_order_item poi JOIN supply s ON poi.supply_id = s.id WHERE poi.quantity_received IS NOT NULL ORDER BY difference DESC;",
+        "raw_response": "SELECT poi.id AS item_id, s.id AS supply_id, s.name AS supply_name, poi.quantity_ordered AS ordered_quantity, poi.quantity_received AS received_quantity, (poi.quantity_ordered - poi.quantity_received) AS difference FROM purchase_order_item poi JOIN supply s ON poi.supply_id = s.id WHERE poi.quantity_received IS NOT NULL ORDER BY difference DESC;",
+        "input_tokens": 392,
+        "output_tokens": 73,
+        "latency_seconds": 2.401,
+        "possibly_truncated": false,
+        "text_match": false
+      }
+    },
+    {
+      "id": "LB-GOLD-0046",
+      "domain": "cross_domain",
+      "difficulty": "hard",
+      "natural_question": "Compara en una sola fila el total facturado en ventas emitidas durante septiembre de 2026 y el total de cobros de ventas recibidos durante el mismo mes. Usa las fechas de emisión y cobro respectivamente. Devuelve cero si no hay registros.",
+      "structured_request": "{\"comparison\":{\"metrics\":[\"invoiced_sales_total\",\"sales_payments_total\"],\"type\":\"metric_comparison\"},\"conditions\":[\"same_calendar_period\"],\"dimensions\":[],\"domain\":\"cross_domain\",\"filters\":[],\"group_by\":[],\"intent\":\"comparison\",\"limit\":null,\"metrics\":[\"invoiced_sales_total\",\"sales_payments_total\"],\"order_by\":[],\"subject\":\"sales_billing_vs_payments\",\"time\":{\"concept\":\"calendar_period\",\"end_exclusive\":\"2026-10-01\",\"grain\":null,\"start\":\"2026-09-01\"}}",
+      "gold_sql": "WITH invoiced AS (     SELECT SUM(si.total_amount) AS invoiced_sales_total     FROM sales_invoice AS si     WHERE si.issued_at >= DATE '2026-09-01'       AND si.issued_at < DATE '2026-10-01' ), paid AS (     SELECT SUM(sp.amount) AS sales_payments_total     FROM sales_payment AS sp     WHERE sp.paid_at >= TIMESTAMP '2026-09-01 00:00:00'       AND sp.paid_at < TIMESTAMP '2026-10-01 00:00:00' ) SELECT     COALESCE(i.invoiced_sales_total, 0) AS invoiced_sales_total,     COALESCE(p.sales_payments_total, 0) AS sales_payments_total FROM invoiced AS i CROSS JOIN paid AS p;",
+      "A": {
+        "sql": "SELECT SUM(CASE WHEN si.issued_at >= '2026-09-01' AND si.issued_at < '2026-10-01' THEN si.total_amount ELSE 0 END) AS total_facturado_septiembre_2026, SUM(CASE WHEN sp.paid_at >= '2026-09-01' AND sp.paid_at < '2026-10-01' THEN sp.amount ELSE 0 END) AS total_cobrado_septiembre_2026 FROM sales_invoice si LEFT JOIN sales_payment sp ON si.id = sp.sales_invoice_id;",
+        "raw_response": "SELECT SUM(CASE WHEN si.issued_at >= '2026-09-01' AND si.issued_at < '2026-10-01' THEN si.total_amount ELSE 0 END) AS total_facturado_septiembre_2026, SUM(CASE WHEN sp.paid_at >= '2026-09-01' AND sp.paid_at < '2026-10-01' THEN sp.amount ELSE 0 END) AS total_cobrado_septiembre_2026 FROM sales_invoice si LEFT JOIN sales_payment sp ON si.id = sp.sales_invoice_id;",
+        "input_tokens": 362,
+        "output_tokens": 142,
+        "latency_seconds": 4.819,
+        "possibly_truncated": false,
+        "text_match": false
+      },
+      "B": {
+        "sql": "WITH invoiced_sales AS ( SELECT SUM(total_amount) AS invoiced_sales_total FROM sales_invoice WHERE issued_at >= '2026-09-01' AND issued_at < '2026-10-01' ), sales_payments AS ( SELECT SUM(amount) AS sales_payments_total FROM sales_payment WHERE paid_at >= '2026-09-01' AND paid_at < '2026-10-01' ) SELECT (SELECT invoiced_sales_total FROM invoiced_sales) AS invoiced_sales_total, (SELECT sales_payments_total FROM sales_payments) AS sales_payments_total;",
+        "raw_response": "WITH invoiced_sales AS ( SELECT SUM(total_amount) AS invoiced_sales_total FROM sales_invoice WHERE issued_at >= '2026-09-01' AND issued_at < '2026-10-01' ), sales_payments AS ( SELECT SUM(amount) AS sales_payments_total FROM sales_payment WHERE paid_at >= '2026-09-01' AND paid_at < '2026-10-01' ) SELECT (SELECT invoiced_sales_total FROM invoiced_sales) AS invoiced_sales_total, (SELECT sales_payments_total FROM sales_payments) AS sales_payments_total;",
+        "input_tokens": 466,
+        "output_tokens": 133,
+        "latency_seconds": 5.129,
+        "possibly_truncated": false,
+        "text_match": false
+      }
+    },
+    {
+      "id": "LB-GOLD-0047",
+      "domain": "cross_domain",
+      "difficulty": "hard",
+      "natural_question": "Compara en una sola fila el total facturado en compras emitidas durante septiembre de 2026 y el total pagado por compras durante el mismo mes. Usa las fechas de emisión y pago respectivamente. Devuelve cero si no hay registros.",
+      "structured_request": "{\"comparison\":{\"metrics\":[\"purchase_invoiced_total\",\"purchase_payments_total\"],\"type\":\"metric_comparison\"},\"conditions\":[\"same_calendar_period\"],\"dimensions\":[],\"domain\":\"cross_domain\",\"filters\":[],\"group_by\":[],\"intent\":\"comparison\",\"limit\":null,\"metrics\":[\"purchase_invoiced_total\",\"purchase_payments_total\"],\"order_by\":[],\"subject\":\"purchase_billing_vs_payments\",\"time\":{\"concept\":\"calendar_period\",\"end_exclusive\":\"2026-10-01\",\"grain\":null,\"start\":\"2026-09-01\"}}",
+      "gold_sql": "WITH invoiced AS (     SELECT SUM(pi.total_amount) AS purchase_invoiced_total     FROM purchase_invoice AS pi     WHERE pi.issued_at >= DATE '2026-09-01'       AND pi.issued_at < DATE '2026-10-01' ), paid AS (     SELECT SUM(pp.amount) AS purchase_payments_total     FROM purchase_payment AS pp     WHERE pp.paid_at >= TIMESTAMP '2026-09-01 00:00:00'       AND pp.paid_at < TIMESTAMP '2026-10-01 00:00:00' ) SELECT     COALESCE(i.purchase_invoiced_total, 0) AS purchase_invoiced_total,     COALESCE(p.purchase_payments_total, 0) AS purchase_payments_total FROM invoiced AS i CROSS JOIN paid AS p;",
+      "B": {
+        "sql": "WITH invoiced_purchases AS ( SELECT SUM(total_amount) AS purchase_invoiced_total FROM purchase_invoice WHERE issued_at >= '2026-09-01' AND issued_at < '2026-10-01' ), payments AS ( SELECT SUM(amount) AS purchase_payments_total FROM purchase_payment WHERE paid_at >= '2026-09-01' AND paid_at < '2026-10-01' ) SELECT (SELECT purchase_invoiced_total FROM invoiced_purchases) AS purchase_invoiced_total, (SELECT purchase_payments_total FROM payments) AS purchase_payments_total;",
+        "raw_response": "WITH invoiced_purchases AS ( SELECT SUM(total_amount) AS purchase_invoiced_total FROM purchase_invoice WHERE issued_at >= '2026-09-01' AND issued_at < '2026-10-01' ), payments AS ( SELECT SUM(amount) AS purchase_payments_total FROM purchase_payment WHERE paid_at >= '2026-09-01' AND paid_at < '2026-10-01' ) SELECT (SELECT purchase_invoiced_total FROM invoiced_purchases) AS purchase_invoiced_total, (SELECT purchase_payments_total FROM payments) AS purchase_payments_total;",
+        "input_tokens": 460,
+        "output_tokens": 136,
+        "latency_seconds": 4.243,
+        "possibly_truncated": false,
+        "text_match": false
+      },
+      "A": {
+        "sql": "SELECT SUM(CASE WHEN pi.issued_at >= '2026-09-01' AND pi.issued_at < '2026-10-01' THEN pi.total_amount ELSE 0 END) AS total_invoiced_sept_2026, SUM(CASE WHEN pp.paid_at >= '2026-09-01' AND pp.paid_at < '2026-10-01' THEN pp.amount ELSE 0 END) AS total_paid_sept_2026 FROM purchase_invoice pi LEFT JOIN purchase_payment pp ON pi.id = pp.purchase_invoice_id;",
+        "raw_response": "SELECT SUM(CASE WHEN pi.issued_at >= '2026-09-01' AND pi.issued_at < '2026-10-01' THEN pi.total_amount ELSE 0 END) AS total_invoiced_sept_2026, SUM(CASE WHEN pp.paid_at >= '2026-09-01' AND pp.paid_at < '2026-10-01' THEN pp.amount ELSE 0 END) AS total_paid_sept_2026 FROM purchase_invoice pi LEFT JOIN purchase_payment pp ON pi.id = pp.purchase_invoice_id;",
+        "input_tokens": 352,
+        "output_tokens": 138,
+        "latency_seconds": 4.527,
+        "possibly_truncated": false,
+        "text_match": false
+      }
+    },
+    {
+      "id": "LB-GOLD-0003",
+      "domain": "inventory",
+      "difficulty": "medium",
+      "natural_question": "Lista los insumos cuyo stock actual sea menor o igual al stock mínimo configurado. Muestra identificador, nombre, unidad de medida, stock actual y mínimo. Ordena por stock actual ascendente.",
+      "structured_request": "{\"comparison\":null,\"conditions\":[\"low_stock\"],\"dimensions\":[\"supply\"],\"domain\":\"inventory\",\"filters\":[],\"group_by\":[],\"intent\":\"list\",\"limit\":null,\"metrics\":[\"current_stock\",\"minimum_stock\"],\"order_by\":[{\"direction\":\"asc\",\"field\":\"current_stock\"}],\"subject\":\"supply\",\"time\":null}",
+      "gold_sql": "SELECT s.id, s.name, s.unit_of_measure, s.current_stock, s.minimum_stock FROM supply AS s WHERE s.current_stock <= s.minimum_stock ORDER BY s.current_stock ASC;",
+      "A": {
+        "sql": "SELECT id, name, unit_of_measure, current_stock, minimum_stock FROM supply WHERE current_stock <= minimum_stock ORDER BY current_stock ASC;",
+        "raw_response": "SELECT id, name, unit_of_measure, current_stock, minimum_stock FROM supply WHERE current_stock <= minimum_stock ORDER BY current_stock ASC;",
+        "input_tokens": 286,
+        "output_tokens": 29,
+        "latency_seconds": 1.046,
+        "possibly_truncated": false,
+        "text_match": false
+      },
+      "B": {
+        "sql": "SELECT id, name, current_stock, minimum_stock FROM supply WHERE current_stock <= minimum_stock ORDER BY current_stock ASC;",
+        "raw_response": "SELECT id, name, current_stock, minimum_stock FROM supply WHERE current_stock <= minimum_stock ORDER BY current_stock ASC;",
+        "input_tokens": 324,
+        "output_tokens": 25,
+        "latency_seconds": 0.97,
+        "possibly_truncated": false,
+        "text_match": false
+      }
+    }
+  ]
+}

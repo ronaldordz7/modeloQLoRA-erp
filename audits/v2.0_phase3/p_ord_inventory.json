@@ -1,0 +1,90 @@
+[
+  {
+    "id": "LB-GOLD-0017",
+    "intent": "ranking",
+    "limit": 1,
+    "order_by_contrato": 1,
+    "claves_sql": 1,
+    "orden_determinista_por_pk": false
+  },
+  {
+    "id": "LB-GOLD-0023",
+    "intent": "ranking",
+    "limit": 5,
+    "order_by_contrato": 1,
+    "claves_sql": 1,
+    "orden_determinista_por_pk": false
+  },
+  {
+    "id": "LB-GOLD-0010",
+    "intent": "ranking",
+    "limit": 5,
+    "order_by_contrato": 1,
+    "claves_sql": 1,
+    "orden_determinista_por_pk": false
+  },
+  {
+    "id": "LB-GOLD-0016",
+    "intent": "ranking",
+    "limit": 1,
+    "order_by_contrato": 1,
+    "claves_sql": 1,
+    "orden_determinista_por_pk": false
+  },
+  {
+    "id": "LB-GOLD-0025",
+    "intent": "ranking",
+    "limit": 5,
+    "order_by_contrato": 1,
+    "claves_sql": 1,
+    "orden_determinista_por_pk": false
+  },
+  {
+    "id": "LB-GOLD-0054",
+    "intent": "ranking",
+    "limit": 5,
+    "order_by_contrato": 1,
+    "claves_sql": 1,
+    "orden_determinista_por_pk": false
+  },
+  {
+    "id": "LB-GOLD-0057",
+    "intent": "ranking",
+    "limit": 3,
+    "order_by_contrato": 1,
+    "claves_sql": 1,
+    "orden_determinista_por_pk": false
+  },
+  {
+    "id": "LB-GOLD-0063",
+    "intent": "timeseries",
+    "limit": null,
+    "order_by_contrato": 1,
+    "claves_sql": 1,
+    "orden_determinista_por_pk": false
+  },
+  {
+    "id": "LB-GOLD-0068",
+    "intent": "ranking",
+    "limit": 5,
+    "order_by_contrato": 0,
+    "claves_sql": 2,
+    "orden_determinista_por_pk": false
+  },
+  {
+    "id": "LB-GOLD-0082",
+    "intent": "ranking",
+    "limit": 5,
+    "order_by_contrato": 1,
+    "claves_sql": 2,
+    "orden_determinista_por_pk": false
+  },
+  {
+    "id": "LB-GOLD-0092",
+    "intent": "timeseries",
+    "limit": null,
+    "order_by_contrato": 0,
+    "claves_sql": 1,
+    "orden_determinista_por_pk": false
+  }
+]

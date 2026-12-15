@@ -1,0 +1,19 @@
+# Plan de evaluación de A0/A1/A2/B. Lo comprueba src/training/training_gate_v20.py.
+benchmark:
+  conjunto: DEV (dev_v2)
+  manifiesto_congelado: data/candidates/dev_v2_pilot/frozen_piloto_manifest.json   # certification.py --step freeze (exige los 20 en GOLD_APROBADO)
+  minimo_casos_congelados: 20
+  prohibido: [validación histórica (7) para seleccionar, test congelado antes de cerrar decisiones]
+metricas_oficiales:
+  EX: >-
+    Exactitud de ejecución: el resultado del SQL predicho coincide con el Gold en TODOS los escenarios de fixtures de
+    PostgreSQL local (pgserver, socket Unix), con comparación de filas/valores, esquema y orden solo si se pidió.
+  EM: igualdad exacta tras normalización declarada (no es la EM oficial de Spider); se informa aparte de EX.
+  precision_recall_f1: multiconjuntos de fragmentos AST por cláusula (definición de scripts/evaluar_metricas_sql_v1.py).
+implementacion_requerida:
+  EX: src/evaluation/evaluate_dev_v2.py        # ejecución aislada en PostgreSQL local (pgserver)
+  EM_PRF1: src/evaluation/evaluate_dev_v2.py   # sustituye a scripts/evaluar_metricas_sql_v1.py (cableado a los 7)
+reporte:
+  por_configuracion_y_semilla: true
+  agregacion: media y rango de las 3 semillas; diferencias por par de la rejilla con intervalo bootstrap por caso
+  no_oficiales_posteriores: [TS, VES]   # se medirán después; ninguna estimación sustituta se presentará como oficial

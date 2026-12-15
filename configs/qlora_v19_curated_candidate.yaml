@@ -1,0 +1,32 @@
+experiment:
+  id: xiyansql_v19_curated_candidate
+dataset:
+  id: v1.9_curated_candidate
+  contract_version: '1.0'
+  train_examples: 400
+  validation_examples: 7
+model:
+  id: XGenerationLab/XiYanSQL-QwenCoder-7B-2504
+  quantization: nf4
+  compute_dtype: bfloat16
+  double_quant: true
+  max_length: 1024
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+  - q_proj
+  - v_proj
+training:
+  learning_rate: 0.0001
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+  num_train_epochs: 1
+  gradient_checkpointing: true
+  bf16: true
+  seed: 42
+paths:
+  train: data/processed/v1.9_curated_candidate/train_xiyansql.jsonl
+  validation: data/processed/v1.6.3_json_v1.0/validation_xiyansql.jsonl
+  output: outputs/adapters

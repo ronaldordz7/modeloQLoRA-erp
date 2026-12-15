@@ -1,0 +1,43 @@
+# Secretos / entorno local
+.env
+.env.*
+!.env.example
+
+# Entornos virtuales
+venvQLoRA/
+.venv*/
+venv/
+
+# Cluster PostgreSQL local para pruebas de equivalencia
+.pgdata*/
+
+# Caches de Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Artefactos de entrenamiento (publicados en Hugging Face:
+# https://huggingface.co/ronaldordz7/xiyansql-qlora-adapters)
+outputs/adapters/
+outputs/exploratory_v20/
+outputs/logs/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# Paquetes y respaldos
+*.tgz
+*.bak
+*.bak_*
+*_backup
+*.orig
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

@@ -1,0 +1,30 @@
+{
+  "version": "blind_package_v1",
+  "excluye": [
+    "SQL Gold",
+    "fixtures del autor",
+    "resultados esperados del autor"
+  ],
+  "sha256": {
+    "BDEV2-0001/paquete.json": "a579198df9c16725c2bc9e657e8969cafddddc28c966edfaa14e5a3a0c8e986c",
+    "BDEV2-0002/paquete.json": "f8e80bee7fcdef06f00a482eee025a42b8eed72e40c054b9612067b895235a43",
+    "BDEV2-0003/paquete.json": "8a30871b87777792e091947554c961f6db2b62c9bc5e074ec9a3e80d3e581560",
+    "BDEV2-0004/paquete.json": "5daff66140689d7106c2dd99c3f726daf496a7fa7911c045bb4a432f28382442",
+    "BDEV2-0005/paquete.json": "5d6ced67d49b6be6ddf9e3ff9c817d715e5d1698018b163c3f7af00eef0f44e2",
+    "BDEV2-0006/paquete.json": "794c84eee22c1e26f6f074f141851dff0a5f6bda68d62ff07b8ec65eb306d5cf",
+    "BDEV2-0007/paquete.json": "30dbf85d0bf732501a145c159106fed92a48eae9f727e932741032f8008fa45f",
+    "BDEV2-0008/paquete.json": "91f09f686205b833dbad023c5708ce03fedd6c6f9a14301e2e21cb37591ea8bc",
+    "BDEV2-0009/paquete.json": "59c48bf9da045df3095cac763513c0e189ee6ae91536f430ee7487ae899953f4",
+    "BDEV2-0010/paquete.json": "38fc984ae8dd532f8de237b698b48948be54c771d9705e75abef98ac88ea96f8",
+    "BDEV2-0011/paquete.json": "810fe3fd58eb3214bb11732165efea2421e4962652fda530211cdbd6518ea9bb",
+    "BDEV2-0012/paquete.json": "b688be103aa0780849413060734efb1bbb270f429f14cfa90775c14c01effaae",
+    "BDEV2-0013/paquete.json": "13bb5014fa6d9c681c17ebf5e62447284c675a4a5c1a6669190fc76d4705eb61",
+    "BDEV2-0014/paquete.json": "9d4845fa3a221e8ba64c497149a83234c4d88b93149b1874930fad97c0eed475",
+    "BDEV2-0015/paquete.json": "c9bc63f01d42e2bdc46f7fa02814f8aa26c88296a12a54117e0a2910b909112a",
+    "BDEV2-0016/paquete.json": "73c438dfb4e3451708e32b629aee90cfc39a6ce08763bc4f455b9cb6c629760d",
+    "BDEV2-0017/paquete.json": "20fa10541a946e97d67f925644242594f7442b916ebf199df43946e2cc14b974",
+    "BDEV2-0018/paquete.json": "76df1a5f316f04fffdd789711d1e420ef238170837e6ee80b4942a0fbb83fbe4",
+    "BDEV2-0019/paquete.json": "3b7f505df122975da8ab3ef07fa27e176a6b23a92fbfe904b5faad3b42d591a8",
+    "BDEV2-0020/paquete.json": "ec9e53a4db91534b629b73898dcc922f8c8601e6dd176ece56e810c08875cfb5"
+  }
+}

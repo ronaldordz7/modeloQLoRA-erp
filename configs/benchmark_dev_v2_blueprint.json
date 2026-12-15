@@ -1,0 +1,40 @@
+{
+  "benchmark": "XiYanSQL dev_v2",
+  "purpose": "Desarrollo y selección de modelos. Nunca se usa para entrenar; no sustituye al test congelado.",
+  "target_size": 90,
+  "location": "data/benchmarks/dev_v2/ (congelado con manifest SHA-256; nunca en data/processed/)",
+  "quotas": {
+    "domain": {"sales": 20, "purchases": 18, "inventory": 16, "accounting": 20, "cross_domain": 16},
+    "intent": {"aggregate": 24, "list": 22, "ranking": 12, "comparison": 14, "timeseries": 10, "detail": 8}
+  },
+  "structure_minimums": {
+    "_note": "Etiquetas derivadas automáticamente del SQL Gold (multi-etiqueta), no declaradas por el anotador.",
+    "JOIN": 35, "ANTI_JOIN": 8, "CTE_MULTIETAPA": 10, "GROUP_BY": 35, "HAVING": 8, "CROSS_SOURCE": 12,
+    "NULL_COND": 10, "ORDER_LIMIT": 12, "TEMPORAL": 30, "FINANCIERO": 30, "COMERCIAL": 30
+  },
+  "max_cases_per_family": 1,
+  "independence": [
+    "family_id nuevo: no LB-GOLD-*, LB-V*, ni derivado de los 7 casos de validación histórica",
+    "firma (subject, intent, métricas, condiciones) ausente del staging v2.0, de las 20 propuestas y de la validación histórica",
+    "esqueleto SQL (literales y alias normalizados) ausente de las mismas fuentes",
+    "períodos fuera de los meses usados por la sonda de saldo y por el entrenamiento cuando sea posible (p. ej. 2027)",
+    "anotador y revisor distintos; segunda anotación SQL independiente para al menos el 30 % de los casos"
+  ],
+  "acceptance_contract": {
+    "C1": "Las 12 claves del contrato v1.0 presentes; comparison según la especificación P-COMP",
+    "C2": "Métricas habilitadas en metrics_catalog (o catalogadas y aprobadas antes de congelar)",
+    "C3": "Condiciones presentes en condition_catalog con contexto para el sujeto",
+    "C4": "Campos de order_by declarados (métrica, dimensión, alias o concepto temporal)",
+    "C5": "limit no nulo implica order_by no vacío",
+    "C6": "Evidence sin pistas SQL (CTE, JOIN, COALESCE, GROUP BY, ORDER BY, HAVING, subconsulta)"
+  },
+  "acceptance_sql": {
+    "S1": "Una sola sentencia SELECT de solo lectura que PostgreSQL analiza",
+    "S2": "Auditor de consistencia sin hallazgos distintos de estilo (canónico según las políticas aprobadas)",
+    "S3": "Con LIMIT, ORDER BY incluye la PK de la entidad (determinismo)",
+    "S4": "Se ejecuta sin errores en los 8 escenarios sintéticos del PostgreSQL aislado",
+    "S5": "Devuelve filas en al menos 3 escenarios (no se acepta Gold que solo produce vacíos)",
+    "S6": "Al menos el 80 % de los mutantes automáticos se distingue en algún escenario (estilo test suite)",
+    "S7": "Si hay segunda anotación: equivalente en los 8 escenarios; si no, se adjudica"
+  }
+}

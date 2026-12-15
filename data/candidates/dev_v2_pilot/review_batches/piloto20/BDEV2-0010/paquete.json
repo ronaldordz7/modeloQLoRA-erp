@@ -1,0 +1,127 @@
+{
+  "id": "BDEV2-0010",
+  "family_id": "FAM-INV-OUTOFSTOCK-LASTCOST",
+  "contrato": {
+    "comparison": null,
+    "conditions": [
+      "out_of_stock"
+    ],
+    "dimensions": [
+      "supply"
+    ],
+    "domain": "inventory",
+    "filters": [],
+    "group_by": [],
+    "intent": "list",
+    "limit": null,
+    "metrics": [
+      "last_cost"
+    ],
+    "order_by": [],
+    "subject": "supply",
+    "time": null
+  },
+  "esquema_mschema": "〖DB_ID〗 los_betos\n〖Schema〗\n# Table: supply\n[\n(id:INTEGER, Primary Key),\n(name:VARCHAR(50)),\n(type:supply_type),\n(affectation_igv:affectation_igv),\n(unit_of_measure:VARCHAR(10)),\n(current_stock:DECIMAL(10,2)),\n(minimum_stock:DECIMAL(10,2)),\n(last_cost:DECIMAL(10,2)),\n(average_cost:DECIMAL(10,2)),\n(active:BOOLEAN)\n]",
+  "catalogos": {
+    "metricas": {
+      "last_cost": {
+        "id": "last_cost",
+        "domain": "inventory",
+        "definition": "Último costo registrado.",
+        "source": "supply.last_cost",
+        "status": "enabled"
+      }
+    },
+    "condiciones": {
+      "out_of_stock": "supply.current_stock <= 0."
+    },
+    "dimensiones": {
+      "supply": {
+        "obligatorio": [
+          "supply.id"
+        ],
+        "predeterminado": [
+          "supply.name",
+          "supply.unit_of_measure"
+        ],
+        "opcional": [
+          "supply.type",
+          "supply.current_stock",
+          "supply.minimum_stock",
+          "supply.average_cost",
+          "supply.last_cost"
+        ]
+      }
+    },
+    "politicas": {
+      "P-ORD-1": {
+        "estado": "APROBADA",
+        "aplicacion": "edición mínima; 128 ítems",
+        "excepciones": {
+          "estado": "PROPUESTA_TECNICA",
+          "casos": [
+            "LB-GOLD-0068 (+variantes): declarar order_by del ranking",
+            "LB-GOLD-0092 (+variantes): declarar orden cronológico"
+          ],
+          "registros": 7
+        }
+      },
+      "P-ORD-2b": {
+        "estado": "PROPUESTA_TECNICA",
+        "naturaleza": "SEMANTICA (cambia filas en empates)",
+        "registros": 33,
+        "evidencia": "33/33 candidatos deterministas al invertir el orden de inserción; difieren del original solo en filas empatadas"
+      },
+      "P-NULL": {
+        "estado": "PROPUESTA_TECNICA",
+        "regla": "COALESCE(SUM(x),0) admitido solo si x es NOT NULL en el esquema (0 = sin movimientos, nunca oculta un desconocido)",
+        "registros_conformes": 27
+      },
+      "P-COMP": {
+        "estado": "PROPUESTA_TECNICA",
+        "vocabulario": "comparison_by_subject del catálogo; no de la validación",
+        "registros": 30
+      }
+    }
+  },
+  "descripcion_funcional": {
+    "evidencia": "Current stock is supply.current_stock and the latest registered cost is supply.last_cost. A supply is out of stock when its current stock is zero or below.",
+    "lectura_del_contrato": "Intención: list sobre «supply» (dominio inventory). Medidas solicitadas: last_cost. Una fila por: supply; mostrar la identidad de supply. Condiciones de negocio: out_of_stock."
+  },
+  "criterios_aceptacion_negocio": [
+    "El resultado contiene exactamente las columnas de identidad de cada dimensión y las medidas pedidas",
+    "Las filas cumplen todas las condiciones, filtros y el período semiabierto",
+    "Sin orden solicitado, el orden no forma parte de la respuesta; con límite, el desempate es determinista",
+    "NULL no se trata como cero salvo regla explícita; un total sin movimientos vale 0 solo si la evidencia lo dice",
+    "La respuesta no depende de datos concretos: debe ser correcta para cualquier contenido de la base"
+  ],
+  "instrucciones": [
+    "No consulte el SQL Gold ni los fixtures ni los resultados del autor.",
+    "Proponga su SQL PostgreSQL de solo lectura.",
+    "Diseñe al menos 2 escenarios propios (datos sintéticos, FK coherentes) con sus resultados esperados calculados a mano o con código independiente de SQL; al menos uno debe producir filas.",
+    "Incluya casos límite: bordes del período, empates, NULL, umbrales de filtros (igual / por encima / por debajo).",
+    "Registre ambigüedades del contrato y su interpretación."
+  ],
+  "plantilla_respuesta": {
+    "id": "BDEV2-0010",
+    "revisor": "",
+    "revisor_humano_independiente": true,
+    "declaracion_independencia": "No he visto el SQL Gold, fixtures ni resultados del autor",
+    "sql": "",
+    "escenarios": [
+      {
+        "nombre": "",
+        "proposito": "",
+        "datos": {},
+        "esperado": {
+          "columnas": [],
+          "filas": []
+        },
+        "ordenado": false
+      }
+    ],
+    "casos_limite": [],
+    "interpretacion": "",
+    "ambiguedades_contrato": []
+  }
+}

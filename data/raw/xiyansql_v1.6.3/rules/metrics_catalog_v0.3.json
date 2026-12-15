@@ -1,0 +1,406 @@
+[
+  {
+    "id": "invoiced_sales_total",
+    "domain": "sales",
+    "definition": "Total facturado en ventas.",
+    "source": "sales_invoice.total_amount",
+    "rules": [
+      "RB-VEN-001"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "sales_invoice_count",
+    "domain": "sales",
+    "definition": "Cantidad de facturas de venta.",
+    "source": "sales_invoice.id",
+    "aggregation": "COUNT",
+    "status": "enabled"
+  },
+  {
+    "id": "sales_payments_total",
+    "domain": "sales",
+    "definition": "Total de pagos/cobros registrados de ventas.",
+    "source": "sales_payment.amount",
+    "aggregation": "SUM",
+    "rules": [
+      "RB-VEN-005"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "sales_order_count",
+    "domain": "sales",
+    "definition": "Cantidad de pedidos de venta.",
+    "source": "sales_order.id",
+    "aggregation": "COUNT",
+    "status": "enabled"
+  },
+  {
+    "id": "dish_units_sold",
+    "domain": "sales",
+    "definition": "Cantidad total registrada de unidades de platos.",
+    "source": "order_item.quantity",
+    "aggregation": "SUM",
+    "rules": [
+      "RB-VEN-003"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "dish_sales_amount",
+    "domain": "sales",
+    "definition": "Importe registrado por plato.",
+    "source": "order_item.subtotal",
+    "aggregation": "SUM",
+    "rules": [
+      "RB-VEN-004"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "purchase_invoiced_total",
+    "domain": "purchases",
+    "definition": "Total facturado en compras.",
+    "source": "purchase_invoice.total_amount",
+    "aggregation": "SUM",
+    "rules": [
+      "RB-COM-001"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "purchase_invoice_count",
+    "domain": "purchases",
+    "definition": "Cantidad de facturas de compra.",
+    "source": "purchase_invoice.id",
+    "aggregation": "COUNT",
+    "status": "enabled"
+  },
+  {
+    "id": "purchase_payments_total",
+    "domain": "purchases",
+    "definition": "Total de pagos registrados de compras.",
+    "source": "purchase_payment.amount",
+    "aggregation": "SUM",
+    "rules": [
+      "RB-COM-002"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "ordered_quantity",
+    "domain": "purchases",
+    "definition": "Cantidad solicitada en órdenes de compra.",
+    "source": "purchase_order_item.quantity_ordered",
+    "aggregation": "SUM",
+    "rules": [
+      "RB-COM-005"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "received_quantity",
+    "domain": "purchases",
+    "definition": "Cantidad recibida en órdenes de compra.",
+    "source": "purchase_order_item.quantity_received",
+    "aggregation": "SUM",
+    "rules": [
+      "RB-COM-005"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "current_stock",
+    "domain": "inventory",
+    "definition": "Stock actual registrado.",
+    "source": "supply.current_stock",
+    "rules": [
+      "RB-INV-001"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "minimum_stock",
+    "domain": "inventory",
+    "definition": "Stock mínimo configurado.",
+    "source": "supply.minimum_stock",
+    "status": "enabled"
+  },
+  {
+    "id": "average_cost",
+    "domain": "inventory",
+    "definition": "Costo promedio registrado.",
+    "source": "supply.average_cost",
+    "rules": [
+      "RB-INV-008"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "last_cost",
+    "domain": "inventory",
+    "definition": "Último costo registrado.",
+    "source": "supply.last_cost",
+    "status": "enabled"
+  },
+  {
+    "id": "inventory_movement_quantity",
+    "domain": "inventory",
+    "definition": "Cantidad registrada en movimientos; no usar para reconstruir stock hasta confirmar convención de signo.",
+    "source": "inventory_movement.quantity",
+    "status": "limited",
+    "blocked_for": [
+      "stock_reconstruction"
+    ]
+  },
+  {
+    "id": "total_debit",
+    "domain": "accounting",
+    "definition": "Total registrado en el debe.",
+    "source": "journal_entry_detail.debit",
+    "aggregation": "SUM",
+    "rules": [
+      "RB-CON-001"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "total_credit",
+    "domain": "accounting",
+    "definition": "Total registrado en el haber.",
+    "source": "journal_entry_detail.credit",
+    "aggregation": "SUM",
+    "rules": [
+      "RB-CON-002"
+    ],
+    "status": "enabled"
+  },
+  {
+    "id": "journal_entry_count",
+    "domain": "accounting",
+    "definition": "Cantidad de asientos contables.",
+    "source": "journal_entry.id",
+    "aggregation": "COUNT",
+    "status": "enabled"
+  },
+  {
+    "id": "account_balance",
+    "domain": "accounting",
+    "definition": "Saldo contable por cuenta.",
+    "status": "blocked",
+    "blocked_by": [
+      "RB-CON-007"
+    ]
+  },
+  {
+    "id": "profit",
+    "domain": "cross_domain",
+    "definition": "Utilidad.",
+    "status": "blocked",
+    "reason": "Falta definir costo de ventas, gastos y reglas contables."
+  },
+  {
+    "id": "supply_count",
+    "domain": "inventory",
+    "definition": "Cantidad de insumos/productos registrados.",
+    "source": "supply.id",
+    "aggregation": "COUNT",
+    "status": "enabled"
+  },
+  {
+    "id": "inventory_movement_count",
+    "domain": "inventory",
+    "definition": "Cantidad de movimientos de inventario registrados.",
+    "source": "inventory_movement.id",
+    "aggregation": "COUNT",
+    "status": "enabled"
+  },
+  {
+    "id": "average_historical_unit_price",
+    "domain": "sales",
+    "definition": "Precio unitario histórico promedio registrado en order_item.",
+    "source": "order_item.unit_price",
+    "aggregation": "AVG",
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-VEN-002"
+    ]
+  },
+  {
+    "id": "average_movement_unit_cost",
+    "domain": "inventory",
+    "definition": "Costo unitario promedio de movimientos con unit_cost registrado.",
+    "source": "inventory_movement.unit_cost",
+    "aggregation": "AVG",
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-INV-005"
+    ]
+  },
+  {
+    "id": "average_purchase_unit_price",
+    "domain": "purchases",
+    "definition": "Precio unitario promedio registrado en purchase_order_item.",
+    "source": "purchase_order_item.unit_price",
+    "aggregation": "AVG",
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-COM-005"
+    ]
+  },
+  {
+    "id": "cost_difference",
+    "domain": "inventory",
+    "definition": "Diferencia entre last_cost y average_cost almacenados en supply.",
+    "source": "supply.last_cost - supply.average_cost",
+    "aggregation": null,
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-INV-008"
+    ]
+  },
+  {
+    "id": "item_line_count",
+    "domain": "sales",
+    "definition": "Cantidad de líneas order_item dentro del agrupamiento consultado.",
+    "source": "order_item.id",
+    "aggregation": "COUNT",
+    "status": "enabled",
+    "introduced_in": "0.3"
+  },
+  {
+    "id": "item_quantity",
+    "domain": "sales",
+    "definition": "Suma de quantity registrada en order_item dentro del agrupamiento consultado.",
+    "source": "order_item.quantity",
+    "aggregation": "SUM",
+    "status": "enabled",
+    "introduced_in": "0.3"
+  },
+  {
+    "id": "order_items_subtotal",
+    "domain": "sales",
+    "definition": "Suma histórica de subtotales registrados en order_item.",
+    "source": "order_item.subtotal",
+    "aggregation": "SUM",
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-VEN-002"
+    ]
+  },
+  {
+    "id": "payment_difference",
+    "domain": "sales",
+    "definition": "Diferencia entre total facturado de venta y total cobrado.",
+    "source": "sales_invoice.total_amount - SUM(sales_payment.amount)",
+    "aggregation": "computed",
+    "status": "enabled",
+    "introduced_in": "0.3"
+  },
+  {
+    "id": "purchase_invoices_without_accounting_count",
+    "domain": "cross_domain",
+    "definition": "Cantidad de facturas de compra sin journal_entry enlazado por purchase_invoice_id.",
+    "source": "purchase_invoice.id LEFT JOIN journal_entry.purchase_invoice_id",
+    "aggregation": "COUNT",
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-CON-009"
+    ]
+  },
+  {
+    "id": "purchase_linked_entry_count",
+    "domain": "accounting",
+    "definition": "Cantidad de journal_entry con purchase_invoice_id no nulo.",
+    "source": "journal_entry.purchase_invoice_id",
+    "aggregation": "COUNT FILTER",
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-CON-009"
+    ]
+  },
+  {
+    "id": "purchase_payment_count",
+    "domain": "purchases",
+    "definition": "Cantidad de registros de pago de compras.",
+    "source": "purchase_payment.id",
+    "aggregation": "COUNT",
+    "status": "enabled",
+    "introduced_in": "0.3"
+  },
+  {
+    "id": "purchase_payment_difference",
+    "domain": "purchases",
+    "definition": "Diferencia entre total facturado de compra y total pagado.",
+    "source": "purchase_invoice.total_amount - SUM(purchase_payment.amount)",
+    "aggregation": "computed",
+    "status": "enabled",
+    "introduced_in": "0.3"
+  },
+  {
+    "id": "quantity_difference",
+    "domain": "purchases",
+    "definition": "Diferencia entre cantidad ordenada y cantidad recibida cuando quantity_received está registrada.",
+    "source": "purchase_order_item.quantity_ordered - purchase_order_item.quantity_received",
+    "aggregation": "computed",
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-COM-005"
+    ]
+  },
+  {
+    "id": "sales_invoices_without_accounting_count",
+    "domain": "cross_domain",
+    "definition": "Cantidad de facturas de venta sin journal_entry enlazado por sales_invoice_id.",
+    "source": "sales_invoice.id LEFT JOIN journal_entry.sales_invoice_id",
+    "aggregation": "COUNT",
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-CON-009"
+    ]
+  },
+  {
+    "id": "sales_linked_entry_count",
+    "domain": "accounting",
+    "definition": "Cantidad de journal_entry con sales_invoice_id no nulo.",
+    "source": "journal_entry.sales_invoice_id",
+    "aggregation": "COUNT FILTER",
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-CON-009"
+    ]
+  },
+  {
+    "id": "sales_payment_count",
+    "domain": "sales",
+    "definition": "Cantidad de registros de cobro/pago de ventas.",
+    "source": "sales_payment.id",
+    "aggregation": "COUNT",
+    "status": "enabled",
+    "introduced_in": "0.3"
+  },
+  {
+    "id": "stock_gap",
+    "domain": "inventory",
+    "definition": "Diferencia minimum_stock - current_stock para contextualizar déficit respecto al mínimo.",
+    "source": "supply.minimum_stock - supply.current_stock",
+    "aggregation": null,
+    "status": "enabled",
+    "introduced_in": "0.3",
+    "rules": [
+      "RB-INV-001",
+      "RB-INV-002"
+    ]
+  }
+]

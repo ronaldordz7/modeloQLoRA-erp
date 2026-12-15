@@ -1,0 +1,19 @@
+{
+  "fecha_utc": "2026-11-08T04:17:31+00:00",
+  "certificacion": "NO_CERTIFICADA",
+  "archivo": "data/candidates/v2.0_struct_exploratory/train_v17_400_mas_235.jsonl",
+  "sha256": "4025ee720d255431f22b857119337bcb4127b78d3fda148667d42e2777a82785",
+  "registros": 635,
+  "originales": 400,
+  "nuevos": 235,
+  "originales_intactos_sha256": "081394f7ff24b07e7ddc445ebf900f6daaba265bd94d237467ef3bf9a3cb19c9",
+  "primeras_400_lineas_identicas": true,
+  "tokens": {
+    "max": 931,
+    "media": 612.0,
+    "max_nuevos": 931,
+    "etiquetados_max": 311
+  },
+  "aprobados_sha256": "6b3920e216ff780337e916aa79e9b2647cca38ab08bfaeec7debd4e056bf72e4",
+  "validacion_sha256": "854b11d78c5e26e40683f8b8d7054b45ff6d6949d0290e18621437aad2ae3ae2"
+}

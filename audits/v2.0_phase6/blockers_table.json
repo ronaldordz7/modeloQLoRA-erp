@@ -1,0 +1,136 @@
+{
+  "clasificacion_400_fase4": {
+    "1_VERIFICADO_SIN_CAMBIOS": 134,
+    "3A_CANDIDATO_POLITICA_PROPUESTA_PROBADO": 88,
+    "3B_BLOQUEADO_DECISION_NEGOCIO": 100,
+    "2_TRANSFORMACION_APROBADA_EQUIVALENTE": 78
+  },
+  "items_propuestos": {
+    "P-ORD-2b": 33,
+    "P-DIM": 8,
+    "P-NULL": 27,
+    "P-ORD-4": 8,
+    "P-METRIC": 25,
+    "CFIX": 8,
+    "P-COMP": 30,
+    "P-ORD-3": 1,
+    "P-ORD-1": 7
+  },
+  "tabla": [
+    {
+      "bloqueador": "Aprobar propuesta técnica CFIX",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "registros": 8
+    },
+    {
+      "bloqueador": "Aprobar propuesta técnica P-COMP",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "registros": 30
+    },
+    {
+      "bloqueador": "Aprobar propuesta técnica P-DIM",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "registros": 8
+    },
+    {
+      "bloqueador": "Aprobar propuesta técnica P-METRIC",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "registros": 25
+    },
+    {
+      "bloqueador": "Aprobar propuesta técnica P-NULL",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "registros": 16
+    },
+    {
+      "bloqueador": "Aprobar propuesta técnica P-ORD-1",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "registros": 7
+    },
+    {
+      "bloqueador": "Aprobar propuesta técnica P-ORD-2b",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "registros": 33
+    },
+    {
+      "bloqueador": "Aprobar propuesta técnica P-ORD-3",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "registros": 1
+    },
+    {
+      "bloqueador": "Aprobar propuesta técnica P-ORD-4",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "registros": 8
+    },
+    {
+      "bloqueador": "Decisión de atributos: R-DIM-ATTR",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "decisiones_en_registros": 6
+    },
+    {
+      "bloqueador": "Decisión de atributos: R-FK-NODIM",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "decisiones_en_registros": 1
+    },
+    {
+      "bloqueador": "Decisión de atributos: R-METRIC-SOURCE",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "decisiones_en_registros": 8
+    },
+    {
+      "bloqueador": "Decisión de atributos: costos_operativos",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "decisiones_en_registros": 13
+    },
+    {
+      "bloqueador": "Decisión de atributos: desglose_tributario",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "decisiones_en_registros": 14
+    },
+    {
+      "bloqueador": "Decisión de atributos: metrica_por_fila_no_solicitada",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "decisiones_en_registros": 1
+    },
+    {
+      "bloqueador": "Decisión de atributos: texto_libre_operativo",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "decisiones_en_registros": 37
+    },
+    {
+      "bloqueador": "Aprobar 21 registros desbloqueables (Fase 5: R-DOC-DATE/R-EVENT-DATE/R-ROW-PK)",
+      "tipo": "APROBACION_NEGOCIO_PENDIENTE",
+      "registros": 21
+    },
+    {
+      "bloqueador": "Reescritura de evidencias con pistas artificiales (11) — aplicarla o aceptarla",
+      "tipo": "DECISION_DE_DATOS",
+      "registros": 44
+    },
+    {
+      "bloqueador": "Revisión ciega independiente del piloto",
+      "tipo": "REVISION_HUMANA",
+      "casos": 20
+    },
+    {
+      "bloqueador": "Escenarios alternativos de revisor para BDEV2-0001 y BDEV2-0009",
+      "tipo": "REVISION_HUMANA",
+      "casos": 2
+    },
+    {
+      "bloqueador": "Casos dev_v2 restantes",
+      "tipo": "CONSTRUCCION_BENCHMARK",
+      "casos": 70
+    },
+    {
+      "bloqueador": "TEST_v2 independiente (recomendado)",
+      "tipo": "CONSTRUCCION_BENCHMARK",
+      "casos": "30-50"
+    },
+    {
+      "bloqueador": "Mejoras del entrenador (scheduler, LoRA en todas las capas lineales)",
+      "tipo": "AUTORIZACION_DE_CODIGO",
+      "registros": null
+    }
+  ]
+}

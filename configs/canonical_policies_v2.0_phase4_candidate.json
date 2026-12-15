@@ -1,0 +1,41 @@
+{
+  "version": "2.0-phase4-candidate",
+  "estado_global": "CANDIDATA — ninguna aprobación de negocio otorgada en esta fase",
+  "estados": {
+    "APROBADA": "Aprobada por el usuario como objetivo de diseño (Fases 2-3).",
+    "PROPUESTA_TECNICA": "Decisión técnica adoptada como propuesta en Fase 4; aplicable solo a candidatos; requiere aprobación de negocio antes de entrenar.",
+    "APROBACION_NEGOCIO_PENDIENTE": "Decisión de negocio genuina sin respuesta; los casos afectados quedan bloqueados."
+  },
+  "evidencia": {
+    "resoluciones": "data/candidates/v2.0_phase4/resolutions_400.jsonl",
+    "pruebas_pg": "audits/v2.0_phase4/pg_results_phase4.json",
+    "clasificacion": "audits/v2.0_phase4/classification_400_phase4.csv",
+    "casos_dificiles": "audits/v2.0_phase4/hard_cases_phase4.csv"
+  },
+  "politicas": {
+    "P-ORD-1": {"estado": "APROBADA", "aplicacion": "edición mínima; 128 ítems",
+                "excepciones": {"estado": "PROPUESTA_TECNICA", "casos": ["LB-GOLD-0068 (+variantes): declarar order_by del ranking", "LB-GOLD-0092 (+variantes): declarar orden cronológico"], "registros": 7}},
+    "P-ORD-2": {"estado": "APROBADA", "aplicacion": "sin LIMIT; 38 ítems"},
+    "P-ORD-2b": {"estado": "PROPUESTA_TECNICA", "naturaleza": "SEMANTICA (cambia filas en empates)", "registros": 33,
+                  "evidencia": "33/33 candidatos deterministas al invertir el orden de inserción; difieren del original solo en filas empatadas"},
+    "P-ORD-3": {"estado": "PROPUESTA_TECNICA", "registros": 1, "evidencia": "NULLS LAST sin efecto demostrable (LB-GOLD-0064)"},
+    "P-ORD-4": {"estado": "PROPUESTA_TECNICA", "regla": "clave de orden = primer campo predeterminado del catálogo P-DIM",
+                 "registros_conformes": 8, "advertencia": "derivación mecánica: customer -> first_name y facturas -> series requieren confirmación de negocio"},
+    "P-DIM": {"estado": "PROPUESTA_TECNICA", "regla": "obligatorio + predeterminado + 4 identificadores (voucher_type, document_number, ruc, journal_entry.code)",
+               "registros_ampliados": 8, "registros_bloqueados": 12,
+               "bloqueo": "agregados escalares (LB-GOLD-0076/0077 y variantes): añadir identidad exige GROUP BY y cambia la semántica"},
+    "P-DIM-EXC": {"estado": "APROBADA", "regla": "saldo_cuenta: exactamente account_code, account_type, total_debit, total_credit", "verificacion": "24/24 aserciones independientes"},
+    "P-DIM-OPC": {"estado": "APROBACION_NEGOCIO_PENDIENTE", "pregunta": "¿Se conservan atributos opcionales observados (issued_at 27, total_amount 8, subtotal 7, igv 7, type 6)?",
+                   "registros_bloqueados": 48, "registros_bloqueados_solo_por_esta": 42,
+                   "impacto": "desbloquea las 5 familias con HAVING y 2 comparaciones"},
+    "P-ATTR": {"estado": "APROBACION_NEGOCIO_PENDIENTE", "pregunta": "Catálogo de atributos por defecto para listados de líneas/movimientos (description, unit_cost, reason, moved_at, ...)",
+                "registros_bloqueados": 38, "registros_bloqueados_solo_por_esta": 37},
+    "P-METRIC": {"estado": "PROPUESTA_TECNICA", "metricas": ["line_debit", "line_credit"], "registros": 25,
+                  "pendiente_genuina": {"estado": "APROBACION_NEGOCIO_PENDIENTE", "pregunta": "métricas por entidad/línea para purchase_invoiced_total y ordered_quantity", "registros": 9}},
+    "P-NULL": {"estado": "PROPUESTA_TECNICA", "regla": "COALESCE(SUM(x),0) admitido solo si x es NOT NULL en el esquema (0 = sin movimientos, nunca oculta un desconocido)", "registros_conformes": 27},
+    "P-COMP": {"estado": "PROPUESTA_TECNICA", "vocabulario": "comparison_by_subject del catálogo; no de la validación", "registros": 30},
+    "CFIX": {"estado": "PROPUESTA_TECNICA", "casos": ["LB-GOLD-0051", "LB-GOLD-0057 + 6 variantes"], "registros": 8},
+    "BENCH-S5-S6": {"estado": "APROBACION_NEGOCIO_PENDIENTE", "pregunta": "¿El criterio de test suite combina escenarios genéricos + fixtures dirigidos y excluye mutantes equivalentes demostrados?",
+                     "efecto": "con el criterio actual (solo genéricos) el piloto acepta 13/20; combinado: 20/20 con 92/92 mutantes distinguidos"}
+  }
+}

@@ -1,0 +1,35 @@
+# A1 — todas las capas lineales, r=8, LR constante sin warmup
+# Generada como parte del diseño factorial 2x2 de configs/qlora_v20_grid.yaml. No editar por separado:
+# check_experiment_grid.py exige que solo difieran los factores declarados.
+experiment:
+  id: xiyansql_v20_a1_alllinear_constant
+dataset:
+  id: v1.7_json_v1.0_balanced
+  contract_version: '1.0'
+  train_examples: 400
+model:
+  id: XGenerationLab/XiYanSQL-QwenCoder-7B-2504
+  quantization: nf4
+  compute_dtype: bfloat16
+  double_quant: true
+  max_length: 1024
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+training:
+  learning_rate: 0.0001
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+  num_train_epochs: 1
+  gradient_checkpointing: true
+  bf16: true
+  seed: 42
+  lr_scheduler: constant
+  warmup_ratio: 0.0
+  max_grad_norm: null
+  weight_decay: 0.01
+paths:
+  train: data/processed/v1.7_json_v1.0_balanced/train_xiyansql.jsonl
+  validation: null

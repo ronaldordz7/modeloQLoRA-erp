@@ -1,0 +1,219 @@
+{
+  "piloto": {
+    "dominio": {
+      "sales": 4,
+      "purchases": 4,
+      "inventory": 4,
+      "accounting": 4,
+      "cross_domain": 4
+    },
+    "intent": {
+      "aggregate": 5,
+      "ranking": 3,
+      "timeseries": 2,
+      "detail": 2,
+      "list": 5,
+      "comparison": 3
+    },
+    "estructura": {
+      "JOIN": 16,
+      "TEMPORAL": 15,
+      "COMERCIAL": 10,
+      "FINANCIERO": 12,
+      "HAVING": 2,
+      "PROYECCION": 20,
+      "GROUP_BY": 15,
+      "ORDER_LIMIT": 3,
+      "ANTI_JOIN": 2,
+      "CROSS_SOURCE": 6,
+      "CTE_MULTIETAPA": 2,
+      "NULL_COND": 4
+    },
+    "tablas": {
+      "sales_payment": 3,
+      "sales_invoice": 3,
+      "customer": 2,
+      "payment_type": 1,
+      "order_item": 2,
+      "sales_order": 2,
+      "dish": 1,
+      "purchase_invoice": 5,
+      "supplier": 4,
+      "purchase_payment": 2,
+      "purchase_order_item": 1,
+      "supply": 5,
+      "inventory_movement": 2,
+      "journal_entry_detail": 3,
+      "journal_entry": 7,
+      "accounting_account": 3
+    },
+    "condiciones": {
+      "no_payment_rows": 1,
+      "quantity_received_not_recorded": 1,
+      "adjustment_movement": 1,
+      "out_of_stock": 1,
+      "positive_low_stock": 1,
+      "purchase_movement": 1,
+      "unit_cost_recorded": 1,
+      "no_accounting_entry": 1,
+      "has_accounting_entry": 2
+    },
+    "dominio_x_intent": {
+      "sales|aggregate": 1,
+      "sales|ranking": 1,
+      "sales|timeseries": 1,
+      "sales|detail": 1,
+      "purchases|list": 2,
+      "purchases|comparison": 1,
+      "purchases|ranking": 1,
+      "inventory|aggregate": 2,
+      "inventory|list": 1,
+      "inventory|comparison": 1,
+      "accounting|aggregate": 1,
+      "accounting|ranking": 1,
+      "accounting|timeseries": 1,
+      "accounting|detail": 1,
+      "cross_domain|comparison": 1,
+      "cross_domain|aggregate": 1,
+      "cross_domain|list": 2
+    },
+    "tablas_no_usadas": []
+  },
+  "huecos_hasta_90": {
+    "dominio": {
+      "sales": 16,
+      "purchases": 14,
+      "inventory": 12,
+      "accounting": 16,
+      "cross_domain": 12
+    },
+    "intent": {
+      "aggregate": 19,
+      "list": 17,
+      "ranking": 9,
+      "comparison": 11,
+      "timeseries": 8,
+      "detail": 6
+    },
+    "estructura_minimo_restante": {
+      "JOIN": 19,
+      "ANTI_JOIN": 6,
+      "CTE_MULTIETAPA": 8,
+      "GROUP_BY": 20,
+      "HAVING": 6,
+      "CROSS_SOURCE": 6,
+      "NULL_COND": 6,
+      "ORDER_LIMIT": 9,
+      "TEMPORAL": 15,
+      "FINANCIERO": 18,
+      "COMERCIAL": 20
+    }
+  },
+  "lotes": [
+    {
+      "lote": 1,
+      "tamano": 15,
+      "dominio": {
+        "sales": 3,
+        "purchases": 3,
+        "inventory": 3,
+        "accounting": 3,
+        "cross_domain": 3
+      },
+      "intent": {
+        "aggregate": 4,
+        "list": 4,
+        "ranking": 2,
+        "comparison": 2,
+        "timeseries": 2,
+        "detail": 1
+      }
+    },
+    {
+      "lote": 2,
+      "tamano": 15,
+      "dominio": {
+        "sales": 4,
+        "purchases": 3,
+        "inventory": 2,
+        "accounting": 4,
+        "cross_domain": 2
+      },
+      "intent": {
+        "aggregate": 4,
+        "list": 4,
+        "ranking": 2,
+        "comparison": 2,
+        "timeseries": 2,
+        "detail": 1
+      }
+    },
+    {
+      "lote": 3,
+      "tamano": 14,
+      "dominio": {
+        "sales": 3,
+        "purchases": 3,
+        "inventory": 3,
+        "accounting": 3,
+        "cross_domain": 2
+      },
+      "intent": {
+        "aggregate": 4,
+        "list": 3,
+        "ranking": 2,
+        "comparison": 3,
+        "timeseries": 1,
+        "detail": 1
+      }
+    },
+    {
+      "lote": 4,
+      "tamano": 13,
+      "dominio": {
+        "sales": 3,
+        "purchases": 3,
+        "inventory": 2,
+        "accounting": 3,
+        "cross_domain": 2
+      },
+      "intent": {
+        "aggregate": 4,
+        "list": 3,
+        "ranking": 2,
+        "comparison": 2,
+        "timeseries": 1,
+        "detail": 1
+      }
+    },
+    {
+      "lote": 5,
+      "tamano": 13,
+      "dominio": {
+        "sales": 3,
+        "purchases": 2,
+        "inventory": 2,
+        "accounting": 3,
+        "cross_domain": 3
+      },
+      "intent": {
+        "aggregate": 3,
+        "list": 3,
+        "ranking": 1,
+        "comparison": 2,
+        "timeseries": 2,
+        "detail": 2
+      }
+    }
+  ],
+  "estructura_por_lote": "mínimo por lote = ceil(restante / lotes restantes) para cada etiqueta con hueco; prioridad: ANTI_JOIN, CTE_MULTIETAPA, HAVING, ORDER_LIMIT, NULL_COND, CROSS_SOURCE",
+  "puerta_de_lote": [
+    "Novedad: 0 coincidencias en los 6 niveles frente a entrenamiento, candidatos, lotes previos y firmas de validación",
+    "Auditoría de pistas SQL: 0 PISTA_ESTRUCTURAL",
+    "Validador S5/S6 v1 (criterios congelados): 100 % aceptados técnicamente",
+    "Aserciones dirigidas con esperados calculados fuera de SQL: 100 %",
+    "Revisión independiente ciega completada y discrepancias adjudicadas antes de abrir el siguiente lote",
+    "Manifest con hashes del lote; el lote queda congelado"
+  ],
+  "no_generado": "Los 70 casos restantes NO se han generado."
+}

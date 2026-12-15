@@ -1,0 +1,3252 @@
+{
+ "EV21-JER-01": [
+  {
+   "fixture": {
+    "accounting_account": [
+     {
+      "id": 1,
+      "parent_id": null,
+      "code": "60",
+      "name": "Compras"
+     },
+     {
+      "id": 2,
+      "parent_id": 1,
+      "code": "601",
+      "name": "Mercaderias"
+     },
+     {
+      "id": 3,
+      "parent_id": 1,
+      "code": "602",
+      "name": "Insumos"
+     },
+     {
+      "id": 4,
+      "parent_id": null,
+      "code": "70",
+      "name": "Ventas"
+     },
+     {
+      "id": 5,
+      "parent_id": 4,
+      "code": "701",
+      "name": "Ventas platos"
+     },
+     {
+      "id": 6,
+      "parent_id": null,
+      "code": "10",
+      "name": "Caja"
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-01-10"
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-02-05"
+     },
+     {
+      "id": 3,
+      "entry_date": "2028-03-31"
+     },
+     {
+      "id": 4,
+      "entry_date": "2028-04-01"
+     },
+     {
+      "id": 5,
+      "entry_date": "2027-12-31"
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 2,
+      "debit": "100.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 2,
+      "entry_id": 1,
+      "account_id": 6,
+      "debit": "0.00",
+      "credit": "100.00"
+     },
+     {
+      "id": 3,
+      "entry_id": 2,
+      "account_id": 3,
+      "debit": "50.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 4,
+      "entry_id": 2,
+      "account_id": 2,
+      "debit": "30.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 5,
+      "entry_id": 2,
+      "account_id": 6,
+      "debit": "0.00",
+      "credit": "80.00"
+     },
+     {
+      "id": 6,
+      "entry_id": 3,
+      "account_id": 5,
+      "debit": "0.00",
+      "credit": "200.00"
+     },
+     {
+      "id": 7,
+      "entry_id": 3,
+      "account_id": 6,
+      "debit": "200.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 8,
+      "entry_id": 4,
+      "account_id": 2,
+      "debit": "999.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 9,
+      "entry_id": 5,
+      "account_id": 5,
+      "debit": "0.00",
+      "credit": "777.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "parent_account_id",
+    "parent_code",
+    "parent_name",
+    "total_credit"
+   ],
+   "expected": [
+    [
+     4,
+     "70",
+     "Ventas",
+     "200.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-JER-02": [
+  {
+   "fixture": {
+    "accounting_account": [
+     {
+      "id": 1,
+      "parent_id": null,
+      "code": "60",
+      "name": "Compras"
+     },
+     {
+      "id": 2,
+      "parent_id": 1,
+      "code": "601",
+      "name": "Mercaderias"
+     },
+     {
+      "id": 3,
+      "parent_id": 1,
+      "code": "602",
+      "name": "Insumos"
+     },
+     {
+      "id": 4,
+      "parent_id": null,
+      "code": "70",
+      "name": "Ventas"
+     },
+     {
+      "id": 5,
+      "parent_id": 4,
+      "code": "701",
+      "name": "Ventas platos"
+     },
+     {
+      "id": 6,
+      "parent_id": null,
+      "code": "10",
+      "name": "Caja"
+     }
+    ]
+   },
+   "expected_cols": [
+    "child_account_id",
+    "child_code",
+    "child_name",
+    "parent_code"
+   ],
+   "expected": [
+    [
+     2,
+     "601",
+     "Mercaderias",
+     "60"
+    ],
+    [
+     3,
+     "602",
+     "Insumos",
+     "60"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-JER-03": [
+  {
+   "fixture": {
+    "accounting_account": [
+     {
+      "id": 1,
+      "parent_id": null,
+      "code": "60",
+      "name": "Compras"
+     },
+     {
+      "id": 2,
+      "parent_id": 1,
+      "code": "601",
+      "name": "Mercaderias"
+     },
+     {
+      "id": 3,
+      "parent_id": 1,
+      "code": "602",
+      "name": "Insumos"
+     },
+     {
+      "id": 4,
+      "parent_id": null,
+      "code": "70",
+      "name": "Ventas"
+     },
+     {
+      "id": 5,
+      "parent_id": 4,
+      "code": "701",
+      "name": "Ventas platos"
+     },
+     {
+      "id": 6,
+      "parent_id": null,
+      "code": "10",
+      "name": "Caja"
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-01-10"
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-02-05"
+     },
+     {
+      "id": 3,
+      "entry_date": "2028-03-31"
+     },
+     {
+      "id": 4,
+      "entry_date": "2028-04-01"
+     },
+     {
+      "id": 5,
+      "entry_date": "2027-12-31"
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 2,
+      "debit": "100.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 2,
+      "entry_id": 1,
+      "account_id": 6,
+      "debit": "0.00",
+      "credit": "100.00"
+     },
+     {
+      "id": 3,
+      "entry_id": 2,
+      "account_id": 3,
+      "debit": "50.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 4,
+      "entry_id": 2,
+      "account_id": 2,
+      "debit": "30.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 5,
+      "entry_id": 2,
+      "account_id": 6,
+      "debit": "0.00",
+      "credit": "80.00"
+     },
+     {
+      "id": 6,
+      "entry_id": 3,
+      "account_id": 5,
+      "debit": "0.00",
+      "credit": "200.00"
+     },
+     {
+      "id": 7,
+      "entry_id": 3,
+      "account_id": 6,
+      "debit": "200.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 8,
+      "entry_id": 4,
+      "account_id": 2,
+      "debit": "999.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 9,
+      "entry_id": 5,
+      "account_id": 5,
+      "debit": "0.00",
+      "credit": "777.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "parent_account_id",
+    "parent_code",
+    "parent_name",
+    "journal_entry_count",
+    "total_credit"
+   ],
+   "expected": [
+    [
+     1,
+     "60",
+     "Compras",
+     2,
+     "0.00"
+    ],
+    [
+     4,
+     "70",
+     "Ventas",
+     1,
+     "200.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-JER-04": [
+  {
+   "fixture": {
+    "accounting_account": [
+     {
+      "id": 1,
+      "parent_id": null,
+      "code": "60",
+      "name": "Compras"
+     },
+     {
+      "id": 2,
+      "parent_id": 1,
+      "code": "601",
+      "name": "Mercaderias"
+     },
+     {
+      "id": 3,
+      "parent_id": 1,
+      "code": "602",
+      "name": "Insumos"
+     },
+     {
+      "id": 4,
+      "parent_id": null,
+      "code": "70",
+      "name": "Ventas"
+     },
+     {
+      "id": 5,
+      "parent_id": 4,
+      "code": "701",
+      "name": "Ventas platos"
+     },
+     {
+      "id": 6,
+      "parent_id": null,
+      "code": "10",
+      "name": "Caja"
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-01-10"
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-02-05"
+     },
+     {
+      "id": 3,
+      "entry_date": "2028-03-31"
+     },
+     {
+      "id": 4,
+      "entry_date": "2028-04-01"
+     },
+     {
+      "id": 5,
+      "entry_date": "2027-12-31"
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 2,
+      "debit": "100.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 2,
+      "entry_id": 1,
+      "account_id": 6,
+      "debit": "0.00",
+      "credit": "100.00"
+     },
+     {
+      "id": 3,
+      "entry_id": 2,
+      "account_id": 3,
+      "debit": "50.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 4,
+      "entry_id": 2,
+      "account_id": 2,
+      "debit": "30.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 5,
+      "entry_id": 2,
+      "account_id": 6,
+      "debit": "0.00",
+      "credit": "80.00"
+     },
+     {
+      "id": 6,
+      "entry_id": 3,
+      "account_id": 5,
+      "debit": "0.00",
+      "credit": "200.00"
+     },
+     {
+      "id": 7,
+      "entry_id": 3,
+      "account_id": 6,
+      "debit": "200.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 8,
+      "entry_id": 4,
+      "account_id": 2,
+      "debit": "999.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 9,
+      "entry_id": 5,
+      "account_id": 5,
+      "debit": "0.00",
+      "credit": "777.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "parent_account_id",
+    "parent_code",
+    "parent_name",
+    "total_credit",
+    "total_debit"
+   ],
+   "expected": [
+    [
+     1,
+     "60",
+     "Compras",
+     "0.00",
+     "80.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-JER-05": [
+  {
+   "fixture": {
+    "accounting_account": [
+     {
+      "id": 1,
+      "parent_id": null,
+      "code": "60",
+      "name": "Compras"
+     },
+     {
+      "id": 2,
+      "parent_id": 1,
+      "code": "601",
+      "name": "Mercaderias"
+     },
+     {
+      "id": 3,
+      "parent_id": 1,
+      "code": "602",
+      "name": "Insumos"
+     },
+     {
+      "id": 4,
+      "parent_id": null,
+      "code": "70",
+      "name": "Ventas"
+     },
+     {
+      "id": 5,
+      "parent_id": 4,
+      "code": "701",
+      "name": "Ventas platos"
+     },
+     {
+      "id": 6,
+      "parent_id": null,
+      "code": "10",
+      "name": "Caja"
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-01-10"
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-02-05"
+     },
+     {
+      "id": 3,
+      "entry_date": "2028-03-31"
+     },
+     {
+      "id": 4,
+      "entry_date": "2028-04-01"
+     },
+     {
+      "id": 5,
+      "entry_date": "2027-12-31"
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 2,
+      "debit": "100.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 2,
+      "entry_id": 1,
+      "account_id": 6,
+      "debit": "0.00",
+      "credit": "100.00"
+     },
+     {
+      "id": 3,
+      "entry_id": 2,
+      "account_id": 3,
+      "debit": "50.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 4,
+      "entry_id": 2,
+      "account_id": 2,
+      "debit": "30.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 5,
+      "entry_id": 2,
+      "account_id": 6,
+      "debit": "0.00",
+      "credit": "80.00"
+     },
+     {
+      "id": 6,
+      "entry_id": 3,
+      "account_id": 5,
+      "debit": "0.00",
+      "credit": "200.00"
+     },
+     {
+      "id": 7,
+      "entry_id": 3,
+      "account_id": 6,
+      "debit": "200.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 8,
+      "entry_id": 4,
+      "account_id": 2,
+      "debit": "999.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 9,
+      "entry_id": 5,
+      "account_id": 5,
+      "debit": "0.00",
+      "credit": "777.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "child_account_id",
+    "child_code",
+    "parent_account_id",
+    "parent_code",
+    "total_debit"
+   ],
+   "expected": [
+    [
+     2,
+     "601",
+     1,
+     "60",
+     "100.00"
+    ],
+    [
+     3,
+     "602",
+     1,
+     "60",
+     "50.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-CTE2-01": [
+  {
+   "fixture": {
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20100000001",
+      "business_name": "Alfa SAC"
+     },
+     {
+      "id": 2,
+      "ruc": "20100000002",
+      "business_name": "Beta EIRL"
+     },
+     {
+      "id": 3,
+      "ruc": "20100000003",
+      "business_name": "Gamma SA"
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2028-05-03",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 2,
+      "issued_at": "2028-06-10",
+      "total_amount": "50.00"
+     },
+     {
+      "id": 3,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 1,
+      "issued_at": "2028-04-20",
+      "total_amount": "80.00"
+     },
+     {
+      "id": 4,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 2,
+      "issued_at": "2028-05-15",
+      "total_amount": "70.00"
+     }
+    ],
+    "purchase_payment": [
+     {
+      "id": 1,
+      "purchase_invoice_id": 1,
+      "amount": "60.00",
+      "paid_at": "2028-05-20 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "purchase_invoice_id": 3,
+      "amount": "80.00",
+      "paid_at": "2028-05-02 10:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 4,
+      "purchase_invoice_id": 2,
+      "amount": "50.00",
+      "paid_at": "2028-06-30 23:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 6,
+      "purchase_invoice_id": 4,
+      "amount": "15.00",
+      "paid_at": "2028-06-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 7,
+      "purchase_invoice_id": 1,
+      "amount": "40.00",
+      "paid_at": "2028-07-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 8,
+      "purchase_invoice_id": 1,
+      "amount": "10.00",
+      "paid_at": "2028-06-02 00:00:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "supplier_id",
+    "business_name",
+    "purchase_invoiced_total",
+    "purchase_payment_count"
+   ],
+   "expected": [
+    [
+     1,
+     "Alfa SAC",
+     "150.00",
+     3
+    ],
+    [
+     2,
+     "Beta EIRL",
+     "70.00",
+     2
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-CTE2-02": [
+  {
+   "fixture": {
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "40000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     },
+     {
+      "id": 2,
+      "document_number": "40000002",
+      "first_name": "Luis",
+      "last_name": "Vega"
+     },
+     {
+      "id": 3,
+      "document_number": "40000003",
+      "first_name": "Rosa",
+      "last_name": "Paz"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 1,
+      "issued_at": "2028-08-02",
+      "total_amount": "200.00"
+     },
+     {
+      "id": 2,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 2,
+      "issued_at": "2028-08-20",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 3,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 3,
+      "issued_at": "2028-07-30",
+      "total_amount": "90.00"
+     },
+     {
+      "id": 4,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 4,
+      "issued_at": "2028-09-01",
+      "total_amount": "60.00"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "sales_invoice_id": 1,
+      "amount": "150.00",
+      "paid_at": "2028-08-05 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "sales_invoice_id": 3,
+      "amount": "90.00",
+      "paid_at": "2028-08-01 00:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 3,
+      "sales_invoice_id": 2,
+      "amount": "100.00",
+      "paid_at": "2028-09-02 00:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 4,
+      "sales_invoice_id": 1,
+      "amount": "50.00",
+      "paid_at": "2028-08-31 23:59:59",
+      "payment_type_id": 2
+     }
+    ]
+   },
+   "expected_cols": [
+    "customer_id",
+    "first_name",
+    "last_name",
+    "sales_invoice_count",
+    "sales_payments_total"
+   ],
+   "expected": [
+    [
+     1,
+     "Ana",
+     "Rios",
+     2,
+     "200.00"
+    ],
+    [
+     2,
+     "Luis",
+     "Vega",
+     0,
+     "90.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-CTE2-03": [
+  {
+   "fixture": {
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-05-04",
+      "purchase_invoice_id": 1
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-05-16",
+      "purchase_invoice_id": 4
+     },
+     {
+      "id": 3,
+      "entry_date": "2028-04-21",
+      "purchase_invoice_id": 3
+     },
+     {
+      "id": 4,
+      "entry_date": "2028-06-11",
+      "purchase_invoice_id": 2
+     },
+     {
+      "id": 5,
+      "entry_date": "2028-06-15",
+      "purchase_invoice_id": 1
+     },
+     {
+      "id": 6,
+      "entry_date": "2028-05-05",
+      "purchase_invoice_id": 3
+     }
+    ],
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20100000001",
+      "business_name": "Alfa SAC"
+     },
+     {
+      "id": 2,
+      "ruc": "20100000002",
+      "business_name": "Beta EIRL"
+     },
+     {
+      "id": 3,
+      "ruc": "20100000003",
+      "business_name": "Gamma SA"
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2028-05-03",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 2,
+      "issued_at": "2028-06-10",
+      "total_amount": "50.00"
+     },
+     {
+      "id": 3,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 1,
+      "issued_at": "2028-04-20",
+      "total_amount": "80.00"
+     },
+     {
+      "id": 4,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 2,
+      "issued_at": "2028-05-15",
+      "total_amount": "70.00"
+     }
+    ],
+    "purchase_payment": [
+     {
+      "id": 1,
+      "purchase_invoice_id": 1,
+      "amount": "60.00",
+      "paid_at": "2028-05-20 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "purchase_invoice_id": 3,
+      "amount": "80.00",
+      "paid_at": "2028-05-02 10:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 4,
+      "purchase_invoice_id": 2,
+      "amount": "50.00",
+      "paid_at": "2028-06-30 23:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 6,
+      "purchase_invoice_id": 4,
+      "amount": "15.00",
+      "paid_at": "2028-06-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 7,
+      "purchase_invoice_id": 1,
+      "amount": "40.00",
+      "paid_at": "2028-07-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 8,
+      "purchase_invoice_id": 1,
+      "amount": "10.00",
+      "paid_at": "2028-06-02 00:00:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "supplier_id",
+    "business_name",
+    "journal_entry_count",
+    "purchase_payments_total"
+   ],
+   "expected": [
+    [
+     1,
+     "Alfa SAC",
+     3,
+     "120.00"
+    ],
+    [
+     2,
+     "Beta EIRL",
+     2,
+     "95.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-CTE2-04": [
+  {
+   "fixture": {
+    "journal_entry": [
+     {
+      "id": 11,
+      "entry_date": "2028-08-03",
+      "sales_invoice_id": 1
+     },
+     {
+      "id": 12,
+      "entry_date": "2028-08-10",
+      "sales_invoice_id": 3
+     },
+     {
+      "id": 13,
+      "entry_date": "2028-09-05",
+      "sales_invoice_id": 2
+     }
+    ],
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "40000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     },
+     {
+      "id": 2,
+      "document_number": "40000002",
+      "first_name": "Luis",
+      "last_name": "Vega"
+     },
+     {
+      "id": 3,
+      "document_number": "40000003",
+      "first_name": "Rosa",
+      "last_name": "Paz"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 1,
+      "issued_at": "2028-08-02",
+      "total_amount": "200.00"
+     },
+     {
+      "id": 2,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 2,
+      "issued_at": "2028-08-20",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 3,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 3,
+      "issued_at": "2028-07-30",
+      "total_amount": "90.00"
+     },
+     {
+      "id": 4,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 4,
+      "issued_at": "2028-09-01",
+      "total_amount": "60.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "customer_id",
+    "first_name",
+    "last_name",
+    "journal_entry_count",
+    "invoiced_sales_total"
+   ],
+   "expected": [
+    [
+     1,
+     "Ana",
+     "Rios",
+     1,
+     "300.00"
+    ],
+    [
+     2,
+     "Luis",
+     "Vega",
+     1,
+     "0.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-CTE2-05": [
+  {
+   "fixture": {
+    "journal_entry": [
+     {
+      "id": 11,
+      "entry_date": "2028-08-03",
+      "sales_invoice_id": 1
+     },
+     {
+      "id": 12,
+      "entry_date": "2028-08-10",
+      "sales_invoice_id": 3
+     },
+     {
+      "id": 13,
+      "entry_date": "2028-09-05",
+      "sales_invoice_id": 2
+     }
+    ],
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "40000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     },
+     {
+      "id": 2,
+      "document_number": "40000002",
+      "first_name": "Luis",
+      "last_name": "Vega"
+     },
+     {
+      "id": 3,
+      "document_number": "40000003",
+      "first_name": "Rosa",
+      "last_name": "Paz"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 1,
+      "issued_at": "2028-08-02",
+      "total_amount": "200.00"
+     },
+     {
+      "id": 2,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 2,
+      "issued_at": "2028-08-20",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 3,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 3,
+      "issued_at": "2028-07-30",
+      "total_amount": "90.00"
+     },
+     {
+      "id": 4,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 4,
+      "issued_at": "2028-09-01",
+      "total_amount": "60.00"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "sales_invoice_id": 1,
+      "amount": "150.00",
+      "paid_at": "2028-08-05 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "sales_invoice_id": 3,
+      "amount": "90.00",
+      "paid_at": "2028-08-01 00:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 3,
+      "sales_invoice_id": 2,
+      "amount": "100.00",
+      "paid_at": "2028-09-02 00:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 4,
+      "sales_invoice_id": 1,
+      "amount": "50.00",
+      "paid_at": "2028-08-31 23:59:59",
+      "payment_type_id": 2
+     }
+    ]
+   },
+   "expected_cols": [
+    "customer_id",
+    "first_name",
+    "last_name",
+    "sales_payment_count",
+    "journal_entry_count"
+   ],
+   "expected": [
+    [
+     1,
+     "Ana",
+     "Rios",
+     2,
+     1
+    ],
+    [
+     2,
+     "Luis",
+     "Vega",
+     1,
+     1
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-TMP-01": [
+  {
+   "fixture": {
+    "sales_payment": [
+     {
+      "id": 1,
+      "amount": "100.00",
+      "paid_at": "2028-03-01 09:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "amount": "50.00",
+      "paid_at": "2028-03-01 18:30:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 3,
+      "amount": "70.00",
+      "paid_at": "2028-03-03 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 4,
+      "amount": "20.00",
+      "paid_at": "2028-03-04 23:59:59",
+      "payment_type_id": 1
+     },
+     {
+      "id": 5,
+      "amount": "999.00",
+      "paid_at": "2028-03-05 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 6,
+      "amount": "5.00",
+      "paid_at": "2028-02-29 23:59:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "payment_day",
+    "sales_payments_total"
+   ],
+   "expected": [
+    [
+     "2028-03-01",
+     "150.00"
+    ],
+    [
+     "2028-03-03",
+     "70.00"
+    ],
+    [
+     "2028-03-04",
+     "20.00"
+    ]
+   ],
+   "ordered": true
+  }
+ ],
+ "EV21-TMP-02": [
+  {
+   "fixture": {
+    "payment_type": [
+     {
+      "id": 1,
+      "name": "Efectivo"
+     },
+     {
+      "id": 2,
+      "name": "Tarjeta"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "amount": "10.00",
+      "paid_at": "2028-03-01 09:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "amount": "10.00",
+      "paid_at": "2028-03-01 18:30:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 3,
+      "amount": "10.00",
+      "paid_at": "2028-03-01 20:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 4,
+      "amount": "10.00",
+      "paid_at": "2028-03-03 10:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 5,
+      "amount": "10.00",
+      "paid_at": "2028-03-04 00:00:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "payment_day",
+    "payment_type_id",
+    "name",
+    "sales_payment_count"
+   ],
+   "expected": [
+    [
+     "2028-03-01",
+     1,
+     "Efectivo",
+     2
+    ],
+    [
+     "2028-03-01",
+     2,
+     "Tarjeta",
+     1
+    ],
+    [
+     "2028-03-03",
+     2,
+     "Tarjeta",
+     1
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-TMP-03": [
+  {
+   "fixture": {
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-10-01"
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-10-01"
+     },
+     {
+      "id": 3,
+      "entry_date": "2028-10-03"
+     },
+     {
+      "id": 4,
+      "entry_date": "2028-10-04"
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 1,
+      "debit": "100.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 2,
+      "entry_id": 1,
+      "account_id": 2,
+      "debit": "0.00",
+      "credit": "100.00"
+     },
+     {
+      "id": 3,
+      "entry_id": 2,
+      "account_id": 1,
+      "debit": "40.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 4,
+      "entry_id": 3,
+      "account_id": 1,
+      "debit": "25.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 5,
+      "entry_id": 4,
+      "account_id": 1,
+      "debit": "500.00",
+      "credit": "0.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "journal_entry_date",
+    "total_debit"
+   ],
+   "expected": [
+    [
+     "2028-10-01",
+     "140.00"
+    ],
+    [
+     "2028-10-03",
+     "25.00"
+    ]
+   ],
+   "ordered": true
+  }
+ ],
+ "EV21-TMP-04": [
+  {
+   "fixture": {
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-11-01"
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-11-01"
+     },
+     {
+      "id": 3,
+      "entry_date": "2028-11-02"
+     },
+     {
+      "id": 4,
+      "entry_date": "2028-11-03"
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 1,
+      "debit": "0.00",
+      "credit": "30.00"
+     },
+     {
+      "id": 2,
+      "entry_id": 1,
+      "account_id": 2,
+      "debit": "0.00",
+      "credit": "20.00"
+     },
+     {
+      "id": 3,
+      "entry_id": 2,
+      "account_id": 1,
+      "debit": "0.00",
+      "credit": "10.00"
+     },
+     {
+      "id": 4,
+      "entry_id": 3,
+      "account_id": 1,
+      "debit": "5.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 5,
+      "entry_id": 4,
+      "account_id": 1,
+      "debit": "0.00",
+      "credit": "99.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "journal_entry_date",
+    "total_credit",
+    "journal_entry_count"
+   ],
+   "expected": [
+    [
+     "2028-11-01",
+     "60.00",
+     2
+    ],
+    [
+     "2028-11-02",
+     "0.00",
+     1
+    ]
+   ],
+   "ordered": true
+  }
+ ],
+ "EV21-TMP-05": [
+  {
+   "fixture": {
+    "sales_payment": [
+     {
+      "id": 1,
+      "amount": "100.00",
+      "paid_at": "2028-12-30 10:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "amount": "40.00",
+      "paid_at": "2028-12-31 23:59:59",
+      "payment_type_id": 1
+     },
+     {
+      "id": 3,
+      "amount": "60.00",
+      "paid_at": "2028-12-31 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 4,
+      "amount": "10.00",
+      "paid_at": "2029-01-01 12:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 5,
+      "amount": "77.00",
+      "paid_at": "2029-01-02 00:00:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "payment_day",
+    "sales_payment_count",
+    "sales_payments_total"
+   ],
+   "expected": [
+    [
+     "2028-12-30",
+     1,
+     "100.00"
+    ],
+    [
+     "2028-12-31",
+     2,
+     "100.00"
+    ],
+    [
+     "2029-01-01",
+     1,
+     "10.00"
+    ]
+   ],
+   "ordered": true
+  }
+ ],
+ "EV21-EXI-01": [
+  {
+   "fixture": {
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-05-04",
+      "purchase_invoice_id": 1
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-05-16",
+      "purchase_invoice_id": 4
+     },
+     {
+      "id": 5,
+      "entry_date": "2028-06-15",
+      "purchase_invoice_id": 1
+     }
+    ],
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20100000001",
+      "business_name": "Alfa SAC"
+     },
+     {
+      "id": 2,
+      "ruc": "20100000002",
+      "business_name": "Beta EIRL"
+     },
+     {
+      "id": 3,
+      "ruc": "20100000003",
+      "business_name": "Gamma SA"
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2028-05-03",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 2,
+      "issued_at": "2028-06-10",
+      "total_amount": "50.00"
+     },
+     {
+      "id": 3,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 1,
+      "issued_at": "2028-04-20",
+      "total_amount": "80.00"
+     },
+     {
+      "id": 4,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 2,
+      "issued_at": "2028-05-15",
+      "total_amount": "70.00"
+     }
+    ],
+    "purchase_payment": [
+     {
+      "id": 1,
+      "purchase_invoice_id": 1,
+      "amount": "60.00",
+      "paid_at": "2028-05-20 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "purchase_invoice_id": 3,
+      "amount": "80.00",
+      "paid_at": "2028-05-02 10:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 4,
+      "purchase_invoice_id": 2,
+      "amount": "50.00",
+      "paid_at": "2028-06-30 23:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 6,
+      "purchase_invoice_id": 4,
+      "amount": "15.00",
+      "paid_at": "2028-06-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 7,
+      "purchase_invoice_id": 1,
+      "amount": "40.00",
+      "paid_at": "2028-07-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 8,
+      "purchase_invoice_id": 1,
+      "amount": "10.00",
+      "paid_at": "2028-06-02 00:00:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "supplier_id",
+    "business_name",
+    "purchase_payments_total"
+   ],
+   "expected": [
+    [
+     1,
+     "Alfa SAC",
+     "70.00"
+    ],
+    [
+     2,
+     "Beta EIRL",
+     "15.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-EXI-02": [
+  {
+   "fixture": {
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-05-04",
+      "purchase_invoice_id": 1
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-05-16",
+      "purchase_invoice_id": 4
+     },
+     {
+      "id": 5,
+      "entry_date": "2028-06-15",
+      "purchase_invoice_id": 1
+     }
+    ],
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20100000001",
+      "business_name": "Alfa SAC"
+     },
+     {
+      "id": 2,
+      "ruc": "20100000002",
+      "business_name": "Beta EIRL"
+     },
+     {
+      "id": 3,
+      "ruc": "20100000003",
+      "business_name": "Gamma SA"
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2028-05-03",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 2,
+      "issued_at": "2028-06-10",
+      "total_amount": "50.00"
+     },
+     {
+      "id": 3,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 1,
+      "issued_at": "2028-04-20",
+      "total_amount": "80.00"
+     },
+     {
+      "id": 4,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 2,
+      "issued_at": "2028-05-15",
+      "total_amount": "70.00"
+     }
+    ],
+    "purchase_payment": [
+     {
+      "id": 1,
+      "purchase_invoice_id": 1,
+      "amount": "60.00",
+      "paid_at": "2028-05-20 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "purchase_invoice_id": 3,
+      "amount": "80.00",
+      "paid_at": "2028-05-02 10:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 4,
+      "purchase_invoice_id": 2,
+      "amount": "50.00",
+      "paid_at": "2028-06-30 23:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 6,
+      "purchase_invoice_id": 4,
+      "amount": "15.00",
+      "paid_at": "2028-06-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 7,
+      "purchase_invoice_id": 1,
+      "amount": "40.00",
+      "paid_at": "2028-07-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 8,
+      "purchase_invoice_id": 1,
+      "amount": "10.00",
+      "paid_at": "2028-06-02 00:00:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "supplier_id",
+    "business_name",
+    "purchase_payment_count"
+   ],
+   "expected": [
+    [
+     1,
+     "Alfa SAC",
+     1
+    ],
+    [
+     2,
+     "Beta EIRL",
+     1
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-EXI-03": [
+  {
+   "fixture": {
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "40000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     },
+     {
+      "id": 2,
+      "document_number": "40000002",
+      "first_name": "Luis",
+      "last_name": "Vega"
+     },
+     {
+      "id": 3,
+      "document_number": "40000003",
+      "first_name": "Rosa",
+      "last_name": "Paz"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 1,
+      "issued_at": "2028-08-02",
+      "total_amount": "200.00"
+     },
+     {
+      "id": 2,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 2,
+      "issued_at": "2028-08-20",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 3,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 3,
+      "issued_at": "2028-07-30",
+      "total_amount": "90.00"
+     },
+     {
+      "id": 4,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 4,
+      "issued_at": "2028-09-01",
+      "total_amount": "60.00"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "sales_invoice_id": 1,
+      "amount": "150.00",
+      "paid_at": "2028-08-05 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "sales_invoice_id": 3,
+      "amount": "90.00",
+      "paid_at": "2028-08-01 00:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 3,
+      "sales_invoice_id": 2,
+      "amount": "100.00",
+      "paid_at": "2028-09-02 00:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 4,
+      "sales_invoice_id": 1,
+      "amount": "50.00",
+      "paid_at": "2028-08-31 23:59:59",
+      "payment_type_id": 2
+     },
+     {
+      "id": 5,
+      "sales_invoice_id": 2,
+      "amount": "30.00",
+      "paid_at": "2028-08-15 00:00:00",
+      "payment_type_id": 1
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 11,
+      "entry_date": "2028-08-03",
+      "sales_invoice_id": 1
+     },
+     {
+      "id": 12,
+      "entry_date": "2028-08-10",
+      "sales_invoice_id": 3
+     },
+     {
+      "id": 14,
+      "entry_date": "2028-08-04",
+      "sales_invoice_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "customer_id",
+    "first_name",
+    "last_name",
+    "sales_payment_count",
+    "sales_payments_total"
+   ],
+   "expected": [
+    [
+     1,
+     "Ana",
+     "Rios",
+     2,
+     "200.00"
+    ],
+    [
+     2,
+     "Luis",
+     "Vega",
+     1,
+     "90.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-EXI-04": [
+  {
+   "fixture": {
+    "sales_invoice": [
+     {
+      "id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 1,
+      "issued_at": "2028-08-02",
+      "total_amount": "200.00"
+     },
+     {
+      "id": 2,
+      "customer_id": 1,
+      "voucher_type": "BOL",
+      "series": "F010",
+      "number": 2,
+      "issued_at": "2028-08-20",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 3,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 3,
+      "issued_at": "2028-07-30",
+      "total_amount": "90.00"
+     },
+     {
+      "id": 5,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 5,
+      "issued_at": "2028-08-12",
+      "total_amount": "40.00"
+     },
+     {
+      "id": 6,
+      "customer_id": 1,
+      "voucher_type": "BOL",
+      "series": "F010",
+      "number": 6,
+      "issued_at": "2028-08-25",
+      "total_amount": "25.00"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "sales_invoice_id": 1,
+      "amount": "150.00",
+      "paid_at": "2028-08-05 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "sales_invoice_id": 3,
+      "amount": "90.00",
+      "paid_at": "2028-08-01 00:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 3,
+      "sales_invoice_id": 2,
+      "amount": "100.00",
+      "paid_at": "2028-09-02 00:00:00",
+      "payment_type_id": 2
+     }
+    ]
+   },
+   "expected_cols": [
+    "voucher_type",
+    "invoiced_sales_total"
+   ],
+   "expected": [
+    [
+     "FAC",
+     "40.00"
+    ],
+    [
+     "BOL",
+     "25.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-EXI-05": [
+  {
+   "fixture": {
+    "payment_type": [
+     {
+      "id": 1,
+      "name": "Efectivo"
+     },
+     {
+      "id": 2,
+      "name": "Tarjeta"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "sales_invoice_id": 1,
+      "amount": "150.00",
+      "paid_at": "2028-08-05 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "sales_invoice_id": 3,
+      "amount": "90.00",
+      "paid_at": "2028-08-01 00:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 4,
+      "sales_invoice_id": 1,
+      "amount": "50.00",
+      "paid_at": "2028-08-31 23:59:59",
+      "payment_type_id": 2
+     },
+     {
+      "id": 5,
+      "sales_invoice_id": 2,
+      "amount": "30.00",
+      "paid_at": "2028-08-15 00:00:00",
+      "payment_type_id": 1
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 11,
+      "entry_date": "2028-08-03",
+      "sales_invoice_id": 1
+     },
+     {
+      "id": 12,
+      "entry_date": "2028-08-10",
+      "sales_invoice_id": 3
+     },
+     {
+      "id": 14,
+      "entry_date": "2028-08-04",
+      "sales_invoice_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "payment_type_id",
+    "name",
+    "sales_payments_total"
+   ],
+   "expected": [
+    [
+     1,
+     "Efectivo",
+     "150.00"
+    ],
+    [
+     2,
+     "Tarjeta",
+     "140.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-ESC-01": [
+  {
+   "fixture": {
+    "purchase_payment": [
+     {
+      "id": 1,
+      "amount": "40.00",
+      "paid_at": "2028-01-31 23:59:59"
+     },
+     {
+      "id": 2,
+      "amount": "25.00",
+      "paid_at": "2028-03-01 00:00:00"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "issued_at": "2028-02-01",
+      "total_amount": "120.00"
+     },
+     {
+      "id": 2,
+      "issued_at": "2028-02-29",
+      "total_amount": "80.00"
+     },
+     {
+      "id": 3,
+      "issued_at": "2028-03-01",
+      "total_amount": "500.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "purchase_payments_total",
+    "invoiced_sales_total"
+   ],
+   "expected": [
+    [
+     "0.00",
+     "200.00"
+    ]
+   ],
+   "ordered": false
+  },
+  {
+   "fixture": {
+    "purchase_payment": [
+     {
+      "id": 1,
+      "amount": "33.50",
+      "paid_at": "2028-02-14 12:00:00"
+     }
+    ],
+    "sales_invoice": []
+   },
+   "expected_cols": [
+    "purchase_payments_total",
+    "invoiced_sales_total"
+   ],
+   "expected": [
+    [
+     "33.50",
+     "0.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-ESC-02": [
+  {
+   "fixture": {
+    "sales_payment": [
+     {
+      "id": 1,
+      "amount": "75.00",
+      "paid_at": "2028-06-10 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "amount": "25.00",
+      "paid_at": "2028-06-30 23:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 3,
+      "amount": "100.00",
+      "paid_at": "2028-07-01 00:00:00",
+      "payment_type_id": 1
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "issued_at": "2028-05-31",
+      "total_amount": "300.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "sales_payments_total",
+    "purchase_invoiced_total"
+   ],
+   "expected": [
+    [
+     "100.00",
+     "0.00"
+    ]
+   ],
+   "ordered": false
+  },
+  {
+   "fixture": {
+    "sales_payment": [],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "issued_at": "2028-06-15",
+      "total_amount": "210.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "sales_payments_total",
+    "purchase_invoiced_total"
+   ],
+   "expected": [
+    [
+     "0.00",
+     "210.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-ESC-03": [
+  {
+   "fixture": {
+    "sales_order": [
+     {
+      "id": 1,
+      "ordered_at": "2028-09-02 10:00:00"
+     },
+     {
+      "id": 2,
+      "ordered_at": "2028-09-08 00:00:00"
+     }
+    ],
+    "order_item": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "quantity": 3,
+      "subtotal": "30.00"
+     },
+     {
+      "id": 2,
+      "order_id": 1,
+      "quantity": 2,
+      "subtotal": "20.00"
+     },
+     {
+      "id": 3,
+      "order_id": 2,
+      "quantity": 9,
+      "subtotal": "90.00"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "amount": "50.00",
+      "paid_at": "2028-09-08 00:00:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "dish_units_sold",
+    "sales_payments_total"
+   ],
+   "expected": [
+    [
+     5,
+     "0.00"
+    ]
+   ],
+   "ordered": false
+  },
+  {
+   "fixture": {
+    "sales_order": [],
+    "order_item": [],
+    "sales_payment": [
+     {
+      "id": 1,
+      "amount": "12.50",
+      "paid_at": "2028-09-03 00:00:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "dish_units_sold",
+    "sales_payments_total"
+   ],
+   "expected": [
+    [
+     0,
+     "12.50"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-ESC-04": [
+  {
+   "fixture": {
+    "purchase_payment": [
+     {
+      "id": 1,
+      "amount": "10.00",
+      "paid_at": "2028-04-02 00:00:00"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "amount": "15.00",
+      "paid_at": "2028-03-31 23:59:59",
+      "payment_type_id": 1,
+      "sales_invoice_id": 1
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "issued_at": "2028-04-30",
+      "total_amount": "90.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "purchase_payments_total",
+    "sales_payments_total",
+    "invoiced_sales_total"
+   ],
+   "expected": [
+    [
+     "10.00",
+     "0.00",
+     "90.00"
+    ]
+   ],
+   "ordered": false
+  },
+  {
+   "fixture": {
+    "purchase_payment": [],
+    "sales_payment": [],
+    "sales_invoice": []
+   },
+   "expected_cols": [
+    "purchase_payments_total",
+    "sales_payments_total",
+    "invoiced_sales_total"
+   ],
+   "expected": [
+    [
+     "0.00",
+     "0.00",
+     "0.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-ESC-05": [
+  {
+   "fixture": {
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-10-05"
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-11-01"
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 1,
+      "debit": "0.00",
+      "credit": "70.00"
+     },
+     {
+      "id": 2,
+      "entry_id": 1,
+      "account_id": 2,
+      "debit": "70.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 3,
+      "entry_id": 2,
+      "account_id": 1,
+      "debit": "0.00",
+      "credit": "5.00"
+     }
+    ],
+    "sales_order": [],
+    "order_item": []
+   },
+   "expected_cols": [
+    "total_credit",
+    "dish_sales_amount"
+   ],
+   "expected": [
+    [
+     "70.00",
+     "0.00"
+    ]
+   ],
+   "ordered": false
+  },
+  {
+   "fixture": {
+    "journal_entry": [],
+    "journal_entry_detail": [],
+    "sales_order": [
+     {
+      "id": 1,
+      "ordered_at": "2028-10-31 23:59:59"
+     }
+    ],
+    "order_item": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "quantity": 1,
+      "subtotal": "45.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "total_credit",
+    "dish_sales_amount"
+   ],
+   "expected": [
+    [
+     "0.00",
+     "45.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-PRO-01": [
+  {
+   "fixture": {
+    "dish": [
+     {
+      "id": 1,
+      "name": "Ceviche"
+     },
+     {
+      "id": 2,
+      "name": "Lomo"
+     },
+     {
+      "id": 3,
+      "name": "Arroz"
+     }
+    ],
+    "sales_order": [
+     {
+      "id": 1,
+      "ordered_at": "2028-09-03 12:00:00"
+     },
+     {
+      "id": 2,
+      "ordered_at": "2028-09-20 13:00:00"
+     },
+     {
+      "id": 3,
+      "ordered_at": "2028-10-01 00:00:00"
+     }
+    ],
+    "order_item": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "dish_id": 1,
+      "quantity": 2,
+      "subtotal": "50.00"
+     },
+     {
+      "id": 2,
+      "order_id": 1,
+      "dish_id": 2,
+      "quantity": 1,
+      "subtotal": "35.00"
+     },
+     {
+      "id": 3,
+      "order_id": 2,
+      "dish_id": 1,
+      "quantity": 1,
+      "subtotal": "25.00"
+     },
+     {
+      "id": 4,
+      "order_id": 3,
+      "dish_id": 2,
+      "quantity": 5,
+      "subtotal": "175.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "dish_id",
+    "name",
+    "dish_sales_amount",
+    "dish_units_sold",
+    "item_line_count"
+   ],
+   "expected": [
+    [
+     1,
+     "Ceviche",
+     "75.00",
+     3,
+     2
+    ],
+    [
+     2,
+     "Lomo",
+     "35.00",
+     1,
+     1
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-PRO-02": [
+  {
+   "fixture": {
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20100000001",
+      "business_name": "Alfa SAC"
+     },
+     {
+      "id": 2,
+      "ruc": "20100000002",
+      "business_name": "Beta EIRL"
+     },
+     {
+      "id": 3,
+      "ruc": "20100000003",
+      "business_name": "Gamma SA"
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2028-05-03",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 2,
+      "issued_at": "2028-06-10",
+      "total_amount": "50.00"
+     },
+     {
+      "id": 3,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 1,
+      "issued_at": "2028-04-20",
+      "total_amount": "80.00"
+     },
+     {
+      "id": 4,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 2,
+      "issued_at": "2028-05-15",
+      "total_amount": "70.00"
+     }
+    ],
+    "purchase_payment": [
+     {
+      "id": 1,
+      "purchase_invoice_id": 1,
+      "amount": "60.00",
+      "paid_at": "2028-05-20 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "purchase_invoice_id": 3,
+      "amount": "80.00",
+      "paid_at": "2028-05-02 10:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 4,
+      "purchase_invoice_id": 2,
+      "amount": "50.00",
+      "paid_at": "2028-06-30 23:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 6,
+      "purchase_invoice_id": 4,
+      "amount": "15.00",
+      "paid_at": "2028-06-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 7,
+      "purchase_invoice_id": 1,
+      "amount": "40.00",
+      "paid_at": "2028-07-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 8,
+      "purchase_invoice_id": 1,
+      "amount": "10.00",
+      "paid_at": "2028-06-02 00:00:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "supplier_id",
+    "business_name",
+    "purchase_payments_total",
+    "purchase_payment_count"
+   ],
+   "expected": [
+    [
+     1,
+     "Alfa SAC",
+     "120.00",
+     3
+    ],
+    [
+     2,
+     "Beta EIRL",
+     "95.00",
+     2
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-PRO-03": [
+  {
+   "fixture": {
+    "accounting_account": [
+     {
+      "id": 1,
+      "parent_id": null,
+      "code": "60",
+      "name": "Compras"
+     },
+     {
+      "id": 2,
+      "parent_id": 1,
+      "code": "601",
+      "name": "Mercaderias"
+     },
+     {
+      "id": 3,
+      "parent_id": 1,
+      "code": "602",
+      "name": "Insumos"
+     },
+     {
+      "id": 4,
+      "parent_id": null,
+      "code": "70",
+      "name": "Ventas"
+     },
+     {
+      "id": 5,
+      "parent_id": 4,
+      "code": "701",
+      "name": "Ventas platos"
+     },
+     {
+      "id": 6,
+      "parent_id": null,
+      "code": "10",
+      "name": "Caja"
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2028-01-10"
+     },
+     {
+      "id": 2,
+      "entry_date": "2028-02-05"
+     },
+     {
+      "id": 3,
+      "entry_date": "2028-03-31"
+     },
+     {
+      "id": 4,
+      "entry_date": "2028-04-01"
+     },
+     {
+      "id": 5,
+      "entry_date": "2027-12-31"
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 2,
+      "debit": "100.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 2,
+      "entry_id": 1,
+      "account_id": 6,
+      "debit": "0.00",
+      "credit": "100.00"
+     },
+     {
+      "id": 3,
+      "entry_id": 2,
+      "account_id": 3,
+      "debit": "50.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 4,
+      "entry_id": 2,
+      "account_id": 2,
+      "debit": "30.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 5,
+      "entry_id": 2,
+      "account_id": 6,
+      "debit": "0.00",
+      "credit": "80.00"
+     },
+     {
+      "id": 6,
+      "entry_id": 3,
+      "account_id": 5,
+      "debit": "0.00",
+      "credit": "200.00"
+     },
+     {
+      "id": 7,
+      "entry_id": 3,
+      "account_id": 6,
+      "debit": "200.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 8,
+      "entry_id": 4,
+      "account_id": 2,
+      "debit": "999.00",
+      "credit": "0.00"
+     },
+     {
+      "id": 9,
+      "entry_id": 5,
+      "account_id": 5,
+      "debit": "0.00",
+      "credit": "777.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "account_id",
+    "code",
+    "name",
+    "total_credit",
+    "total_debit",
+    "journal_entry_count"
+   ],
+   "expected": [
+    [
+     2,
+     "601",
+     "Mercaderias",
+     "0.00",
+     "130.00",
+     2
+    ],
+    [
+     3,
+     "602",
+     "Insumos",
+     "0.00",
+     "50.00",
+     1
+    ],
+    [
+     5,
+     "701",
+     "Ventas platos",
+     "200.00",
+     "0.00",
+     1
+    ],
+    [
+     6,
+     "10",
+     "Caja",
+     "180.00",
+     "200.00",
+     3
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-PRO-04": [
+  {
+   "fixture": {
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "40000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     },
+     {
+      "id": 2,
+      "document_number": "40000002",
+      "first_name": "Luis",
+      "last_name": "Vega"
+     },
+     {
+      "id": 3,
+      "document_number": "40000003",
+      "first_name": "Rosa",
+      "last_name": "Paz"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 1,
+      "issued_at": "2028-08-02",
+      "total_amount": "200.00"
+     },
+     {
+      "id": 2,
+      "customer_id": 1,
+      "voucher_type": "BOL",
+      "series": "F010",
+      "number": 2,
+      "issued_at": "2028-08-20",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 3,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 3,
+      "issued_at": "2028-07-30",
+      "total_amount": "90.00"
+     },
+     {
+      "id": 4,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 4,
+      "issued_at": "2028-09-01",
+      "total_amount": "60.00"
+     },
+     {
+      "id": 5,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F010",
+      "number": 5,
+      "issued_at": "2028-08-25",
+      "total_amount": "45.50"
+     }
+    ]
+   },
+   "expected_cols": [
+    "customer_id",
+    "first_name",
+    "last_name",
+    "voucher_type",
+    "invoiced_sales_total",
+    "sales_invoice_count"
+   ],
+   "expected": [
+    [
+     1,
+     "Ana",
+     "Rios",
+     "FAC",
+     "200.00",
+     1
+    ],
+    [
+     1,
+     "Ana",
+     "Rios",
+     "BOL",
+     "100.00",
+     1
+    ],
+    [
+     2,
+     "Luis",
+     "Vega",
+     "FAC",
+     "45.50",
+     1
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "EV21-PRO-05": [
+  {
+   "fixture": {
+    "payment_type": [
+     {
+      "id": 1,
+      "name": "Efectivo"
+     },
+     {
+      "id": 2,
+      "name": "Transferencia"
+     }
+    ],
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20100000001",
+      "business_name": "Alfa SAC"
+     },
+     {
+      "id": 2,
+      "ruc": "20100000002",
+      "business_name": "Beta EIRL"
+     },
+     {
+      "id": 3,
+      "ruc": "20100000003",
+      "business_name": "Gamma SA"
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2028-05-03",
+      "total_amount": "100.00"
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "series": "F001",
+      "number": 2,
+      "issued_at": "2028-06-10",
+      "total_amount": "50.00"
+     },
+     {
+      "id": 3,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 1,
+      "issued_at": "2028-04-20",
+      "total_amount": "80.00"
+     },
+     {
+      "id": 4,
+      "supplier_id": 2,
+      "series": "F002",
+      "number": 2,
+      "issued_at": "2028-05-15",
+      "total_amount": "70.00"
+     }
+    ],
+    "purchase_payment": [
+     {
+      "id": 1,
+      "purchase_invoice_id": 1,
+      "amount": "60.00",
+      "paid_at": "2028-05-20 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 2,
+      "purchase_invoice_id": 3,
+      "amount": "80.00",
+      "paid_at": "2028-05-02 10:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 4,
+      "purchase_invoice_id": 2,
+      "amount": "50.00",
+      "paid_at": "2028-06-30 23:00:00",
+      "payment_type_id": 2
+     },
+     {
+      "id": 6,
+      "purchase_invoice_id": 4,
+      "amount": "15.00",
+      "paid_at": "2028-06-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 7,
+      "purchase_invoice_id": 1,
+      "amount": "40.00",
+      "paid_at": "2028-07-01 00:00:00",
+      "payment_type_id": 1
+     },
+     {
+      "id": 8,
+      "purchase_invoice_id": 1,
+      "amount": "10.00",
+      "paid_at": "2028-06-02 00:00:00",
+      "payment_type_id": 1
+     }
+    ]
+   },
+   "expected_cols": [
+    "payment_type_id",
+    "name",
+    "supplier_id",
+    "business_name",
+    "purchase_payment_count",
+    "purchase_payments_total"
+   ],
+   "expected": [
+    [
+     1,
+     "Efectivo",
+     1,
+     "Alfa SAC",
+     2,
+     "70.00"
+    ],
+    [
+     1,
+     "Efectivo",
+     2,
+     "Beta EIRL",
+     1,
+     "15.00"
+    ],
+    [
+     2,
+     "Transferencia",
+     1,
+     "Alfa SAC",
+     1,
+     "50.00"
+    ],
+    [
+     2,
+     "Transferencia",
+     2,
+     "Beta EIRL",
+     1,
+     "80.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ]
+}

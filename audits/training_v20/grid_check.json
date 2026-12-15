@@ -1,0 +1,186 @@
+{
+  "estado": "PASA",
+  "errores": [],
+  "comparaciones": [
+    {
+      "par": "A0→A1",
+      "factores": [
+        "modulos"
+      ],
+      "claves_distintas": [
+        "lora.target_modules"
+      ],
+      "coherente": true
+    },
+    {
+      "par": "A0→A2",
+      "factores": [
+        "programa_lr"
+      ],
+      "claves_distintas": [
+        "training.lr_scheduler",
+        "training.warmup_ratio"
+      ],
+      "coherente": true
+    },
+    {
+      "par": "A1→B",
+      "factores": [
+        "programa_lr"
+      ],
+      "claves_distintas": [
+        "training.lr_scheduler",
+        "training.warmup_ratio"
+      ],
+      "coherente": true
+    },
+    {
+      "par": "A2→B",
+      "factores": [
+        "modulos"
+      ],
+      "claves_distintas": [
+        "lora.target_modules"
+      ],
+      "coherente": true
+    },
+    {
+      "par": "A0→B",
+      "factores": [
+        "modulos",
+        "programa_lr"
+      ],
+      "claves_distintas": [
+        "lora.target_modules",
+        "training.lr_scheduler",
+        "training.warmup_ratio"
+      ],
+      "coherente": true
+    }
+  ],
+  "a0_vs_v17_diferencias": [
+    "dataset.validation_examples",
+    "paths.output",
+    "paths.validation",
+    "training.lr_scheduler",
+    "training.warmup_ratio",
+    "training.weight_decay"
+  ],
+  "planes": {
+    "A0": {
+      "pasos_optimizador": 100,
+      "warmup_pasos": 0,
+      "scheduler": "constant",
+      "max_grad_norm": null,
+      "lr_por_paso_muestra": {
+        "0": 0.0001,
+        "50": 0.0001,
+        "99": 0.0001
+      },
+      "lora": {
+        "r": 8,
+        "alpha": 16,
+        "modulos": [
+          "q_proj",
+          "v_proj"
+        ],
+        "parametros_entrenables_estimados": 2523136
+      },
+      "semillas": [
+        42,
+        43,
+        44
+      ]
+    },
+    "A1": {
+      "pasos_optimizador": 100,
+      "warmup_pasos": 0,
+      "scheduler": "constant",
+      "max_grad_norm": null,
+      "lr_por_paso_muestra": {
+        "0": 0.0001,
+        "50": 0.0001,
+        "99": 0.0001
+      },
+      "lora": {
+        "r": 8,
+        "alpha": 16,
+        "modulos": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "parametros_entrenables_estimados": 20185088
+      },
+      "semillas": [
+        42,
+        43,
+        44
+      ]
+    },
+    "A2": {
+      "pasos_optimizador": 100,
+      "warmup_pasos": 6,
+      "scheduler": "cosine",
+      "max_grad_norm": null,
+      "lr_por_paso_muestra": {
+        "0": 0.0,
+        "5": 8.33333e-05,
+        "6": 0.0001,
+        "50": 5.50048e-05,
+        "99": 2.79e-08
+      },
+      "lora": {
+        "r": 8,
+        "alpha": 16,
+        "modulos": [
+          "q_proj",
+          "v_proj"
+        ],
+        "parametros_entrenables_estimados": 2523136
+      },
+      "semillas": [
+        42,
+        43,
+        44
+      ]
+    },
+    "B": {
+      "pasos_optimizador": 100,
+      "warmup_pasos": 6,
+      "scheduler": "cosine",
+      "max_grad_norm": null,
+      "lr_por_paso_muestra": {
+        "0": 0.0,
+        "5": 8.33333e-05,
+        "6": 0.0001,
+        "50": 5.50048e-05,
+        "99": 2.79e-08
+      },
+      "lora": {
+        "r": 8,
+        "alpha": 16,
+        "modulos": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "parametros_entrenables_estimados": 20185088
+      },
+      "semillas": [
+        42,
+        43,
+        44
+      ]
+    }
+  },
+  "reproducibilidad": "Equivalencia MATEMÁTICA: con LR constante y sin clipping, el bucle v2 realiza las mismas operaciones que el entrenador histórico (probado en CPU con un modelo de juguete). NO se afirma identidad de pesos efectiva en GPU: kernels bitsandbytes/cuBLAS no deterministas y versiones de librerías pueden producir diferencias; A0 debe compararse con v1.7 por métricas y por distancia entre adaptadores, no por igualdad de bits."
+}

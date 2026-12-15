@@ -1,0 +1,51 @@
+{
+  "certificacion": "NO_CERTIFICADA",
+  "fecha_utc": "2026-11-08T22:10:13+00:00",
+  "proposito": "Pre-registro de la comparación de aprendizaje, fijado ANTES de recibir los 60 casos.",
+  "evaluacion_principal": {
+    "modelos": {
+      "base": "XiYanSQL-QwenCoder-7B-2504 sin adaptador",
+      "struct": "QLoRA v2.0x",
+      "v21": "QLoRA v2.1"
+    },
+    "postproceso": "ninguno (sin reparación SQL ni planificación)",
+    "referencia": "base",
+    "metricas": [
+      "EX",
+      "EX_contrato",
+      "EM estructural",
+      "Precision",
+      "Recall",
+      "F1 normalizado",
+      "F1 estricto",
+      "por dificultad",
+      "McNemar exacto",
+      "IC95 bootstrap pareado",
+      "IC95 Wilson"
+    ]
+  },
+  "evaluacion_secundaria": "v2.1 + planificador r3 sobre las MISMAS predicciones de v2.1",
+  "sistema_congelado_sha256": "7f1d081c2dd2b5c1d8aaf316cb6877d990b7f92f8029c44b0a833c2163363da7",
+  "archivos": {
+    "adaptador_v20x_pesos": "outputs/exploratory_v20/adapters/xiyansql_v20x_struct_qv_constant_s42_exploratorio/epoch_1/adapter_model.safetensors",
+    "adaptador_v20x_config": "outputs/exploratory_v20/adapters/xiyansql_v20x_struct_qv_constant_s42_exploratorio/epoch_1/adapter_config.json",
+    "comparador": "src/evaluation/compare_dev_v2.py",
+    "validador_paquete": "src/benchmarks/independent_v21.py"
+  },
+  "sha256": {
+    "adaptador_v20x_pesos": "a767a89650a9617302d6a4b98a36749aad0b242d2a790db98ed9f943b81d717d",
+    "adaptador_v20x_config": "b9c81be87976a0eee74822fcc0a61245b1d46631e7e5d15cb8c8ba1ea66074b7",
+    "comparador": "ba04a205ab64e280141ba2c5b39e435889b95d150db209f4fa8d7d4f05967926",
+    "validador_paquete": "489f9b63f532c6146bdfa1352a147ea845bc620321a4938a9212f29ece73b62a"
+  },
+  "esperado_en_predicciones": {
+    "base_model_id": "XGenerationLab/XiYanSQL-QwenCoder-7B-2504",
+    "base_model_revision": "681ba8b35480da7fd297b40fd3bb1e709148df2b",
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+  },
+  "paquete_v2_manifiesto_sha256": "f2d8d3636ea4583c0951bcfa4f2409920ad6d006a4b95904b7380cd1035d6de3",
+  "reglas": [
+    "Una única generación por modelo con los mismos prompts, parámetros y escenarios; se informa tal como salga.",
+    "Prohibido ajustar modelos, reglas, TRAIN o casos a partir de estos resultados."
+  ]
+}

@@ -1,0 +1,1699 @@
+{
+  "catalogo": {
+    "version": "phase5-candidate",
+    "estado": "PROPUESTA — ninguna aprobación de negocio otorgada",
+    "P-DIM-OPC": {
+      "sales_invoice|purchase_invoice": {
+        "obligatorio": [
+          "id"
+        ],
+        "predeterminado": [
+          "series",
+          "number",
+          "voucher_type"
+        ],
+        "predeterminado_contextual": {
+          "issued_at": "R-DOC-DATE: fecha propia del documento cuando cada fila de salida es un documento (intent list/detail/comparison con la factura como dimensión). Uso observado: 8/10 ventas, 6/8 compras."
+        },
+        "metrica_no_atributo": {
+          "total_amount": "R-METRIC-SOURCE: es la fuente de invoiced_sales_total / purchase_invoiced_total; se rige por request.metrics. PENDIENTE: añadir la métrica al contrato o eliminar la columna."
+        },
+        "opcional_solicitable": {
+          "subtotal": "desglose tributario; sin métrica catalogada. PENDIENTE",
+          "igv": "desglose tributario; sin métrica catalogada. PENDIENTE"
+        }
+      },
+      "supply": {
+        "obligatorio": [
+          "id"
+        ],
+        "predeterminado": [
+          "name",
+          "unit_of_measure"
+        ],
+        "opcional_solicitable": {
+          "type": "R-DIM-ATTR: solicitable como dimensión supply_type. Uso observado 5/20; conservar o eliminar es decisión PENDIENTE"
+        }
+      },
+      "accounting_account": {
+        "obligatorio": [
+          "id"
+        ],
+        "predeterminado": [
+          "code",
+          "name"
+        ],
+        "opcional_solicitable": {
+          "type": "R-DIM-ATTR: solicitable como dimensión account_type. PENDIENTE"
+        }
+      }
+    },
+    "P-ATTR": {
+      "identificador_de_fila": {
+        "regla": "R-ROW-PK: la PK de la entidad que forma cada fila del listado es predeterminada (journal_entry_detail.id, inventory_movement.id, purchase_order_item.id)",
+        "estado": "PROPUESTA_TECNICA"
+      },
+      "fecha_del_evento": {
+        "regla": "R-EVENT-DATE: inventory_movement.moved_at es predeterminada en listados de movimientos con ventana temporal sobre esa fecha",
+        "estado": "PROPUESTA_TECNICA"
+      },
+      "metricas_por_fila": {
+        "regla": "Solo si se solicitan en metrics (line_debit/line_credit, inventory_movement_quantity); quantity_received/unit_price no solicitados quedan PENDIENTES",
+        "estado": "PROPUESTA_TECNICA"
+      },
+      "texto_libre_operativo": {
+        "columnas": [
+          "journal_entry_detail.description",
+          "inventory_movement.reason"
+        ],
+        "evidencia_observada": "5/5 listados de líneas contables y 2/2 de movimientos",
+        "estado": "APROBACION_NEGOCIO_PENDIENTE",
+        "motivo": "el contrato y los catálogos no lo definen; la frecuencia observada no basta"
+      },
+      "costos_operativos": {
+        "columnas": [
+          "inventory_movement.unit_cost",
+          "purchase_order_item.unit_price"
+        ],
+        "estado": "APROBACION_NEGOCIO_PENDIENTE"
+      },
+      "fk_sin_dimension": {
+        "columnas": [
+          "journal_entry_detail.account_id"
+        ],
+        "regla": "R-FK-NODIM: un id de entidad no solicitada como dimensión no es predeterminado",
+        "estado": "APROBACION_NEGOCIO_PENDIENTE (eliminar o declarar la dimensión)"
+      }
+    }
+  },
+  "simulacion": [
+    {
+      "id": "LB-GOLD-0019",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0028",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0044",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "total_amount",
+          "fuente": [
+            "sales_invoice.total_amount"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-METRIC-SOURCE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0045",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "total_amount",
+          "fuente": [
+            "purchase_invoice.total_amount"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-METRIC-SOURCE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0040",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0050",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "subtotal",
+          "fuente": [
+            "sales_invoice.subtotal"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        },
+        {
+          "columna": "igv",
+          "fuente": [
+            "sales_invoice.igv"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0051",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0061",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0062",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0066",
+      "otros_bloqueos": [
+        "P-METRIC"
+      ],
+      "decisiones": [
+        {
+          "columna": "received_quantity",
+          "fuente": [
+            "purchase_order_item.quantity_received"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "metrica_por_fila_no_solicitada"
+        },
+        {
+          "columna": "unit_price",
+          "fuente": [
+            "purchase_order_item.unit_price"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0070",
+      "otros_bloqueos": [
+        "P-METRIC"
+      ],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "RESUELTO_ATTR_PERO_OTRO_BLOQUEO"
+    },
+    {
+      "id": "LB-GOLD-0073",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0074",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0078",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "type",
+          "fuente": [
+            "supply.type"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-DIM-ATTR"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0079",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "type",
+          "fuente": [
+            "supply.type"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-DIM-ATTR"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0080",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "type",
+          "fuente": [
+            "supply.type"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-DIM-ATTR"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0081",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "type",
+          "fuente": [
+            "supply.type"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-DIM-ATTR"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0082",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "type",
+          "fuente": [
+            "supply.type"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-DIM-ATTR"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0084",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0085",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0089",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0093",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "detail_id",
+          "fuente": [
+            "journal_entry_detail.id"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-ROW-PK"
+        },
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "account_id",
+          "fuente": [
+            "journal_entry_detail.account_id"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-FK-NODIM"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0094",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0095",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0096",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "type",
+          "fuente": [
+            "accounting_account.type"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-DIM-ATTR"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0019-TMP-202512",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0028-TMP-202511",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0040-TMP-202505",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0044-TMP-202512",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "total_amount",
+          "fuente": [
+            "sales_invoice.total_amount"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-METRIC-SOURCE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0045-TMP-202506",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "total_amount",
+          "fuente": [
+            "purchase_invoice.total_amount"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-METRIC-SOURCE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202501",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "subtotal",
+          "fuente": [
+            "sales_invoice.subtotal"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        },
+        {
+          "columna": "igv",
+          "fuente": [
+            "sales_invoice.igv"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0061-TMP-202501",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0062-TMP-202502",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0070-TMP-202505",
+      "otros_bloqueos": [
+        "P-METRIC"
+      ],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "RESUELTO_ATTR_PERO_OTRO_BLOQUEO"
+    },
+    {
+      "id": "LB-GOLD-0084-TMP-202501",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0085-TMP-202505",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0089-TMP-202503",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0094-TMP-202501",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0095-TMP-202503",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0019-TMP-202601",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0028-TMP-202601",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0040-TMP-202508",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0044-TMP-202604",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "total_amount",
+          "fuente": [
+            "sales_invoice.total_amount"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-METRIC-SOURCE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0045-TMP-202605",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "total_amount",
+          "fuente": [
+            "purchase_invoice.total_amount"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-METRIC-SOURCE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202503",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "subtotal",
+          "fuente": [
+            "sales_invoice.subtotal"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        },
+        {
+          "columna": "igv",
+          "fuente": [
+            "sales_invoice.igv"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0061-TMP-202502",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0062-TMP-202508",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0070-TMP-202511",
+      "otros_bloqueos": [
+        "P-METRIC"
+      ],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "RESUELTO_ATTR_PERO_OTRO_BLOQUEO"
+    },
+    {
+      "id": "LB-GOLD-0084-TMP-202503",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0085-TMP-202509",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0089-TMP-202504",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0094-TMP-202504",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0095-TMP-202504",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0040-TMP-202512",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0044-TMP-202607",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "total_amount",
+          "fuente": [
+            "sales_invoice.total_amount"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-METRIC-SOURCE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0045-TMP-202608",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "total_amount",
+          "fuente": [
+            "purchase_invoice.total_amount"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "R-METRIC-SOURCE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202505",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "subtotal",
+          "fuente": [
+            "sales_invoice.subtotal"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        },
+        {
+          "columna": "igv",
+          "fuente": [
+            "sales_invoice.igv"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0061-TMP-202505",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0062-TMP-202509",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0070-TMP-202512",
+      "otros_bloqueos": [
+        "P-METRIC"
+      ],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "RESUELTO_ATTR_PERO_OTRO_BLOQUEO"
+    },
+    {
+      "id": "LB-GOLD-0084-TMP-202510",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0085-TMP-202510",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0089-TMP-202508",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0094-TMP-202601",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0095-TMP-202508",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0040-TMP-202603",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202509",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "subtotal",
+          "fuente": [
+            "sales_invoice.subtotal"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        },
+        {
+          "columna": "igv",
+          "fuente": [
+            "sales_invoice.igv"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0061-TMP-202509",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0062-TMP-202604",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0070-TMP-202603",
+      "otros_bloqueos": [
+        "P-METRIC"
+      ],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "RESUELTO_ATTR_PERO_OTRO_BLOQUEO"
+    },
+    {
+      "id": "LB-GOLD-0084-TMP-202601",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0085-TMP-202512",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0089-TMP-202511",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0094-TMP-202603",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0095-TMP-202601",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0040-TMP-202610",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202510",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "subtotal",
+          "fuente": [
+            "sales_invoice.subtotal"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        },
+        {
+          "columna": "igv",
+          "fuente": [
+            "sales_invoice.igv"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0061-TMP-202606",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0062-TMP-202607",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "sales_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "DESBLOQUEADO_A_3A"
+    },
+    {
+      "id": "LB-GOLD-0070-TMP-202604",
+      "otros_bloqueos": [
+        "P-METRIC"
+      ],
+      "decisiones": [
+        {
+          "columna": "issued_at",
+          "fuente": [
+            "purchase_invoice.issued_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-DOC-DATE"
+        }
+      ],
+      "resultado": "RESUELTO_ATTR_PERO_OTRO_BLOQUEO"
+    },
+    {
+      "id": "LB-GOLD-0084-TMP-202602",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0085-TMP-202603",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "unit_cost",
+          "fuente": [
+            "inventory_movement.unit_cost"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "costos_operativos"
+        },
+        {
+          "columna": "reason",
+          "fuente": [
+            "inventory_movement.reason"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        },
+        {
+          "columna": "moved_at",
+          "fuente": [
+            "inventory_movement.moved_at"
+          ],
+          "estado": "DESBLOQUEADO_PROPUESTA",
+          "regla": "R-EVENT-DATE"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0089-TMP-202606",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0094-TMP-202607",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0095-TMP-202605",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "description",
+          "fuente": [
+            "journal_entry_detail.description"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "texto_libre_operativo"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202603",
+      "otros_bloqueos": [],
+      "decisiones": [
+        {
+          "columna": "subtotal",
+          "fuente": [
+            "sales_invoice.subtotal"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        },
+        {
+          "columna": "igv",
+          "fuente": [
+            "sales_invoice.igv"
+          ],
+          "estado": "PENDIENTE",
+          "regla": "desglose_tributario"
+        }
+      ],
+      "resultado": "SIGUE_BLOQUEADO"
+    }
+  ],
+  "resumen": {
+    "DESBLOQUEADO_A_3A": 21,
+    "SIGUE_BLOQUEADO": 59,
+    "RESUELTO_ATTR_PERO_OTRO_BLOQUEO": 6
+  },
+  "resumen_gold_raiz": {
+    "DESBLOQUEADO_A_3A": 7,
+    "SIGUE_BLOQUEADO": 17,
+    "RESUELTO_ATTR_PERO_OTRO_BLOQUEO": 1
+  },
+  "uso_de_reglas": {
+    "R-DIM-ATTR|PENDIENTE": 6,
+    "R-DOC-DATE|DESBLOQUEADO_PROPUESTA": 27,
+    "R-EVENT-DATE|DESBLOQUEADO_PROPUESTA": 12,
+    "R-FK-NODIM|PENDIENTE": 1,
+    "R-METRIC-SOURCE|PENDIENTE": 8,
+    "R-ROW-PK|DESBLOQUEADO_PROPUESTA": 1,
+    "costos_operativos|PENDIENTE": 13,
+    "desglose_tributario|PENDIENTE": 14,
+    "metrica_por_fila_no_solicitada|PENDIENTE": 1,
+    "texto_libre_operativo|PENDIENTE": 37
+  },
+  "bloqueos_restantes_por_regla": {
+    "R-METRIC-SOURCE": 8,
+    "texto_libre_operativo": 37,
+    "desglose_tributario": 14,
+    "metrica_por_fila_no_solicitada": 1,
+    "costos_operativos": 13,
+    "R-DIM-ATTR": 6,
+    "R-FK-NODIM": 1
+  },
+  "nota": "Desbloqueado = pasa a candidato 3A bajo propuesta técnica; NO es aprobación de negocio."
+}

@@ -1,0 +1,4616 @@
+{
+  "evaluation": "Text-to-SQL phase 1: AST component multiset metrics (not Spider official)",
+  "version": "1.0",
+  "parser": {
+    "library": "sqlglot",
+    "version": "28.10.1",
+    "read_dialect": "postgres"
+  },
+  "validation_sha256": "1522afad2f8d462413672f33c81ff7d47e9f2abf0c66c8550ba4a646e3cd2f56",
+  "validation_cases": 7,
+  "models": [
+    {
+      "model": "xiyansql_base_json",
+      "source_report": "outputs/metrics/xiyansql_base_json_exact_match.json",
+      "case_count": 7,
+      "sql_parse_rate": {
+        "parsed": 7,
+        "total": 7,
+        "percent": 100.0
+      },
+      "sql_read_only_shape_rate": {
+        "accepted": 7,
+        "total": 7,
+        "percent": 100.0
+      },
+      "component_evaluable_cases": 7,
+      "component_set_match_proxy": {
+        "matched": 0,
+        "evaluated": 7,
+        "total": 7
+      },
+      "overall_component_micro": {
+        "true_positive": 5,
+        "gold_count": 67,
+        "predicted_count": 63,
+        "precision": 0.079365,
+        "recall": 0.074627,
+        "f1": 0.076923,
+        "exact_component_match": false
+      },
+      "component_micro_scores": {
+        "SELECT": {
+          "true_positive": 1,
+          "gold_count": 25,
+          "predicted_count": 25,
+          "precision": 0.04,
+          "recall": 0.04,
+          "f1": 0.04,
+          "exact_component_match": false
+        },
+        "FROM": {
+          "true_positive": 0,
+          "gold_count": 11,
+          "predicted_count": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_component_match": false
+        },
+        "JOIN": {
+          "true_positive": 1,
+          "gold_count": 6,
+          "predicted_count": 2,
+          "precision": 0.5,
+          "recall": 0.166667,
+          "f1": 0.25,
+          "exact_component_match": false
+        },
+        "WHERE": {
+          "true_positive": 0,
+          "gold_count": 15,
+          "predicted_count": 14,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_component_match": false
+        },
+        "GROUP_BY": {
+          "true_positive": 2,
+          "gold_count": 3,
+          "predicted_count": 2,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8,
+          "exact_component_match": false
+        },
+        "HAVING": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "ORDER_BY": {
+          "true_positive": 1,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "precision": 0.333333,
+          "recall": 0.333333,
+          "f1": 0.333333,
+          "exact_component_match": false
+        },
+        "LIMIT": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "OFFSET": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "DISTINCT": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "CTE": {
+          "true_positive": 0,
+          "gold_count": 4,
+          "predicted_count": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_component_match": false
+        },
+        "SET_OP": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "OTHER": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        }
+      },
+      "historical_execution_matches": 3,
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 0,
+            "gold_count": 4,
+            "predicted_count": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 0,
+            "gold_count": 4,
+            "predicted_count": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 1,
+              "gold_count": 4,
+              "predicted_count": 3,
+              "precision": 0.333333,
+              "recall": 0.25,
+              "f1": 0.285714,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 1,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 2,
+              "gold_count": 3,
+              "predicted_count": 2,
+              "precision": 1.0,
+              "recall": 0.666667,
+              "f1": 0.8,
+              "exact_component_match": false
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 4,
+            "gold_count": 11,
+            "predicted_count": 9,
+            "precision": 0.444444,
+            "recall": 0.363636,
+            "f1": 0.4,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 6,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 1,
+            "gold_count": 12,
+            "predicted_count": 7,
+            "precision": 0.142857,
+            "recall": 0.083333,
+            "f1": 0.105263,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 4,
+              "predicted_count": 6,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 3,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 0,
+            "gold_count": 14,
+            "predicted_count": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 4,
+              "predicted_count": 6,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 3,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 0,
+            "gold_count": 14,
+            "predicted_count": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 5,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 0,
+            "gold_count": 8,
+            "predicted_count": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact_component_match": false
+          }
+        }
+      ]
+    },
+    {
+      "model": "xiyansql_v163_json_v10_full",
+      "source_report": "outputs/metrics/xiyansql_v163_json_v10_exact_match.json",
+      "case_count": 7,
+      "sql_parse_rate": {
+        "parsed": 7,
+        "total": 7,
+        "percent": 100.0
+      },
+      "sql_read_only_shape_rate": {
+        "accepted": 7,
+        "total": 7,
+        "percent": 100.0
+      },
+      "component_evaluable_cases": 7,
+      "component_set_match_proxy": {
+        "matched": 0,
+        "evaluated": 7,
+        "total": 7
+      },
+      "overall_component_micro": {
+        "true_positive": 7,
+        "gold_count": 67,
+        "predicted_count": 67,
+        "precision": 0.104478,
+        "recall": 0.104478,
+        "f1": 0.104478,
+        "exact_component_match": false
+      },
+      "component_micro_scores": {
+        "SELECT": {
+          "true_positive": 2,
+          "gold_count": 25,
+          "predicted_count": 27,
+          "precision": 0.074074,
+          "recall": 0.08,
+          "f1": 0.076923,
+          "exact_component_match": false
+        },
+        "FROM": {
+          "true_positive": 0,
+          "gold_count": 11,
+          "predicted_count": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_component_match": false
+        },
+        "JOIN": {
+          "true_positive": 2,
+          "gold_count": 6,
+          "predicted_count": 4,
+          "precision": 0.5,
+          "recall": 0.333333,
+          "f1": 0.4,
+          "exact_component_match": false
+        },
+        "WHERE": {
+          "true_positive": 0,
+          "gold_count": 15,
+          "predicted_count": 14,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_component_match": false
+        },
+        "GROUP_BY": {
+          "true_positive": 2,
+          "gold_count": 3,
+          "predicted_count": 2,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8,
+          "exact_component_match": false
+        },
+        "HAVING": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "ORDER_BY": {
+          "true_positive": 1,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "precision": 0.333333,
+          "recall": 0.333333,
+          "f1": 0.333333,
+          "exact_component_match": false
+        },
+        "LIMIT": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "OFFSET": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "DISTINCT": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "CTE": {
+          "true_positive": 0,
+          "gold_count": 4,
+          "predicted_count": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_component_match": false
+        },
+        "SET_OP": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "OTHER": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        }
+      },
+      "historical_execution_matches": 3,
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 0,
+            "gold_count": 4,
+            "predicted_count": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 0,
+            "gold_count": 4,
+            "predicted_count": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 1,
+              "gold_count": 4,
+              "predicted_count": 3,
+              "precision": 0.333333,
+              "recall": 0.25,
+              "f1": 0.285714,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 1,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 2,
+              "gold_count": 3,
+              "predicted_count": 2,
+              "precision": 1.0,
+              "recall": 0.666667,
+              "f1": 0.8,
+              "exact_component_match": false
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 4,
+            "gold_count": 11,
+            "predicted_count": 9,
+            "precision": 0.444444,
+            "recall": 0.363636,
+            "f1": 0.4,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 1,
+              "gold_count": 6,
+              "predicted_count": 6,
+              "precision": 0.166667,
+              "recall": 0.166667,
+              "f1": 0.166667,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 1,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 3,
+            "gold_count": 12,
+            "predicted_count": 11,
+            "precision": 0.272727,
+            "recall": 0.25,
+            "f1": 0.26087,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 4,
+              "predicted_count": 6,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 3,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 0,
+            "gold_count": 14,
+            "predicted_count": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 4,
+              "predicted_count": 6,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 3,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 0,
+            "gold_count": 14,
+            "predicted_count": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 5,
+              "predicted_count": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 0,
+            "gold_count": 8,
+            "predicted_count": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "exact_component_match": false
+          }
+        }
+      ]
+    },
+    {
+      "model": "xiyansql_v17_json_v10_balanced_full",
+      "source_report": "outputs/metrics/xiyansql_v17_json_v10_balanced_exact_match.json",
+      "case_count": 7,
+      "sql_parse_rate": {
+        "parsed": 7,
+        "total": 7,
+        "percent": 100.0
+      },
+      "sql_read_only_shape_rate": {
+        "accepted": 7,
+        "total": 7,
+        "percent": 100.0
+      },
+      "component_evaluable_cases": 7,
+      "component_set_match_proxy": {
+        "matched": 3,
+        "evaluated": 7,
+        "total": 7
+      },
+      "overall_component_micro": {
+        "true_positive": 50,
+        "gold_count": 67,
+        "predicted_count": 71,
+        "precision": 0.704225,
+        "recall": 0.746269,
+        "f1": 0.724638,
+        "exact_component_match": false
+      },
+      "component_micro_scores": {
+        "SELECT": {
+          "true_positive": 18,
+          "gold_count": 25,
+          "predicted_count": 26,
+          "precision": 0.692308,
+          "recall": 0.72,
+          "f1": 0.705882,
+          "exact_component_match": false
+        },
+        "FROM": {
+          "true_positive": 9,
+          "gold_count": 11,
+          "predicted_count": 11,
+          "precision": 0.818182,
+          "recall": 0.818182,
+          "f1": 0.818182,
+          "exact_component_match": false
+        },
+        "JOIN": {
+          "true_positive": 4,
+          "gold_count": 6,
+          "predicted_count": 10,
+          "precision": 0.4,
+          "recall": 0.666667,
+          "f1": 0.5,
+          "exact_component_match": false
+        },
+        "WHERE": {
+          "true_positive": 14,
+          "gold_count": 15,
+          "predicted_count": 14,
+          "precision": 1.0,
+          "recall": 0.933333,
+          "f1": 0.965517,
+          "exact_component_match": false
+        },
+        "GROUP_BY": {
+          "true_positive": 3,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_component_match": true
+        },
+        "HAVING": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "ORDER_BY": {
+          "true_positive": 2,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "precision": 0.666667,
+          "recall": 0.666667,
+          "f1": 0.666667,
+          "exact_component_match": false
+        },
+        "LIMIT": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "OFFSET": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "DISTINCT": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "CTE": {
+          "true_positive": 0,
+          "gold_count": 4,
+          "predicted_count": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_component_match": false
+        },
+        "SET_OP": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "OTHER": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        }
+      },
+      "historical_execution_matches": 4,
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": true,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "FROM": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 2,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 4,
+            "gold_count": 4,
+            "predicted_count": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_component_match": true
+          }
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": true,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "FROM": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 2,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 4,
+            "gold_count": 4,
+            "predicted_count": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_component_match": true
+          }
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 4,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "FROM": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "JOIN": {
+              "true_positive": 2,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 3,
+              "gold_count": 3,
+              "predicted_count": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 10,
+            "gold_count": 11,
+            "predicted_count": 11,
+            "precision": 0.909091,
+            "recall": 0.909091,
+            "f1": 0.909091,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 3,
+              "gold_count": 6,
+              "predicted_count": 7,
+              "precision": 0.428571,
+              "recall": 0.5,
+              "f1": 0.461538,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "JOIN": {
+              "true_positive": 2,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 1,
+              "gold_count": 2,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.666667,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 8,
+            "gold_count": 12,
+            "predicted_count": 12,
+            "precision": 0.666667,
+            "recall": 0.666667,
+            "f1": 0.666667,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 2,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 2,
+              "gold_count": 3,
+              "predicted_count": 3,
+              "precision": 0.666667,
+              "recall": 0.666667,
+              "f1": 0.666667,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 4,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 8,
+            "gold_count": 14,
+            "predicted_count": 16,
+            "precision": 0.5,
+            "recall": 0.571429,
+            "f1": 0.533333,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 2,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 2,
+              "gold_count": 3,
+              "predicted_count": 3,
+              "precision": 0.666667,
+              "recall": 0.666667,
+              "f1": 0.666667,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 4,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 8,
+            "gold_count": 14,
+            "predicted_count": 16,
+            "precision": 0.5,
+            "recall": 0.571429,
+            "f1": 0.533333,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": true,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 5,
+              "gold_count": 5,
+              "predicted_count": 5,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "FROM": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 8,
+            "gold_count": 8,
+            "predicted_count": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_component_match": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "xiyansql_v171_json_v10_semantic_full",
+      "source_report": "outputs/metrics/xiyansql_v171_json_v10_semantic_exact_match.json",
+      "case_count": 7,
+      "sql_parse_rate": {
+        "parsed": 7,
+        "total": 7,
+        "percent": 100.0
+      },
+      "sql_read_only_shape_rate": {
+        "accepted": 7,
+        "total": 7,
+        "percent": 100.0
+      },
+      "component_evaluable_cases": 7,
+      "component_set_match_proxy": {
+        "matched": 2,
+        "evaluated": 7,
+        "total": 7
+      },
+      "overall_component_micro": {
+        "true_positive": 45,
+        "gold_count": 67,
+        "predicted_count": 77,
+        "precision": 0.584416,
+        "recall": 0.671642,
+        "f1": 0.625,
+        "exact_component_match": false
+      },
+      "component_micro_scores": {
+        "SELECT": {
+          "true_positive": 13,
+          "gold_count": 25,
+          "predicted_count": 31,
+          "precision": 0.419355,
+          "recall": 0.52,
+          "f1": 0.464286,
+          "exact_component_match": false
+        },
+        "FROM": {
+          "true_positive": 9,
+          "gold_count": 11,
+          "predicted_count": 11,
+          "precision": 0.818182,
+          "recall": 0.818182,
+          "f1": 0.818182,
+          "exact_component_match": false
+        },
+        "JOIN": {
+          "true_positive": 4,
+          "gold_count": 6,
+          "predicted_count": 7,
+          "precision": 0.571429,
+          "recall": 0.666667,
+          "f1": 0.615385,
+          "exact_component_match": false
+        },
+        "WHERE": {
+          "true_positive": 14,
+          "gold_count": 15,
+          "predicted_count": 14,
+          "precision": 1.0,
+          "recall": 0.933333,
+          "f1": 0.965517,
+          "exact_component_match": false
+        },
+        "GROUP_BY": {
+          "true_positive": 3,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_component_match": true
+        },
+        "HAVING": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "ORDER_BY": {
+          "true_positive": 2,
+          "gold_count": 3,
+          "predicted_count": 7,
+          "precision": 0.285714,
+          "recall": 0.666667,
+          "f1": 0.4,
+          "exact_component_match": false
+        },
+        "LIMIT": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "OFFSET": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "DISTINCT": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "CTE": {
+          "true_positive": 0,
+          "gold_count": 4,
+          "predicted_count": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_component_match": false
+        },
+        "SET_OP": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        },
+        "OTHER": {
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "exact_component_match": true
+        }
+      },
+      "historical_execution_matches": 4,
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": true,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "FROM": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 2,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 4,
+            "gold_count": 4,
+            "predicted_count": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_component_match": true
+          }
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": true,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "FROM": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 2,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 4,
+            "gold_count": 4,
+            "predicted_count": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_component_match": true
+          }
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 4,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "FROM": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "JOIN": {
+              "true_positive": 2,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 3,
+              "gold_count": 3,
+              "predicted_count": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 10,
+            "gold_count": 11,
+            "predicted_count": 12,
+            "precision": 0.833333,
+            "recall": 0.909091,
+            "f1": 0.869565,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 3,
+              "gold_count": 6,
+              "predicted_count": 7,
+              "precision": 0.428571,
+              "recall": 0.5,
+              "f1": 0.461538,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "JOIN": {
+              "true_positive": 2,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 1,
+              "gold_count": 2,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.666667,
+              "exact_component_match": false
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 3,
+              "precision": 0.333333,
+              "recall": 1.0,
+              "f1": 0.5,
+              "exact_component_match": false
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 8,
+            "gold_count": 12,
+            "predicted_count": 14,
+            "precision": 0.571429,
+            "recall": 0.666667,
+            "f1": 0.615385,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "historical_execution_status": "coincide",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 2,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 2,
+              "gold_count": 3,
+              "predicted_count": 3,
+              "precision": 0.666667,
+              "recall": 0.666667,
+              "f1": 0.666667,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 4,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 8,
+            "gold_count": 14,
+            "predicted_count": 14,
+            "precision": 0.571429,
+            "recall": 0.571429,
+            "f1": 0.571429,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 0,
+              "gold_count": 4,
+              "predicted_count": 8,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 2,
+              "gold_count": 3,
+              "predicted_count": 3,
+              "precision": 0.666667,
+              "recall": 0.666667,
+              "f1": 0.666667,
+              "exact_component_match": false
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 1,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "WHERE": {
+              "true_positive": 4,
+              "gold_count": 4,
+              "predicted_count": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 2,
+              "predicted_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "exact_component_match": false
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 6,
+            "gold_count": 14,
+            "predicted_count": 19,
+            "precision": 0.315789,
+            "recall": 0.428571,
+            "f1": 0.363636,
+            "exact_component_match": false
+          }
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "historical_execution_status": "incorrecto",
+          "strict_em_historical": false,
+          "lexical_em_historical": false,
+          "gold_parse_ok": true,
+          "prediction_parse_ok": true,
+          "gold_read_only_shape": true,
+          "prediction_read_only_shape": true,
+          "gold_parse_error_type": null,
+          "prediction_parse_error_type": null,
+          "component_match_evaluable": true,
+          "component_set_match_proxy": false,
+          "component_scores": {
+            "SELECT": {
+              "true_positive": 2,
+              "gold_count": 5,
+              "predicted_count": 6,
+              "precision": 0.333333,
+              "recall": 0.4,
+              "f1": 0.363636,
+              "exact_component_match": false
+            },
+            "FROM": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "JOIN": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "WHERE": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "exact_component_match": true
+            },
+            "GROUP_BY": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "HAVING": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "ORDER_BY": {
+              "true_positive": 1,
+              "gold_count": 1,
+              "predicted_count": 2,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.666667,
+              "exact_component_match": false
+            },
+            "LIMIT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OFFSET": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "DISTINCT": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "CTE": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "SET_OP": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            },
+            "OTHER": {
+              "true_positive": 0,
+              "gold_count": 0,
+              "predicted_count": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "exact_component_match": true
+            }
+          },
+          "overall_component_score": {
+            "true_positive": 5,
+            "gold_count": 8,
+            "predicted_count": 10,
+            "precision": 0.5,
+            "recall": 0.625,
+            "f1": 0.555556,
+            "exact_component_match": false
+          }
+        }
+      ]
+    }
+  ],
+  "metric_definitions": {
+    "component_micro_f1": "Micro F1 sobre multiconjuntos de expresiones AST por clausula y por SELECT/subconsulta; posiciones importan en proyeccion y ordenamiento; AND separado. No resuelve sinonimos, alias renombrados ni equivalencia semantica.",
+    "component_set_match_proxy": "Coincidencia exacta de todos los multiconjuntos AST extraidos. Metrica LOCAL: no es Spider Exact Set Match oficial.",
+    "sql_parse_rate": "Fraccion de predicciones parseables por SQLGlot con dialecto postgres. No certifica que PostgreSQL acepte SQL o tablas/columnas.",
+    "sql_read_only_shape_rate": "Fraccion parseable con forma SELECT/UNION/INTERSECT/EXCEPT sin DML visible en AST.",
+    "postgres_explain_validity": "Solo con --postgres-check: fraccion que PostgreSQL puede planificar usando EXPLAIN sin ANALYZE, en transaccion READ ONLY. No demuestra equivalencia semantica.",
+    "historical_execution_matches": "Coincidencias almacenadas de ejecuciones pasadas sobre una instantanea; no reejecutadas."
+  },
+  "limitations": [
+    "Solo 7 casos de validacion reutilizados en desarrollo; no prueba generalizacion.",
+    "No se uso el split test; no se entreno ni uso GPU. PostgreSQL solo se consulta si se elige --postgres-check.",
+    "Sin --postgres-check la metrica de validez es parseo offline, NO validacion SQL real en PostgreSQL.",
+    "Metrica estructural heuristica AST: no reproduce las reglas del exact set match oficial de Spider.",
+    "No se infieren consultas correctas a partir de coincidencias por ejecucion historicas."
+  ],
+  "postgres_explain_checked": false,
+  "no_database_queries_executed": true,
+  "no_model_inference": true,
+  "test_split_used": false
+}

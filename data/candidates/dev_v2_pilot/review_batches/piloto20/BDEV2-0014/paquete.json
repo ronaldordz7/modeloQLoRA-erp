@@ -1,0 +1,132 @@
+{
+  "id": "BDEV2-0014",
+  "family_id": "FAM-ACC-ACCOUNT-ENTRIES-RANK",
+  "contrato": {
+    "comparison": null,
+    "conditions": [],
+    "dimensions": [
+      "accounting_account"
+    ],
+    "domain": "accounting",
+    "filters": [],
+    "group_by": [
+      "accounting_account"
+    ],
+    "intent": "ranking",
+    "limit": 2,
+    "metrics": [
+      "journal_entry_count"
+    ],
+    "order_by": [
+      {
+        "direction": "desc",
+        "field": "journal_entry_count"
+      }
+    ],
+    "subject": "accounting_account_activity_ranking",
+    "time": {
+      "concept": "journal_entry_date",
+      "start": "2027-04-01",
+      "end_exclusive": "2027-07-01",
+      "grain": null
+    }
+  },
+  "esquema_mschema": "〖DB_ID〗 los_betos\n〖Schema〗\n# Table: journal_entry_detail\n[\n(id:INTEGER, Primary Key),\n(entry_id:INTEGER),\n(account_id:INTEGER),\n(description:VARCHAR(200), Nullable),\n(debit:DECIMAL(12,2)),\n(credit:DECIMAL(12,2))\n]\n# Table: journal_entry\n[\n(id:INTEGER, Primary Key),\n(entry_date:DATE),\n(description:VARCHAR(200)),\n(book:VARCHAR(60)),\n(status:BOOLEAN),\n(code:VARCHAR(20)),\n(sales_invoice_id:INTEGER, Nullable),\n(purchase_invoice_id:INTEGER, Nullable),\n(responsible:VARCHAR(100), Nullable),\n(observation:VARCHAR(200), Nullable)\n]\n# Table: accounting_account\n[\n(id:INTEGER, Primary Key),\n(parent_id:INTEGER, Nullable),\n(code:VARCHAR(10)),\n(name:VARCHAR(100)),\n(type:VARCHAR(20)),\n(active:BOOLEAN)\n]\n〖Foreign keys〗\njournal_entry_detail.account_id=accounting_account.id\njournal_entry_detail.entry_id=journal_entry.id",
+  "catalogos": {
+    "metricas": {
+      "journal_entry_count": {
+        "id": "journal_entry_count",
+        "domain": "accounting",
+        "definition": "Cantidad de asientos contables.",
+        "source": "journal_entry.id",
+        "aggregation": "COUNT",
+        "status": "enabled"
+      }
+    },
+    "condiciones": {},
+    "dimensiones": {
+      "accounting_account": {
+        "obligatorio": [
+          "accounting_account.id"
+        ],
+        "predeterminado": [
+          "accounting_account.code",
+          "accounting_account.name"
+        ],
+        "opcional": [
+          "accounting_account.type"
+        ]
+      }
+    },
+    "politicas": {
+      "P-ORD-1": {
+        "estado": "APROBADA",
+        "aplicacion": "edición mínima; 128 ítems",
+        "excepciones": {
+          "estado": "PROPUESTA_TECNICA",
+          "casos": [
+            "LB-GOLD-0068 (+variantes): declarar order_by del ranking",
+            "LB-GOLD-0092 (+variantes): declarar orden cronológico"
+          ],
+          "registros": 7
+        }
+      },
+      "P-ORD-2b": {
+        "estado": "PROPUESTA_TECNICA",
+        "naturaleza": "SEMANTICA (cambia filas en empates)",
+        "registros": 33,
+        "evidencia": "33/33 candidatos deterministas al invertir el orden de inserción; difieren del original solo en filas empatadas"
+      },
+      "P-NULL": {
+        "estado": "PROPUESTA_TECNICA",
+        "regla": "COALESCE(SUM(x),0) admitido solo si x es NOT NULL en el esquema (0 = sin movimientos, nunca oculta un desconocido)",
+        "registros_conformes": 27
+      },
+      "P-COMP": {
+        "estado": "PROPUESTA_TECNICA",
+        "vocabulario": "comparison_by_subject del catálogo; no de la validación",
+        "registros": 30
+      }
+    }
+  },
+  "descripcion_funcional": {
+    "evidencia": "Journal entries are rows of journal_entry dated by entry_date; an entry touches an account when one of its journal_entry_detail lines references the account, and an entry with several lines on the same account counts once. Ties are broken by the account identifier.",
+    "lectura_del_contrato": "Intención: ranking sobre «accounting_account_activity_ranking» (dominio accounting). Medidas solicitadas: journal_entry_count. Una fila por: accounting_account; mostrar la identidad de accounting_account. Período: desde 2027-04-01 (incluido) hasta 2027-07-01 (excluido), concepto journal_entry_date. Resultado ordenado por: journal_entry_count (desc). Solo las primeras 2 filas; los empates se resuelven por el identificador de la entidad (política P-ORD-2b, propuesta)."
+  },
+  "criterios_aceptacion_negocio": [
+    "El resultado contiene exactamente las columnas de identidad de cada dimensión y las medidas pedidas",
+    "Las filas cumplen todas las condiciones, filtros y el período semiabierto",
+    "Sin orden solicitado, el orden no forma parte de la respuesta; con límite, el desempate es determinista",
+    "NULL no se trata como cero salvo regla explícita; un total sin movimientos vale 0 solo si la evidencia lo dice",
+    "La respuesta no depende de datos concretos: debe ser correcta para cualquier contenido de la base"
+  ],
+  "instrucciones": [
+    "No consulte el SQL Gold ni los fixtures ni los resultados del autor.",
+    "Proponga su SQL PostgreSQL de solo lectura.",
+    "Diseñe al menos 2 escenarios propios (datos sintéticos, FK coherentes) con sus resultados esperados calculados a mano o con código independiente de SQL; al menos uno debe producir filas.",
+    "Incluya casos límite: bordes del período, empates, NULL, umbrales de filtros (igual / por encima / por debajo).",
+    "Registre ambigüedades del contrato y su interpretación."
+  ],
+  "plantilla_respuesta": {
+    "id": "BDEV2-0014",
+    "revisor": "",
+    "revisor_humano_independiente": true,
+    "declaracion_independencia": "No he visto el SQL Gold, fixtures ni resultados del autor",
+    "sql": "",
+    "escenarios": [
+      {
+        "nombre": "",
+        "proposito": "",
+        "datos": {},
+        "esperado": {
+          "columnas": [],
+          "filas": []
+        },
+        "ordenado": false
+      }
+    ],
+    "casos_limite": [],
+    "interpretacion": "",
+    "ambiguedades_contrato": []
+  }
+}

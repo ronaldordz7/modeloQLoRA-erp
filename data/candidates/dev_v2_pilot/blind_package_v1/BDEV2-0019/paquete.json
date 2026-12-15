@@ -1,0 +1,134 @@
+{
+  "id": "BDEV2-0019",
+  "family_id": "FAM-X-BOOKED-PURCHASE-INVOICES",
+  "contrato": {
+    "comparison": null,
+    "conditions": [
+      "has_accounting_entry"
+    ],
+    "dimensions": [
+      "purchase_invoice"
+    ],
+    "domain": "cross_domain",
+    "filters": [],
+    "group_by": [
+      "purchase_invoice"
+    ],
+    "intent": "list",
+    "limit": null,
+    "metrics": [
+      "journal_entry_count"
+    ],
+    "order_by": [],
+    "subject": "purchase_invoice",
+    "time": {
+      "concept": "purchase_invoice_date",
+      "start": "2027-01-01",
+      "end_exclusive": "2027-04-01",
+      "grain": null
+    }
+  },
+  "esquema_mschema": "〖DB_ID〗 los_betos\n〖Schema〗\n# Table: purchase_invoice\n[\n(id:INTEGER, Primary Key),\n(supplier_id:INTEGER),\n(purchase_order_id:INTEGER),\n(voucher_type:VARCHAR(10)),\n(series:VARCHAR(4)),\n(number:INTEGER),\n(issued_at:DATE),\n(subtotal:DECIMAL(7,2)),\n(igv:DECIMAL(7,2)),\n(total_amount:DECIMAL(7,2)),\n(created_at:TIMESTAMP),\n(active:BOOLEAN)\n]\n# Table: journal_entry\n[\n(id:INTEGER, Primary Key),\n(entry_date:DATE),\n(description:VARCHAR(200)),\n(book:VARCHAR(60)),\n(status:BOOLEAN),\n(code:VARCHAR(20)),\n(sales_invoice_id:INTEGER, Nullable),\n(purchase_invoice_id:INTEGER, Nullable),\n(responsible:VARCHAR(100), Nullable),\n(observation:VARCHAR(200), Nullable)\n]\n〖Foreign keys〗\njournal_entry.purchase_invoice_id=purchase_invoice.id",
+  "catalogos": {
+    "metricas": {
+      "journal_entry_count": {
+        "id": "journal_entry_count",
+        "domain": "accounting",
+        "definition": "Cantidad de asientos contables.",
+        "source": "journal_entry.id",
+        "aggregation": "COUNT",
+        "status": "enabled"
+      }
+    },
+    "condiciones": {
+      "has_accounting_entry": "Existe al menos un journal_entry relacionado mediante journal_entry.purchase_invoice_id = purchase_invoice.id. La multiplicidad de asientos se trata conforme a la proyección solicitada."
+    },
+    "dimensiones": {
+      "purchase_invoice": {
+        "obligatorio": [
+          "purchase_invoice.id"
+        ],
+        "predeterminado": [
+          "purchase_invoice.series",
+          "purchase_invoice.number"
+        ],
+        "predeterminado_recomendado": [
+          "purchase_invoice.voucher_type"
+        ],
+        "opcional": [
+          "purchase_invoice.issued_at"
+        ]
+      }
+    },
+    "politicas": {
+      "P-ORD-1": {
+        "estado": "APROBADA",
+        "aplicacion": "edición mínima; 128 ítems",
+        "excepciones": {
+          "estado": "PROPUESTA_TECNICA",
+          "casos": [
+            "LB-GOLD-0068 (+variantes): declarar order_by del ranking",
+            "LB-GOLD-0092 (+variantes): declarar orden cronológico"
+          ],
+          "registros": 7
+        }
+      },
+      "P-ORD-2b": {
+        "estado": "PROPUESTA_TECNICA",
+        "naturaleza": "SEMANTICA (cambia filas en empates)",
+        "registros": 33,
+        "evidencia": "33/33 candidatos deterministas al invertir el orden de inserción; difieren del original solo en filas empatadas"
+      },
+      "P-NULL": {
+        "estado": "PROPUESTA_TECNICA",
+        "regla": "COALESCE(SUM(x),0) admitido solo si x es NOT NULL en el esquema (0 = sin movimientos, nunca oculta un desconocido)",
+        "registros_conformes": 27
+      },
+      "P-COMP": {
+        "estado": "PROPUESTA_TECNICA",
+        "vocabulario": "comparison_by_subject del catálogo; no de la validación",
+        "registros": 30
+      }
+    }
+  },
+  "descripcion_funcional": {
+    "evidencia": "Purchase invoices are rows of purchase_invoice dated by issued_at. A journal entry belongs to a purchase invoice when journal_entry.purchase_invoice_id references it; only invoices with at least one such entry are listed.",
+    "lectura_del_contrato": "Intención: list sobre «purchase_invoice» (dominio cross_domain). Medidas solicitadas: journal_entry_count. Una fila por: purchase_invoice; mostrar la identidad de purchase_invoice. Condiciones de negocio: has_accounting_entry. Período: desde 2027-01-01 (incluido) hasta 2027-04-01 (excluido), concepto purchase_invoice_date."
+  },
+  "criterios_aceptacion_negocio": [
+    "El resultado contiene exactamente las columnas de identidad de cada dimensión y las medidas pedidas",
+    "Las filas cumplen todas las condiciones, filtros y el período semiabierto",
+    "Sin orden solicitado, el orden no forma parte de la respuesta; con límite, el desempate es determinista",
+    "NULL no se trata como cero salvo regla explícita; un total sin movimientos vale 0 solo si la evidencia lo dice",
+    "La respuesta no depende de datos concretos: debe ser correcta para cualquier contenido de la base"
+  ],
+  "instrucciones": [
+    "No consulte el SQL Gold ni los fixtures ni los resultados del autor.",
+    "Proponga su SQL PostgreSQL de solo lectura.",
+    "Diseñe al menos 2 escenarios propios (datos sintéticos, FK coherentes) con sus resultados esperados calculados a mano o con código independiente de SQL; al menos uno debe producir filas.",
+    "Incluya casos límite: bordes del período, empates, NULL, umbrales de filtros (igual / por encima / por debajo).",
+    "Registre ambigüedades del contrato y su interpretación."
+  ],
+  "plantilla_respuesta": {
+    "id": "BDEV2-0019",
+    "revisor": "",
+    "revisor_humano_independiente": true,
+    "declaracion_independencia": "No he visto el SQL Gold, fixtures ni resultados del autor",
+    "sql": "",
+    "escenarios": [
+      {
+        "nombre": "",
+        "proposito": "",
+        "datos": {},
+        "esperado": {
+          "columnas": [],
+          "filas": []
+        },
+        "ordenado": false
+      }
+    ],
+    "casos_limite": [],
+    "interpretacion": "",
+    "ambiguedades_contrato": []
+  }
+}

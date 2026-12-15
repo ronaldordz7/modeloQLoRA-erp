@@ -1,0 +1,170 @@
+{
+  "base_model": "XGenerationLab/XiYanSQL-QwenCoder-7B-2504",
+  "adapter": "outputs/adapters/xiyansql_v17_json_v10_balanced_full",
+  "dataset": "v1.6.3_validation_frozen",
+  "comparison": "Base JSON vs QLoRA JSON en la misma instantánea PostgreSQL",
+  "cases": [
+    {
+      "id": "LB-GOLD-0008",
+      "gold_status": "ok",
+      "results": {
+        "base_json": {
+          "status": "coincide",
+          "reason": "Mismos valores en la instantánea evaluada",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": true
+        },
+        "qlora_json": {
+          "status": "coincide",
+          "reason": "Mismos valores en la instantánea evaluada",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": true
+        }
+      },
+      "qlora_generation_seconds": 4.686
+    },
+    {
+      "id": "LB-GOLD-0039",
+      "gold_status": "ok",
+      "results": {
+        "base_json": {
+          "status": "coincide",
+          "reason": "Mismos valores en la instantánea evaluada",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": true
+        },
+        "qlora_json": {
+          "status": "coincide",
+          "reason": "Mismos valores en la instantánea evaluada",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": true
+        }
+      },
+      "qlora_generation_seconds": 2.192
+    },
+    {
+      "id": "LB-GOLD-0026",
+      "gold_status": "ok",
+      "results": {
+        "base_json": {
+          "status": "incorrecto",
+          "reason": "Cantidad de columnas distinta",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": false
+        },
+        "qlora_json": {
+          "status": "coincide",
+          "reason": "Mismos valores en la instantánea evaluada",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": true
+        }
+      },
+      "qlora_generation_seconds": 2.718
+    },
+    {
+      "id": "LB-GOLD-0027",
+      "gold_status": "ok",
+      "results": {
+        "base_json": {
+          "status": "incorrecto",
+          "reason": "Cantidad de columnas distinta",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": false
+        },
+        "qlora_json": {
+          "status": "incorrecto",
+          "reason": "Cantidad de columnas distinta",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": false
+        }
+      },
+      "qlora_generation_seconds": 3.684
+    },
+    {
+      "id": "LB-GOLD-0046",
+      "gold_status": "ok",
+      "results": {
+        "base_json": {
+          "status": "coincide",
+          "reason": "Mismos valores en la instantánea evaluada",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": true
+        },
+        "qlora_json": {
+          "status": "incorrecto",
+          "reason": "SQL generado rechazado o con error",
+          "execution_status": "error_postgresql",
+          "sqlstate": "42601",
+          "column_names_equal": null
+        }
+      },
+      "qlora_generation_seconds": 7.186
+    },
+    {
+      "id": "LB-GOLD-0047",
+      "gold_status": "ok",
+      "results": {
+        "base_json": {
+          "status": "incorrecto",
+          "reason": "Valores distintos",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": true
+        },
+        "qlora_json": {
+          "status": "incorrecto",
+          "reason": "Valores distintos",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": true
+        }
+      },
+      "qlora_generation_seconds": 6.739
+    },
+    {
+      "id": "LB-GOLD-0003",
+      "gold_status": "ok",
+      "results": {
+        "base_json": {
+          "status": "incorrecto",
+          "reason": "Cantidad de columnas distinta",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": false
+        },
+        "qlora_json": {
+          "status": "coincide",
+          "reason": "Mismos valores en la instantánea evaluada",
+          "execution_status": "ok",
+          "sqlstate": null,
+          "column_names_equal": true
+        }
+      },
+      "qlora_generation_seconds": 1.62
+    }
+  ],
+  "summary": {
+    "base_json": {
+      "coincide": 3,
+      "incorrecto": 4
+    },
+    "qlora_json": {
+      "coincide": 4,
+      "incorrecto": 3
+    }
+  },
+  "limitations": [
+    "Coincidencia de resultados en una instantánea; no demuestra equivalencia semántica universal.",
+    "Solo siete casos de validación utilizados previamente en desarrollo; no es test final.",
+    "No se compara la etapa externa de generación del request JSON."
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "version": "2.0-canonical-draft",
+  "scope": "Dataset XiYanSQL v2.0 dentro de modeloQLoRA. No modifica el contrato del ERP.",
+  "base_contract": "request v1.0 (12 claves) + evidence del caso",
+  "catalog_sources": {
+    "metrics": "data/raw/xiyansql_v1.6.3/rules/metrics_catalog_v0.3.json",
+    "conditions": "configs/condition_catalog_v1.1_draft.json",
+    "projection_and_comparison": "configs/request_contract_v1.1_policies_draft.json"
+  },
+  "change_types": {
+    "NINGUNO": "Sin cambio.",
+    "ESTILO": "Sintaxis equivalente: mismo AST normalizado o cláusula demostrablemente sin efecto.",
+    "ORDEN_PRESENTACION": "Mismo multiconjunto de filas y columnas; solo cambia el orden de presentación no solicitado.",
+    "ESQUEMA_SALIDA": "Mismas filas; se eliminan columnas. El multiconjunto de las columnas conservadas no cambia.",
+    "CONTRATO": "Cambia la solicitud JSON (entrada), no el SQL.",
+    "SEMANTICA": "Puede cambiar filas o valores. Nunca automático."
+  },
+  "policies": {
+    "P-ORD-1": {
+      "status": "aprobada_objetivo_diseno",
+      "rule": "order_by: [] significa que no se solicita ORDER BY.",
+      "automatic_when": "ORDER BY externo sin LIMIT, sin DISTINCT ON y con intent distinto de timeseries.",
+      "exceptions": {
+        "LIMIT": "El orden decide qué filas se devuelven: el contrato debe declarar order_by (candidato de contrato, revisión).",
+        "timeseries": "Una serie temporal sin orden declarado: decidir si el contrato debe declarar el orden cronológico.",
+        "DISTINCT_ON": "El orden participa en la selección de filas."
+      },
+      "change_type": "ORDEN_PRESENTACION",
+      "verification": "AST: solo desaparece la cláusula ORDER BY externa. EX: multiconjunto idéntico en todos los escenarios."
+    },
+    "P-ORD-2": {
+      "status": "aprobada_objetivo_diseno",
+      "rule": "No agregar desempates implícitos.",
+      "automatic_when": "Sin LIMIT: se conservan solo las claves solicitadas en order_by.",
+      "with_limit": "P-ORD-2b: con LIMIT y orden principal explícito se admite como desempate la clave primaria de la entidad ordenada. Cualquier otro desempate, o cambiarlo, puede alterar las filas devueltas en empates: requiere revisión.",
+      "change_type": "ORDEN_PRESENTACION (sin LIMIT) / SEMANTICA (con LIMIT)",
+      "verification": "EX: multiconjunto idéntico y resultado ordenado según las claves solicitadas; con LIMIT, escenario de empates."
+    },
+    "P-ORD-3": {
+      "status": "propuesta",
+      "rule": "NULLS FIRST/LAST solo si el contrato lo pide.",
+      "automatic_when": "La clave es demostrablemente no nula (p. ej. SUM/AVG/MIN/MAX de una columna filtrada con IS NOT NULL, o COUNT): la cláusula no tiene efecto.",
+      "otherwise": "Revisión: cambia la posición de las filas con NULL.",
+      "change_type": "ESTILO"
+    },
+    "P-ORD-4": {
+      "status": "pendiente_decision",
+      "rule": "Columna de orden cuando order_by referencia una dimensión de entidad (supply, accounting_account...). El catálogo no la define; no se inventa."
+    },
+    "P-DIM": {
+      "status": "aprobada_objetivo_diseno",
+      "rule": "Proyección mínima por dimensión explícita = projection_defaults.entity_identity_fields (+ scalar_dimension_column / special_dimensions).",
+      "automatic_when": "Eliminar atributos de una dimensión fuera del catálogo si no se usan en ORDER BY, no hay DISTINCT y (no están en GROUP BY o la PK de su tabla está en GROUP BY: dependencia funcional).",
+      "not_automatic": "Añadir campos de identidad que faltan (posible cambio de joins/agrupación): revisión técnica.",
+      "global_prerequisite": "entity_identity_fields figura como pending_business_review en el catálogo: una única aprobación del catálogo habilita estas transformaciones.",
+      "change_type": "ESQUEMA_SALIDA",
+      "verification": "AST: proyección nueva = subsecuencia de la original; resto de cláusulas idénticas. EX: proyección del resultado original sobre las columnas conservadas = resultado nuevo."
+    },
+    "P-ATTR": {
+      "status": "aprobada_objetivo_diseno",
+      "rule": "Atributos adicionales de listados solo desde campos solicitados o desde un catálogo explícito de atributos.",
+      "allowed_without_change": "Identidad del sujeto cuando el sujeto está en entity_identity_fields.",
+      "pending": "Atributos del sujeto o de la tabla de líneas fuera de catálogo: decisión por caso (no existe catálogo de atributos por defecto)."
+    },
+    "P-METRIC": {
+      "status": "aprobada_objetivo_diseno",
+      "rule": "Distinguir métricas por fila y agregadas. No cambiar intent ni sustituir SUM por columnas escalares automáticamente.",
+      "pending": "Casos con métrica agregada devuelta fila a fila: revisión individual."
+    },
+    "P-NULL": {
+      "status": "aprobada_objetivo_diseno",
+      "rule": "Política de nulos por métrica y contexto. COALESCE nunca indiscriminado.",
+      "proposed_defaults_require_approval": {
+        "total_escalar_sin_filas": "zero_when_no_rows solo si la evidencia o la métrica lo exigen (ya documentado en casos con 'return 0').",
+        "suma_por_entidad_con_relacion_opcional": "PENDIENTE: 0 o NULL cuando la entidad no tiene filas relacionadas (pagos, asientos).",
+        "promedios_y_razones": "NULL sin filas.",
+        "valores_no_registrados": "NULL (p. ej. quantity_received) — ya respaldado por evidencia RB-COM-005."
+      },
+      "change_type": "SEMANTICA (si se quita o añade COALESCE)"
+    },
+    "P-COMP": {
+      "status": "aprobada_objetivo_diseno",
+      "rule": "intent=comparison requiere una descripción explícita de la comparación.",
+      "draft_source": "request_contract_v1.1_policies_draft.comparison_by_subject (no el SQL Gold, no la validación histórica).",
+      "open_question": "Vocabulario del campo comparison: el Gold de entrenamiento nunca lo usa (siempre null). Debe decidirlo el propietario del contrato.",
+      "change_type": "CONTRATO"
+    },
+    "P-STY": {
+      "status": "propuesta",
+      "rule": "Serialización canónica con SQLGlot (dialecto postgres): alias de tabla con AS, palabras clave en mayúsculas, literales DATE/TIMESTAMP restaurados.",
+      "automatic_when": "Siempre que el AST re-parseado sea idéntico al AST transformado.",
+      "change_type": "ESTILO"
+    }
+  },
+  "output_contract_overrides": {
+    "saldo_cuenta": {
+      "id_prefix": "LB-V183-SALDO",
+      "output_fields": ["account_code", "account_type", "total_debit", "total_credit"],
+      "source": "LEEME_V183_SALDO.md (contrato de result_adapter del ERP, documentado en este proyecto; el ERP no se consulta)",
+      "rule": "Un contrato de salida externo documentado prevalece sobre P-DIM: no se añaden campos de identidad; la proyección debe coincidir exactamente."
+    }
+  },
+  "certification":"Ningún caso pasa a Gold certificado por ejecutarse ni por esta transformación. CANONICO_VERIFICABLE = transformación demostrable a nivel AST, pendiente de EX en PostgreSQL local aislado."
+}

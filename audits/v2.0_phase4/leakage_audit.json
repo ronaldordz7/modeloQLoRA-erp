@@ -1,0 +1,83 @@
+{
+  "procedencia": {
+    "H": [
+      "data/processed/v1.6.3_json_v1.0/train_xiyansql.jsonl",
+      "data/processed/v1.7.1_json_v1.0_semantic/train_xiyansql.jsonl",
+      "data/processed/v1.7_json_v1.0_balanced/train_xiyansql.jsonl",
+      "data/processed/v1.7_json_v1.0_massive/train_xiyansql.jsonl",
+      "data/processed/v1.8.1_quality_patch/train_xiyansql.jsonl",
+      "data/processed/v1.8.3_saldo_contract/train_xiyansql.jsonl",
+      "data/processed/v1.8.3_saldo_warmstart/train_xiyansql.jsonl",
+      "data/processed/v1.8_cte_pilot/train_xiyansql.jsonl",
+      "data/processed/v1.8_curated_candidate/train_xiyansql.jsonl",
+      "data/processed/v1.9_curated_candidate/train_xiyansql.jsonl",
+      "data/processed/train_xiyansql.jsonl",
+      "data/raw/xiyansql_v1.6.3/splits/train_100.jsonl"
+    ],
+    "C": [
+      "staging v2.0 (400)",
+      "propuestas estructurales (20)",
+      "candidatos Fase 4"
+    ],
+    "P": [
+      "data/candidates/dev_v2_pilot/pilot_20.jsonl"
+    ],
+    "V": "validation_7_frozen.jsonl: solo hashes de firmas en memoria; test no abierto"
+  },
+  "tamanos": {
+    "H": 5192,
+    "C": 650,
+    "P": 20,
+    "V": 7
+  },
+  "solapamientos": {
+    "P-H": {
+      "sql_exacto": [],
+      "sql_normalizado": [],
+      "esqueleto": [],
+      "firma_solicitud": [],
+      "firma_plantilla": [],
+      "patron_estructural": []
+    },
+    "P-C": {
+      "sql_exacto": [],
+      "sql_normalizado": [],
+      "esqueleto": [],
+      "firma_solicitud": [],
+      "firma_plantilla": [],
+      "patron_estructural": []
+    },
+    "P-V": {
+      "sql_exacto": [],
+      "sql_normalizado": [],
+      "esqueleto": [],
+      "firma_solicitud": [],
+      "firma_plantilla": [],
+      "patron_estructural": []
+    },
+    "C-V": {
+      "sql_exacto": 0,
+      "sql_normalizado": 0,
+      "esqueleto": 0,
+      "firma_solicitud": 14,
+      "firma_plantilla": 0,
+      "patron_estructural": 8
+    },
+    "H-V": {
+      "sql_exacto": 0,
+      "sql_normalizado": 0,
+      "esqueleto": 1,
+      "firma_solicitud": 40,
+      "firma_plantilla": 0,
+      "patron_estructural": 46
+    }
+  },
+  "veredicto_piloto": {
+    "independiente_estricto": true,
+    "patron_estructural_compartido": {
+      "H": [],
+      "C": [],
+      "V": []
+    }
+  }
+}

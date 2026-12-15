@@ -1,0 +1,260 @@
+{
+  "fecha_utc": "2026-11-08T00:00:40+00:00",
+  "autorizado": false,
+  "criterios": {
+    "G1_dev_certificado_congelado": {
+      "ok": false,
+      "manifiesto": "data/candidates/dev_v2_pilot/frozen_piloto_manifest.json",
+      "existe": false,
+      "ledger_cadena_valida": true,
+      "estados": {
+        "VALIDACION_AUTOMATICA": 20
+      },
+      "congelados": 0
+    },
+    "G2_independencia": {
+      "ok": true,
+      "coincidencias_auditoria": {},
+      "train_de_la_rejilla_auditado": true,
+      "sql_dev_en_train_exacto": 0,
+      "dev_auditado": 20,
+      "nota": "Si el DEV congelado crece más allá de lo auditado, hay que repetir la auditoría de fase 6."
+    },
+    "G3_paridad_contrato": {
+      "ok": false,
+      "informe": "audits/contract_parity/parity_20261107T211120Z.json",
+      "sin_reconocer": [
+        "D.probar_prompt_saldo_ab_compacto",
+        "P.familia.chat_template",
+        "P.familia.delimitadores",
+        "P.familia.evidence",
+        "P.familia.filtros",
+        "P.familia.m_schema",
+        "P.familia.orden_secciones",
+        "P.familia.proyeccion",
+        "P.familia.serializacion_json",
+        "P.libre.chat_template",
+        "P.libre.delimitadores",
+        "P.libre.evidence",
+        "P.libre.filtros",
+        "P.libre.m_schema",
+        "P.libre.orden_secciones",
+        "P.libre.proyeccion",
+        "P.libre.serializacion_json",
+        "P.saldo_cuenta.chat_template",
+        "P.saldo_cuenta.delimitadores",
+        "P.saldo_cuenta.evidence",
+        "P.saldo_cuenta.filtros",
+        "P.saldo_cuenta.m_schema",
+        "P.saldo_cuenta.orden_secciones",
+        "P.saldo_cuenta.proyeccion",
+        "P.saldo_cuenta.serializacion_json"
+      ],
+      "reconocidos": [],
+      "estados": {
+        "PASA": 10,
+        "DIFERENCIA_DELIBERADA": 2,
+        "DIFERENCIA_NO_DOCUMENTADA": 1,
+        "PARAMETRIZACION_DE_VALORES": 2,
+        "NO_VERIFICADO": 24
+      }
+    },
+    "G4_integridad_historicos": {
+      "ok": true,
+      "alterados": [],
+      "linea_base": true,
+      "ficheros_linea_base": 77,
+      "nota": "La línea base solo detecta cambios posteriores a su creación; antes, la integridad se apoya en los manifiestos de fase."
+    },
+    "G5_configs_semillas_fijadas": {
+      "ok": true,
+      "rejilla": "PASA",
+      "lock": "config_lock_v2.json",
+      "distintos_del_lock": [],
+      "semillas": [
+        42,
+        43,
+        44
+      ]
+    },
+    "G6_plan_evaluacion": {
+      "ok": true,
+      "faltan": [],
+      "cableado_a_validacion_7": [],
+      "ts_ves_posteriores_no_oficiales": true,
+      "evaluador_declara_ts_ves_no_implementado": true,
+      "nota": "G6 comprueba que la implementación existe; su uso real exige el DEV congelado (G1)."
+    },
+    "G7_memoria_oom": {
+      "ok": true,
+      "politica": {
+        "version": 2,
+        "fichero": "configs/g7_memory_policy_v2.yaml",
+        "sha256": "ce30ff1fe564da02c51a03ca55eb823822ec0f2e00710c90b1b0e69e782ffa57",
+        "autorizacion": {
+          "quien": "responsable del proyecto (usuario de la sesión)",
+          "fecha": "2026-11-07",
+          "texto": "Autorizo expresamente superar el antiguo límite de 7.2 GiB y utilizar memoria compartida, siempre que el entrenamiento permanezca estable.",
+          "alcance": "Solo el criterio G7. No autoriza el entrenamiento completo: la compuerta exige además G1 (DEV certificado y congelado) y G3 (paridad con producción), entre otros."
+        }
+      },
+      "referencia_v1": {
+        "limite_reservado_gib": 7.2,
+        "pasaria": false
+      },
+      "seleccion_congelada": true,
+      "integridad_smokes_originales": {
+        "ok": true,
+        "instantanea": "g7_smoke_snapshot_v1.json",
+        "ficheros": 28,
+        "alterados_o_ausentes": [],
+        "nuevos_no_incluidos": []
+      },
+      "configuraciones": {
+        "A0": {
+          "estado": "APTO_CON_ADVERTENCIAS",
+          "ok": true,
+          "ejecuciones": {
+            "xiyansql_v20_a0_qv_constant_s42_smoke": {
+              "estado": "APTO_CON_ADVERTENCIAS",
+              "smoke_completado": true,
+              "OOM": false,
+              "memoria_compartida": true,
+              "advertencia_rendimiento": true,
+              "bloqueos": [],
+              "advertencias": [
+                "memoria compartida en uso: pasos más lentos que con VRAM dedicada",
+                "RAM no registrada en este smoke (anterior a la política v2)"
+              ],
+              "peak_vram_gib": 9.018507957458496,
+              "peak_vram_reserved_gib": 9.443359375,
+              "dedicated_total_gib": 7.95953369140625,
+              "desborde_gib": 1.484,
+              "train_loss_mean": 0.5239325389266014,
+              "segundos_por_paso": [
+                44.375264674999926,
+                39.59849134199612
+              ],
+              "ram": {
+                "ram_disponible_inicio_gib": null,
+                "ram_min_disponible_gib": null,
+                "swap_usado_max_gib": null,
+                "ram_proceso_pico_gib": null
+              },
+              "cota_superior_horas_full": 1.23
+            }
+          }
+        },
+        "A1": {
+          "estado": "APTO_CON_ADVERTENCIAS",
+          "ok": true,
+          "ejecuciones": {
+            "xiyansql_v20_a1_alllinear_constant_s42_smoke": {
+              "estado": "APTO_CON_ADVERTENCIAS",
+              "smoke_completado": true,
+              "OOM": false,
+              "memoria_compartida": true,
+              "advertencia_rendimiento": true,
+              "bloqueos": [],
+              "advertencias": [
+                "memoria compartida en uso: pasos más lentos que con VRAM dedicada",
+                "RAM no registrada en este smoke (anterior a la política v2)"
+              ],
+              "peak_vram_gib": 9.281691551208496,
+              "peak_vram_reserved_gib": 9.77734375,
+              "dedicated_total_gib": 7.95953369140625,
+              "desborde_gib": 1.818,
+              "train_loss_mean": 0.49199704080820084,
+              "segundos_por_paso": [
+                49.17131654200057,
+                47.678349602996605
+              ],
+              "ram": {
+                "ram_disponible_inicio_gib": null,
+                "ram_min_disponible_gib": null,
+                "swap_usado_max_gib": null,
+                "ram_proceso_pico_gib": null
+              },
+              "cota_superior_horas_full": 1.37
+            }
+          }
+        },
+        "A2": {
+          "estado": "APTO_CON_ADVERTENCIAS",
+          "ok": true,
+          "ejecuciones": {
+            "xiyansql_v20_a2_qv_cosine_s42_smoke": {
+              "estado": "APTO_CON_ADVERTENCIAS",
+              "smoke_completado": true,
+              "OOM": false,
+              "memoria_compartida": true,
+              "advertencia_rendimiento": true,
+              "bloqueos": [],
+              "advertencias": [
+                "memoria compartida en uso: pasos más lentos que con VRAM dedicada",
+                "RAM no registrada en este smoke (anterior a la política v2)"
+              ],
+              "peak_vram_gib": 9.018507957458496,
+              "peak_vram_reserved_gib": 9.443359375,
+              "dedicated_total_gib": 7.95953369140625,
+              "desborde_gib": 1.484,
+              "train_loss_mean": 0.5292879678308964,
+              "segundos_por_paso": [
+                50.14695596900128,
+                42.732564550999086
+              ],
+              "ram": {
+                "ram_disponible_inicio_gib": null,
+                "ram_min_disponible_gib": null,
+                "swap_usado_max_gib": null,
+                "ram_proceso_pico_gib": null
+              },
+              "cota_superior_horas_full": 1.39
+            }
+          }
+        },
+        "B": {
+          "estado": "APTO_CON_ADVERTENCIAS",
+          "ok": true,
+          "ejecuciones": {
+            "xiyansql_v20_b_alllinear_cosine_s42_smoke": {
+              "estado": "APTO_CON_ADVERTENCIAS",
+              "smoke_completado": true,
+              "OOM": false,
+              "memoria_compartida": true,
+              "advertencia_rendimiento": true,
+              "bloqueos": [],
+              "advertencias": [
+                "memoria compartida en uso: pasos más lentos que con VRAM dedicada",
+                "RAM no registrada en este smoke (anterior a la política v2)"
+              ],
+              "peak_vram_gib": 9.281691551208496,
+              "peak_vram_reserved_gib": 9.77734375,
+              "dedicated_total_gib": 7.95953369140625,
+              "desborde_gib": 1.818,
+              "train_loss_mean": 0.5292879678308964,
+              "segundos_por_paso": [
+                50.290038897997874,
+                45.43818082800135
+              ],
+              "ram": {
+                "ram_disponible_inicio_gib": null,
+                "ram_min_disponible_gib": null,
+                "swap_usado_max_gib": null,
+                "ram_proceso_pico_gib": null
+              },
+              "cota_superior_horas_full": 1.4
+            }
+          }
+        }
+      },
+      "historico_max_memory_allocated_gib": {
+        "xiyansql_v163_json_v10_full": 9.48,
+        "xiyansql_v171_json_v10_semantic_full": 9.49,
+        "xiyansql_v17_json_v10_balanced_full": 9.48,
+        "xiyansql_v19_curated_candidate_full": 9.48
+      },
+      "nota": "G7 solo certifica el presupuesto de memoria. No autoriza por sí solo el entrenamiento completo."
+    }
+  }
+}

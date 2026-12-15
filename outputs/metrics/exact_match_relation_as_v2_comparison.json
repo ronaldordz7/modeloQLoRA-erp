@@ -1,0 +1,263 @@
+{
+  "evaluation": "Exact Match reanalysis (relation AS tolerance, v2)",
+  "validation_sha256": "1522afad2f8d462413672f33c81ff7d47e9f2abf0c66c8550ba4a646e3cd2f56",
+  "num_validation_cases": 7,
+  "models": [
+    {
+      "model": "xiyansql_base_json",
+      "original_report": "outputs/metrics/xiyansql_base_json_exact_match.json",
+      "exact_match_textual": 0,
+      "exact_match_lexical_v1": 0,
+      "exact_match_relation_as_v2": 0,
+      "execution_accuracy_historical": 3,
+      "new_matches_vs_lexical_v1": [],
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        }
+      ]
+    },
+    {
+      "model": "xiyansql_v163_json_v10_full",
+      "original_report": "outputs/metrics/xiyansql_v163_json_v10_exact_match.json",
+      "exact_match_textual": 0,
+      "exact_match_lexical_v1": 0,
+      "exact_match_relation_as_v2": 0,
+      "execution_accuracy_historical": 3,
+      "new_matches_vs_lexical_v1": [],
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        }
+      ]
+    },
+    {
+      "model": "xiyansql_v17_json_v10_balanced_full",
+      "original_report": "outputs/metrics/xiyansql_v17_json_v10_balanced_exact_match.json",
+      "exact_match_textual": 0,
+      "exact_match_lexical_v1": 0,
+      "exact_match_relation_as_v2": 3,
+      "execution_accuracy_historical": 4,
+      "new_matches_vs_lexical_v1": [
+        "LB-GOLD-0008",
+        "LB-GOLD-0039",
+        "LB-GOLD-0003"
+      ],
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": true,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": true,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": true,
+          "historical_execution_status": "coincide"
+        }
+      ]
+    },
+    {
+      "model": "xiyansql_v171_json_v10_semantic_full",
+      "original_report": "outputs/metrics/xiyansql_v171_json_v10_semantic_exact_match.json",
+      "exact_match_textual": 0,
+      "exact_match_lexical_v1": 0,
+      "exact_match_relation_as_v2": 2,
+      "execution_accuracy_historical": 4,
+      "new_matches_vs_lexical_v1": [
+        "LB-GOLD-0008",
+        "LB-GOLD-0039"
+      ],
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": true,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": true,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "coincide"
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "exact_match_textual": false,
+          "exact_match_lexical_v1": false,
+          "exact_match_relation_as_v2": false,
+          "historical_execution_status": "incorrecto"
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "exact_match_textual": "SQL idéntico tras strip; métrica original intacta.",
+    "exact_match_lexical_v1": "Tokenización original sin normalización de AS; intacta.",
+    "exact_match_relation_as_v2": "Solo elimina AS opcional en alias de tablas tras FROM o JOIN; preserva alias, proyecciones, condiciones, orden, literales y NULLS LAST. No equivale a SQL AST exact set match.",
+    "execution_accuracy_historical": "Estados almacenados del experimento anterior; no se ejecutó PostgreSQL."
+  },
+  "no_database_queries_executed": true,
+  "no_model_inference": true,
+  "test_split_used": false
+}

@@ -1,0 +1,12 @@
+{
+  "experiment_id": "xiyansql_v183_saldo_warmstart",
+  "mode": "full",
+  "started_from_adapter": "outputs/adapters/xiyansql_v17_json_v10_balanced_full",
+  "training_examples": 124,
+  "optimizer_steps": 31,
+  "learning_rate": 3e-05,
+  "epochs": 1,
+  "training_loss_mean": 0.07937978426625411,
+  "validation_loss": 0.12439633746232305,
+  "note": "warm-start de v1.7 con replay; entrenamiento NO demuestra mejora. Evaluar la sonda y métricas externas."
+}

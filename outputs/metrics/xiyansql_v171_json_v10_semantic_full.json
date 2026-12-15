@@ -1,0 +1,14 @@
+{
+  "experiment_id": "xiyansql_v171_json_v10_semantic",
+  "dataset_id": "v1.7.1_json_v1.0_semantic",
+  "dataset_contract_version": "1.0",
+  "train_examples_available": 964,
+  "train_examples_used": 964,
+  "validation_examples": 7,
+  "config_path": "configs/qlora_v171_json_v10_semantic.yaml",
+  "mode": "full",
+  "optimizer_steps": 241,
+  "train_loss_mean": 0.08659098404685482,
+  "peak_vram_gib": 9.492506980895996,
+  "validation_loss": 0.1516591071018151
+}

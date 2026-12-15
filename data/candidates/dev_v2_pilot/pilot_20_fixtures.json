@@ -1,0 +1,2846 @@
+{
+ "BDEV2-0001": [
+  {
+   "fixture": {
+    "payment_type": [
+     {
+      "id": 1,
+      "name": "Efectivo",
+      "active": true
+     }
+    ],
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "10000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     },
+     {
+      "id": 2,
+      "document_number": "10000002",
+      "first_name": "Luis",
+      "last_name": "Vega"
+     },
+     {
+      "id": 3,
+      "document_number": "10000003",
+      "first_name": "Rosa",
+      "last_name": "Paz"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2027-01-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "status": "EMITIDA"
+     },
+     {
+      "id": 2,
+      "order_id": 1,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 2,
+      "issued_at": "2027-01-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "status": "EMITIDA"
+     },
+     {
+      "id": 3,
+      "order_id": 1,
+      "customer_id": 3,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 3,
+      "issued_at": "2027-01-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "status": "EMITIDA"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "sales_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "300.00",
+      "paid_at": "2027-01-01 00:00:00"
+     },
+     {
+      "id": 2,
+      "sales_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "250.00",
+      "paid_at": "2027-03-31 23:59:59"
+     },
+     {
+      "id": 3,
+      "sales_invoice_id": 2,
+      "payment_type_id": 1,
+      "amount": "500.00",
+      "paid_at": "2027-02-10 00:00:00"
+     },
+     {
+      "id": 4,
+      "sales_invoice_id": 3,
+      "payment_type_id": 1,
+      "amount": "400.00",
+      "paid_at": "2027-02-01 00:00:00"
+     },
+     {
+      "id": 5,
+      "sales_invoice_id": 3,
+      "payment_type_id": 1,
+      "amount": "200.00",
+      "paid_at": "2027-04-01 00:00:00"
+     },
+     {
+      "id": 6,
+      "sales_invoice_id": 3,
+      "payment_type_id": 1,
+      "amount": "300.00",
+      "paid_at": "2026-12-31 23:59:59"
+     }
+    ]
+   },
+   "expected_cols": [
+    "customer_id",
+    "first_name",
+    "last_name",
+    "document_number",
+    "sales_payments_total",
+    "sales_payment_count"
+   ],
+   "expected": [
+    [
+     1,
+     "Ana",
+     "Rios",
+     "10000001",
+     "550.00",
+     2
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0002": [
+  {
+   "fixture": {
+    "payment_type": [
+     {
+      "id": 1,
+      "name": "Efectivo",
+      "active": true
+     },
+     {
+      "id": 2,
+      "name": "Tarjeta",
+      "active": true
+     },
+     {
+      "id": 3,
+      "name": "Yape",
+      "active": true
+     },
+     {
+      "id": 4,
+      "name": "Plin",
+      "active": true
+     },
+     {
+      "id": 5,
+      "name": "Transf",
+      "active": true
+     }
+    ],
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "10000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2027-01-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "status": "EMITIDA"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "sales_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "5.00",
+      "paid_at": "2027-03-01 10:00:00"
+     },
+     {
+      "id": 2,
+      "sales_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "5.00",
+      "paid_at": "2027-03-02 10:00:00"
+     },
+     {
+      "id": 3,
+      "sales_invoice_id": 1,
+      "payment_type_id": 2,
+      "amount": "5.00",
+      "paid_at": "2027-03-01 10:00:00"
+     },
+     {
+      "id": 4,
+      "sales_invoice_id": 1,
+      "payment_type_id": 2,
+      "amount": "5.00",
+      "paid_at": "2027-03-02 10:00:00"
+     },
+     {
+      "id": 5,
+      "sales_invoice_id": 1,
+      "payment_type_id": 2,
+      "amount": "5.00",
+      "paid_at": "2027-03-03 10:00:00"
+     },
+     {
+      "id": 6,
+      "sales_invoice_id": 1,
+      "payment_type_id": 3,
+      "amount": "5.00",
+      "paid_at": "2027-03-01 00:00:00"
+     },
+     {
+      "id": 7,
+      "sales_invoice_id": 1,
+      "payment_type_id": 3,
+      "amount": "5.00",
+      "paid_at": "2027-03-02 10:00:00"
+     },
+     {
+      "id": 8,
+      "sales_invoice_id": 1,
+      "payment_type_id": 4,
+      "amount": "5.00",
+      "paid_at": "2027-03-01 10:00:00"
+     },
+     {
+      "id": 9,
+      "sales_invoice_id": 1,
+      "payment_type_id": 4,
+      "amount": "5.00",
+      "paid_at": "2027-03-02 10:00:00"
+     },
+     {
+      "id": 10,
+      "sales_invoice_id": 1,
+      "payment_type_id": 5,
+      "amount": "5.00",
+      "paid_at": "2027-03-01 10:00:00"
+     },
+     {
+      "id": 100,
+      "sales_invoice_id": 1,
+      "payment_type_id": 4,
+      "amount": "5.00",
+      "paid_at": "2027-04-01 00:00:00"
+     },
+     {
+      "id": 101,
+      "sales_invoice_id": 1,
+      "payment_type_id": 5,
+      "amount": "5.00",
+      "paid_at": "2027-04-02 00:00:00"
+     },
+     {
+      "id": 102,
+      "sales_invoice_id": 1,
+      "payment_type_id": 5,
+      "amount": "5.00",
+      "paid_at": "2027-04-03 00:00:00"
+     },
+     {
+      "id": 103,
+      "sales_invoice_id": 1,
+      "payment_type_id": 5,
+      "amount": "5.00",
+      "paid_at": "2027-02-28 23:59:59"
+     }
+    ]
+   },
+   "expected_cols": [
+    "payment_type_id",
+    "name",
+    "sales_payment_count"
+   ],
+   "expected": [
+    [
+     2,
+     "Tarjeta",
+     3
+    ],
+    [
+     1,
+     "Efectivo",
+     2
+    ],
+    [
+     3,
+     "Yape",
+     2
+    ]
+   ],
+   "ordered": true
+  }
+ ],
+ "BDEV2-0003": [
+  {
+   "fixture": {
+    "payment_type": [
+     {
+      "id": 1,
+      "name": "Efectivo",
+      "active": true
+     }
+    ],
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "10000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2027-01-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "status": "EMITIDA"
+     }
+    ],
+    "sales_payment": [
+     {
+      "id": 1,
+      "sales_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "1.00",
+      "paid_at": "2027-02-01 00:00:00"
+     },
+     {
+      "id": 2,
+      "sales_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "1.00",
+      "paid_at": "2027-02-01 18:00:00"
+     },
+     {
+      "id": 3,
+      "sales_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "1.00",
+      "paid_at": "2027-02-03 15:00:00"
+     },
+     {
+      "id": 4,
+      "sales_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "1.00",
+      "paid_at": "2027-02-07 23:59:59"
+     },
+     {
+      "id": 5,
+      "sales_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "1.00",
+      "paid_at": "2027-02-08 00:00:00"
+     },
+     {
+      "id": 6,
+      "sales_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "1.00",
+      "paid_at": "2027-01-31 23:59:59"
+     }
+    ]
+   },
+   "expected_cols": [
+    "payment_day",
+    "sales_payment_count"
+   ],
+   "expected": [
+    [
+     "2027-02-01",
+     2
+    ],
+    [
+     "2027-02-03",
+     1
+    ],
+    [
+     "2027-02-07",
+     1
+    ]
+   ],
+   "ordered": true
+  }
+ ],
+ "BDEV2-0004": [
+  {
+   "fixture": {
+    "sales_order": [
+     {
+      "id": 1,
+      "ordered_at": "2027-01-05 00:00:00",
+      "status": "OK",
+      "code": "PED-27-042",
+      "order_type": "MESA"
+     },
+     {
+      "id": 2,
+      "ordered_at": "2027-01-05 00:00:00",
+      "status": "OK",
+      "code": "PED-27-043",
+      "order_type": "MESA"
+     }
+    ],
+    "dish": [
+     {
+      "id": 1,
+      "name": "Plato 1",
+      "price": "10",
+      "active": true
+     },
+     {
+      "id": 2,
+      "name": "Plato 2",
+      "price": "10",
+      "active": true
+     },
+     {
+      "id": 3,
+      "name": "Plato 3",
+      "price": "10",
+      "active": true
+     }
+    ],
+    "order_item": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "dish_id": 1,
+      "quantity": 2,
+      "unit_price": "10",
+      "subtotal": "20.00",
+      "dish_status": "OK"
+     },
+     {
+      "id": 2,
+      "order_id": 1,
+      "dish_id": 1,
+      "quantity": 1,
+      "unit_price": "10",
+      "subtotal": "10.00",
+      "dish_status": "OK"
+     },
+     {
+      "id": 3,
+      "order_id": 1,
+      "dish_id": 2,
+      "quantity": 3,
+      "unit_price": "15",
+      "subtotal": "45.00",
+      "dish_status": "OK"
+     },
+     {
+      "id": 4,
+      "order_id": 2,
+      "dish_id": 1,
+      "quantity": 5,
+      "unit_price": "10",
+      "subtotal": "50.00",
+      "dish_status": "OK"
+     },
+     {
+      "id": 5,
+      "order_id": 2,
+      "dish_id": 3,
+      "quantity": 1,
+      "unit_price": "8",
+      "subtotal": "8.00",
+      "dish_status": "OK"
+     }
+    ]
+   },
+   "expected_cols": [
+    "dish_id",
+    "name",
+    "item_quantity",
+    "order_items_subtotal"
+   ],
+   "expected": [
+    [
+     1,
+     "Plato 1",
+     3,
+     "30.00"
+    ],
+    [
+     2,
+     "Plato 2",
+     3,
+     "45.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0005": [
+  {
+   "fixture": {
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20500000001",
+      "business_name": "Proveedor 1",
+      "active": true
+     },
+     {
+      "id": 2,
+      "ruc": "20500000002",
+      "business_name": "Proveedor 2",
+      "active": true
+     }
+    ],
+    "payment_type": [
+     {
+      "id": 1,
+      "name": "Efectivo",
+      "active": true
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 1,
+      "issued_at": "2027-01-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 2,
+      "issued_at": "2027-01-15",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 3,
+      "supplier_id": 2,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 3,
+      "issued_at": "2027-01-31",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 4,
+      "supplier_id": 2,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 4,
+      "issued_at": "2027-02-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 5,
+      "supplier_id": 2,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 5,
+      "issued_at": "2026-12-31",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     }
+    ],
+    "purchase_payment": [
+     {
+      "id": 1,
+      "purchase_invoice_id": 2,
+      "payment_type_id": 1,
+      "amount": "10.00",
+      "paid_at": "2027-03-01 00:00:00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "purchase_invoice_id",
+    "series",
+    "number",
+    "voucher_type",
+    "supplier_id",
+    "business_name",
+    "ruc"
+   ],
+   "expected": [
+    [
+     1,
+     "E001",
+     1,
+     "FAC",
+     1,
+     "Proveedor 1",
+     "20500000001"
+    ],
+    [
+     3,
+     "E001",
+     3,
+     "FAC",
+     2,
+     "Proveedor 2",
+     "20500000002"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0006": [
+  {
+   "fixture": {
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20500000001",
+      "business_name": "Proveedor 1",
+      "active": true
+     },
+     {
+      "id": 2,
+      "ruc": "20500000002",
+      "business_name": "Proveedor 2",
+      "active": true
+     },
+     {
+      "id": 3,
+      "ruc": "20500000003",
+      "business_name": "Proveedor 3",
+      "active": true
+     }
+    ],
+    "payment_type": [
+     {
+      "id": 1,
+      "name": "Efectivo",
+      "active": true
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 1,
+      "issued_at": "2027-01-10",
+      "subtotal": "100.00",
+      "igv": "0",
+      "total_amount": "100.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 2,
+      "issued_at": "2026-12-20",
+      "subtotal": "50.00",
+      "igv": "0",
+      "total_amount": "50.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 3,
+      "supplier_id": 2,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 3,
+      "issued_at": "2027-03-31",
+      "subtotal": "70.00",
+      "igv": "0",
+      "total_amount": "70.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 4,
+      "supplier_id": 3,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 4,
+      "issued_at": "2027-04-01",
+      "subtotal": "40.00",
+      "igv": "0",
+      "total_amount": "40.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     }
+    ],
+    "purchase_payment": [
+     {
+      "id": 1,
+      "purchase_invoice_id": 2,
+      "payment_type_id": 1,
+      "amount": "50.00",
+      "paid_at": "2027-01-05 00:00:00"
+     },
+     {
+      "id": 2,
+      "purchase_invoice_id": 1,
+      "payment_type_id": 1,
+      "amount": "30.00",
+      "paid_at": "2027-04-01 00:00:00"
+     },
+     {
+      "id": 3,
+      "purchase_invoice_id": 3,
+      "payment_type_id": 1,
+      "amount": "20.00",
+      "paid_at": "2027-02-01 00:00:00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "supplier_id",
+    "business_name",
+    "ruc",
+    "purchase_invoiced_total",
+    "purchase_payments_total"
+   ],
+   "expected": [
+    [
+     1,
+     "Proveedor 1",
+     "20500000001",
+     "100.00",
+     "50.00"
+    ],
+    [
+     2,
+     "Proveedor 2",
+     "20500000002",
+     "70.00",
+     "20.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0007": [
+  {
+   "fixture": {
+    "supply": [
+     {
+      "id": 1,
+      "name": "Insumo 1",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "10",
+      "minimum_stock": "1",
+      "last_cost": "1",
+      "average_cost": "1",
+      "active": true
+     },
+     {
+      "id": 2,
+      "name": "Insumo 2",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "10",
+      "minimum_stock": "1",
+      "last_cost": "1",
+      "average_cost": "1",
+      "active": true
+     },
+     {
+      "id": 3,
+      "name": "Insumo 3",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "10",
+      "minimum_stock": "1",
+      "last_cost": "1",
+      "average_cost": "1",
+      "active": true
+     }
+    ],
+    "purchase_order_item": [
+     {
+      "id": 1,
+      "purchase_order_id": 1,
+      "supply_id": 1,
+      "quantity_ordered": "10",
+      "quantity_received": null,
+      "unit_price": "2.00"
+     },
+     {
+      "id": 2,
+      "purchase_order_id": 1,
+      "supply_id": 1,
+      "quantity_ordered": "5",
+      "quantity_received": null,
+      "unit_price": "4.00"
+     },
+     {
+      "id": 3,
+      "purchase_order_id": 2,
+      "supply_id": 1,
+      "quantity_ordered": "7",
+      "quantity_received": "7",
+      "unit_price": "9.99"
+     },
+     {
+      "id": 4,
+      "purchase_order_id": 2,
+      "supply_id": 2,
+      "quantity_ordered": "3",
+      "quantity_received": "0",
+      "unit_price": "1.50"
+     },
+     {
+      "id": 5,
+      "purchase_order_id": 3,
+      "supply_id": 3,
+      "quantity_ordered": "4",
+      "quantity_received": null,
+      "unit_price": "3.00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "supply_id",
+    "name",
+    "unit_of_measure",
+    "ordered_quantity",
+    "average_purchase_unit_price"
+   ],
+   "expected": [
+    [
+     1,
+     "Insumo 1",
+     "kg",
+     "15",
+     "3.00"
+    ],
+    [
+     3,
+     "Insumo 3",
+     "kg",
+     "4",
+     "3.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0008": [
+  {
+   "fixture": {
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20500000001",
+      "business_name": "Proveedor 1",
+      "active": true
+     },
+     {
+      "id": 2,
+      "ruc": "20500000002",
+      "business_name": "Proveedor 2",
+      "active": true
+     },
+     {
+      "id": 3,
+      "ruc": "20500000003",
+      "business_name": "Proveedor 3",
+      "active": true
+     },
+     {
+      "id": 4,
+      "ruc": "20500000004",
+      "business_name": "Proveedor 4",
+      "active": true
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 1,
+      "issued_at": "2027-01-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 2,
+      "issued_at": "2027-02-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 3,
+      "supplier_id": 2,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 3,
+      "issued_at": "2027-01-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 4,
+      "supplier_id": 2,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 4,
+      "issued_at": "2027-02-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 5,
+      "supplier_id": 2,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 5,
+      "issued_at": "2027-03-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 6,
+      "supplier_id": 3,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 6,
+      "issued_at": "2027-01-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 7,
+      "supplier_id": 3,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 7,
+      "issued_at": "2027-02-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 8,
+      "supplier_id": 4,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 8,
+      "issued_at": "2027-01-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 9,
+      "supplier_id": 3,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 9,
+      "issued_at": "2027-07-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 10,
+      "supplier_id": 4,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 10,
+      "issued_at": "2027-07-02",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 11,
+      "supplier_id": 4,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 11,
+      "issued_at": "2026-12-31",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     }
+    ]
+   },
+   "expected_cols": [
+    "supplier_id",
+    "business_name",
+    "ruc",
+    "purchase_invoice_count"
+   ],
+   "expected": [
+    [
+     2,
+     "Proveedor 2",
+     "20500000002",
+     3
+    ],
+    [
+     1,
+     "Proveedor 1",
+     "20500000001",
+     2
+    ]
+   ],
+   "ordered": true
+  }
+ ],
+ "BDEV2-0009": [
+  {
+   "fixture": {
+    "supply": [
+     {
+      "id": 1,
+      "name": "Insumo 1",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "10",
+      "minimum_stock": "1",
+      "last_cost": "1",
+      "average_cost": "1",
+      "active": true
+     },
+     {
+      "id": 2,
+      "name": "Insumo 2",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "10",
+      "minimum_stock": "1",
+      "last_cost": "1",
+      "average_cost": "1",
+      "active": true
+     },
+     {
+      "id": 3,
+      "name": "Insumo 3",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "10",
+      "minimum_stock": "1",
+      "last_cost": "1",
+      "average_cost": "1",
+      "active": true
+     }
+    ],
+    "inventory_movement": [
+     {
+      "id": 1,
+      "supply_id": 1,
+      "movement_type": "Adjustment",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-04-01 00:00:00"
+     },
+     {
+      "id": 2,
+      "supply_id": 1,
+      "movement_type": "Adjustment",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-05-02 00:00:00"
+     },
+     {
+      "id": 3,
+      "supply_id": 1,
+      "movement_type": "Adjustment",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-06-30 23:00:00"
+     },
+     {
+      "id": 4,
+      "supply_id": 1,
+      "movement_type": "Purchase",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-05-05 00:00:00"
+     },
+     {
+      "id": 5,
+      "supply_id": 2,
+      "movement_type": "Adjustment",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-04-09 00:00:00"
+     },
+     {
+      "id": 6,
+      "supply_id": 2,
+      "movement_type": "Adjustment",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-05-09 00:00:00"
+     },
+     {
+      "id": 7,
+      "supply_id": 2,
+      "movement_type": "Adjustment",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-07-01 00:00:00"
+     },
+     {
+      "id": 8,
+      "supply_id": 3,
+      "movement_type": "Adjustment",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-04-02 00:00:00"
+     },
+     {
+      "id": 9,
+      "supply_id": 3,
+      "movement_type": "Adjustment",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-04-03 00:00:00"
+     },
+     {
+      "id": 10,
+      "supply_id": 3,
+      "movement_type": "Adjustment",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-06-01 00:00:00"
+     },
+     {
+      "id": 11,
+      "supply_id": 3,
+      "movement_type": "Adjustment",
+      "quantity": "-1",
+      "unit_cost": null,
+      "reason": "ajuste",
+      "moved_at": "2027-03-31 23:59:59"
+     }
+    ]
+   },
+   "expected_cols": [
+    "supply_id",
+    "name",
+    "unit_of_measure",
+    "inventory_movement_count"
+   ],
+   "expected": [
+    [
+     1,
+     "Insumo 1",
+     "kg",
+     3
+    ],
+    [
+     3,
+     "Insumo 3",
+     "kg",
+     3
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0010": [
+  {
+   "fixture": {
+    "supply": [
+     {
+      "id": 1,
+      "name": "Insumo 1",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "0",
+      "minimum_stock": "1",
+      "last_cost": "3.10",
+      "average_cost": "1",
+      "active": true
+     },
+     {
+      "id": 2,
+      "name": "Insumo 2",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "-2",
+      "minimum_stock": "1",
+      "last_cost": "4.00",
+      "average_cost": "1",
+      "active": true
+     },
+     {
+      "id": 3,
+      "name": "Insumo 3",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "0.01",
+      "minimum_stock": "1",
+      "last_cost": "5.00",
+      "average_cost": "1",
+      "active": true
+     },
+     {
+      "id": 4,
+      "name": "Insumo 4",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "5",
+      "minimum_stock": "1",
+      "last_cost": "6.00",
+      "average_cost": "1",
+      "active": true
+     }
+    ]
+   },
+   "expected_cols": [
+    "supply_id",
+    "name",
+    "unit_of_measure",
+    "last_cost"
+   ],
+   "expected": [
+    [
+     1,
+     "Insumo 1",
+     "kg",
+     "3.10"
+    ],
+    [
+     2,
+     "Insumo 2",
+     "kg",
+     "4.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0011": [
+  {
+   "fixture": {
+    "supply": [
+     {
+      "id": 1,
+      "name": "Insumo 1",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "2",
+      "minimum_stock": "5",
+      "last_cost": "10",
+      "average_cost": "8",
+      "active": true
+     },
+     {
+      "id": 2,
+      "name": "Insumo 2",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "5",
+      "minimum_stock": "5",
+      "last_cost": "4",
+      "average_cost": "6",
+      "active": true
+     },
+     {
+      "id": 3,
+      "name": "Insumo 3",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "0",
+      "minimum_stock": "5",
+      "last_cost": "9",
+      "average_cost": "1",
+      "active": true
+     },
+     {
+      "id": 4,
+      "name": "Insumo 4",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "6",
+      "minimum_stock": "5",
+      "last_cost": "9",
+      "average_cost": "1",
+      "active": true
+     },
+     {
+      "id": 5,
+      "name": "Insumo 5",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "1",
+      "minimum_stock": "3",
+      "last_cost": "7",
+      "average_cost": "2",
+      "active": true
+     }
+    ]
+   },
+   "expected_cols": [
+    "supply_id",
+    "name",
+    "unit_of_measure",
+    "last_cost",
+    "average_cost",
+    "cost_difference"
+   ],
+   "expected": [
+    [
+     5,
+     "Insumo 5",
+     "kg",
+     "7",
+     "2",
+     "5"
+    ],
+    [
+     1,
+     "Insumo 1",
+     "kg",
+     "10",
+     "8",
+     "2"
+    ],
+    [
+     2,
+     "Insumo 2",
+     "kg",
+     "4",
+     "6",
+     "-2"
+    ]
+   ],
+   "ordered": true
+  }
+ ],
+ "BDEV2-0012": [
+  {
+   "fixture": {
+    "supply": [
+     {
+      "id": 1,
+      "name": "Insumo 1",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "10",
+      "minimum_stock": "1",
+      "last_cost": "1",
+      "average_cost": "1",
+      "active": true
+     },
+     {
+      "id": 2,
+      "name": "Insumo 2",
+      "type": "Insumo",
+      "affectation_igv": "Gravado",
+      "unit_of_measure": "kg",
+      "current_stock": "10",
+      "minimum_stock": "1",
+      "last_cost": "1",
+      "average_cost": "1",
+      "active": true
+     }
+    ],
+    "inventory_movement": [
+     {
+      "id": 1,
+      "supply_id": 1,
+      "movement_type": "Purchase",
+      "quantity": "1",
+      "unit_cost": "10",
+      "reason": null,
+      "moved_at": "2027-01-01 00:00:00"
+     },
+     {
+      "id": 2,
+      "supply_id": 1,
+      "movement_type": "Purchase",
+      "quantity": "1",
+      "unit_cost": "14",
+      "reason": null,
+      "moved_at": "2027-03-31 23:00:00"
+     },
+     {
+      "id": 3,
+      "supply_id": 1,
+      "movement_type": "Purchase",
+      "quantity": "1",
+      "unit_cost": null,
+      "reason": null,
+      "moved_at": "2027-02-01 00:00:00"
+     },
+     {
+      "id": 4,
+      "supply_id": 1,
+      "movement_type": "Adjustment",
+      "quantity": "1",
+      "unit_cost": "99",
+      "reason": null,
+      "moved_at": "2027-02-01 00:00:00"
+     },
+     {
+      "id": 5,
+      "supply_id": 1,
+      "movement_type": "Purchase",
+      "quantity": "1",
+      "unit_cost": "50",
+      "reason": null,
+      "moved_at": "2027-04-01 00:00:00"
+     },
+     {
+      "id": 6,
+      "supply_id": 2,
+      "movement_type": "Purchase",
+      "quantity": "1",
+      "unit_cost": "5",
+      "reason": null,
+      "moved_at": "2027-02-02 00:00:00"
+     }
+    ]
+   },
+   "expected_cols": [
+    "supply_id",
+    "name",
+    "unit_of_measure",
+    "average_movement_unit_cost",
+    "inventory_movement_count"
+   ],
+   "expected": [
+    [
+     1,
+     "Insumo 1",
+     "kg",
+     "12",
+     2
+    ],
+    [
+     2,
+     "Insumo 2",
+     "kg",
+     "5",
+     1
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0013": [
+  {
+   "fixture": {
+    "accounting_account": [
+     {
+      "id": 1,
+      "parent_id": null,
+      "code": "10",
+      "name": "Caja y bancos",
+      "type": "ACTIVO",
+      "active": true
+     },
+     {
+      "id": 2,
+      "parent_id": 1,
+      "code": "101",
+      "name": "Caja",
+      "type": "ACTIVO",
+      "active": true
+     },
+     {
+      "id": 3,
+      "parent_id": 1,
+      "code": "102",
+      "name": "Bancos",
+      "type": "ACTIVO",
+      "active": true
+     },
+     {
+      "id": 4,
+      "parent_id": null,
+      "code": "20",
+      "name": "Mercaderias",
+      "type": "ACTIVO",
+      "active": true
+     },
+     {
+      "id": 5,
+      "parent_id": 4,
+      "code": "201",
+      "name": "Insumos",
+      "type": "ACTIVO",
+      "active": true
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2027-01-01",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0001",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 2,
+      "entry_date": "2027-03-31",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0002",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 3,
+      "entry_date": "2027-04-01",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0003",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 4,
+      "entry_date": "2026-12-31",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0004",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 2,
+      "description": null,
+      "debit": "100",
+      "credit": "0"
+     },
+     {
+      "id": 2,
+      "entry_id": 2,
+      "account_id": 3,
+      "description": null,
+      "debit": "50",
+      "credit": "0"
+     },
+     {
+      "id": 3,
+      "entry_id": 1,
+      "account_id": 1,
+      "description": null,
+      "debit": "999",
+      "credit": "0"
+     },
+     {
+      "id": 4,
+      "entry_id": 2,
+      "account_id": 5,
+      "description": null,
+      "debit": "30",
+      "credit": "0"
+     },
+     {
+      "id": 5,
+      "entry_id": 3,
+      "account_id": 2,
+      "description": null,
+      "debit": "70",
+      "credit": "0"
+     },
+     {
+      "id": 6,
+      "entry_id": 4,
+      "account_id": 5,
+      "description": null,
+      "debit": "5",
+      "credit": "0"
+     }
+    ]
+   },
+   "expected_cols": [
+    "parent_account_id",
+    "parent_account_code",
+    "parent_account_name",
+    "total_debit"
+   ],
+   "expected": [
+    [
+     1,
+     "10",
+     "Caja y bancos",
+     "150"
+    ],
+    [
+     4,
+     "20",
+     "Mercaderias",
+     "30"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0014": [
+  {
+   "fixture": {
+    "accounting_account": [
+     {
+      "id": 1,
+      "parent_id": null,
+      "code": "10",
+      "name": "Caja y bancos",
+      "type": "ACTIVO",
+      "active": true
+     },
+     {
+      "id": 2,
+      "parent_id": 1,
+      "code": "101",
+      "name": "Caja",
+      "type": "ACTIVO",
+      "active": true
+     },
+     {
+      "id": 3,
+      "parent_id": 1,
+      "code": "102",
+      "name": "Bancos",
+      "type": "ACTIVO",
+      "active": true
+     },
+     {
+      "id": 4,
+      "parent_id": null,
+      "code": "20",
+      "name": "Mercaderias",
+      "type": "ACTIVO",
+      "active": true
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2027-04-01",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0001",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 2,
+      "entry_date": "2027-04-02",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0002",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 3,
+      "entry_date": "2027-04-03",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0003",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 4,
+      "entry_date": "2027-04-04",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0004",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 5,
+      "entry_date": "2027-04-05",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0005",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 6,
+      "entry_date": "2027-07-01",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0006",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 1,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     },
+     {
+      "id": 2,
+      "entry_id": 1,
+      "account_id": 1,
+      "description": null,
+      "debit": "2",
+      "credit": "0"
+     },
+     {
+      "id": 3,
+      "entry_id": 2,
+      "account_id": 1,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     },
+     {
+      "id": 4,
+      "entry_id": 1,
+      "account_id": 2,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     },
+     {
+      "id": 5,
+      "entry_id": 3,
+      "account_id": 2,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     },
+     {
+      "id": 6,
+      "entry_id": 4,
+      "account_id": 2,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     },
+     {
+      "id": 7,
+      "entry_id": 2,
+      "account_id": 3,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     },
+     {
+      "id": 8,
+      "entry_id": 5,
+      "account_id": 3,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     },
+     {
+      "id": 9,
+      "entry_id": 5,
+      "account_id": 4,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     },
+     {
+      "id": 10,
+      "entry_id": 6,
+      "account_id": 3,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     },
+     {
+      "id": 11,
+      "entry_id": 6,
+      "account_id": 3,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     },
+     {
+      "id": 12,
+      "entry_id": 6,
+      "account_id": 4,
+      "description": null,
+      "debit": "1",
+      "credit": "0"
+     }
+    ]
+   },
+   "expected_cols": [
+    "account_id",
+    "code",
+    "name",
+    "journal_entry_count"
+   ],
+   "expected": [
+    [
+     2,
+     "101",
+     "Caja",
+     3
+    ],
+    [
+     1,
+     "10",
+     "Caja y bancos",
+     2
+    ]
+   ],
+   "ordered": true
+  }
+ ],
+ "BDEV2-0015": [
+  {
+   "fixture": {
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2027-03-01",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0001",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 2,
+      "entry_date": "2027-03-01",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0002",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 3,
+      "entry_date": "2027-03-05",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0003",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 4,
+      "entry_date": "2027-03-07",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0004",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 5,
+      "entry_date": "2027-03-08",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0005",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 6,
+      "entry_date": "2027-03-02",
+      "description": "asiento",
+      "book": "Ventas",
+      "status": true,
+      "code": "AS-0006",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 7,
+      "entry_date": "2027-02-28",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0007",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     }
+    ]
+   },
+   "expected_cols": [
+    "journal_entry_date",
+    "journal_entry_count"
+   ],
+   "expected": [
+    [
+     "2027-03-01",
+     2
+    ],
+    [
+     "2027-03-05",
+     1
+    ],
+    [
+     "2027-03-07",
+     1
+    ]
+   ],
+   "ordered": true
+  }
+ ],
+ "BDEV2-0016": [
+  {
+   "fixture": {
+    "accounting_account": [
+     {
+      "id": 1,
+      "parent_id": null,
+      "code": "10",
+      "name": "Caja y bancos",
+      "type": "ACTIVO",
+      "active": true
+     },
+     {
+      "id": 2,
+      "parent_id": 1,
+      "code": "101",
+      "name": "Caja",
+      "type": "ACTIVO",
+      "active": true
+     },
+     {
+      "id": 3,
+      "parent_id": 1,
+      "code": "102",
+      "name": "Bancos",
+      "type": "ACTIVO",
+      "active": true
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2027-05-02",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-27-0103",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 2,
+      "entry_date": "2027-05-03",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-27-0104",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": null
+     }
+    ],
+    "journal_entry_detail": [
+     {
+      "id": 1,
+      "entry_id": 1,
+      "account_id": 1,
+      "description": null,
+      "debit": "100",
+      "credit": "0"
+     },
+     {
+      "id": 2,
+      "entry_id": 1,
+      "account_id": 1,
+      "description": null,
+      "debit": "20",
+      "credit": "0"
+     },
+     {
+      "id": 3,
+      "entry_id": 1,
+      "account_id": 2,
+      "description": null,
+      "debit": "0",
+      "credit": "120"
+     },
+     {
+      "id": 4,
+      "entry_id": 2,
+      "account_id": 3,
+      "description": null,
+      "debit": "5",
+      "credit": "0"
+     }
+    ]
+   },
+   "expected_cols": [
+    "account_id",
+    "code",
+    "name",
+    "total_debit",
+    "total_credit"
+   ],
+   "expected": [
+    [
+     1,
+     "10",
+     "Caja y bancos",
+     "120",
+     "0"
+    ],
+    [
+     2,
+     "101",
+     "Caja",
+     "0",
+     "120"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0017": [
+  {
+   "fixture": {
+    "dish": [
+     {
+      "id": 1,
+      "name": "Plato 1",
+      "price": "10",
+      "active": true
+     }
+    ],
+    "sales_order": [
+     {
+      "id": 1,
+      "ordered_at": "2027-05-01 00:00:00",
+      "status": "OK",
+      "code": "PED-1",
+      "order_type": "MESA"
+     },
+     {
+      "id": 2,
+      "ordered_at": "2027-06-01 00:00:00",
+      "status": "OK",
+      "code": "PED-2",
+      "order_type": "MESA"
+     }
+    ],
+    "order_item": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "dish_id": 1,
+      "quantity": 1,
+      "unit_price": "30",
+      "subtotal": "30.00",
+      "dish_status": "OK"
+     },
+     {
+      "id": 2,
+      "order_id": 1,
+      "dish_id": 1,
+      "quantity": 1,
+      "unit_price": "20",
+      "subtotal": "20.00",
+      "dish_status": "OK"
+     },
+     {
+      "id": 3,
+      "order_id": 2,
+      "dish_id": 1,
+      "quantity": 1,
+      "unit_price": "99",
+      "subtotal": "99.00",
+      "dish_status": "OK"
+     }
+    ],
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "10000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2027-05-31",
+      "subtotal": "45.00",
+      "igv": "0",
+      "total_amount": "45.00",
+      "status": "EMITIDA"
+     },
+     {
+      "id": 2,
+      "order_id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 2,
+      "issued_at": "2027-06-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "status": "EMITIDA"
+     },
+     {
+      "id": 3,
+      "order_id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 3,
+      "issued_at": "2027-05-01",
+      "subtotal": "5.00",
+      "igv": "0",
+      "total_amount": "5.00",
+      "status": "EMITIDA"
+     }
+    ]
+   },
+   "expected_cols": [
+    "dish_sales_amount",
+    "invoiced_sales_total"
+   ],
+   "expected": [
+    [
+     "50.00",
+     "50.00"
+    ]
+   ],
+   "ordered": false
+  },
+  {
+   "fixture": {
+    "dish": [
+     {
+      "id": 1,
+      "name": "Plato 1",
+      "price": "10",
+      "active": true
+     }
+    ],
+    "sales_order": [
+     {
+      "id": 1,
+      "ordered_at": "2027-05-01 00:00:00",
+      "status": "OK",
+      "code": "PED-1",
+      "order_type": "MESA"
+     },
+     {
+      "id": 2,
+      "ordered_at": "2027-06-01 00:00:00",
+      "status": "OK",
+      "code": "PED-2",
+      "order_type": "MESA"
+     }
+    ],
+    "order_item": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "dish_id": 1,
+      "quantity": 1,
+      "unit_price": "30",
+      "subtotal": "30.00",
+      "dish_status": "OK"
+     },
+     {
+      "id": 2,
+      "order_id": 1,
+      "dish_id": 1,
+      "quantity": 1,
+      "unit_price": "20",
+      "subtotal": "20.00",
+      "dish_status": "OK"
+     },
+     {
+      "id": 3,
+      "order_id": 2,
+      "dish_id": 1,
+      "quantity": 1,
+      "unit_price": "99",
+      "subtotal": "99.00",
+      "dish_status": "OK"
+     }
+    ],
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "10000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 2,
+      "order_id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 2,
+      "issued_at": "2027-06-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "status": "EMITIDA"
+     },
+     {
+      "id": 3,
+      "order_id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 3,
+      "issued_at": "2027-04-30",
+      "subtotal": "7.00",
+      "igv": "0",
+      "total_amount": "7.00",
+      "status": "EMITIDA"
+     }
+    ]
+   },
+   "expected_cols": [
+    "dish_sales_amount",
+    "invoiced_sales_total"
+   ],
+   "expected": [
+    [
+     "50.00",
+     "0"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0018": [
+  {
+   "fixture": {
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20500000001",
+      "business_name": "Proveedor 1",
+      "active": true
+     },
+     {
+      "id": 2,
+      "ruc": "20500000002",
+      "business_name": "Proveedor 2",
+      "active": true
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 1,
+      "issued_at": "2027-01-01",
+      "subtotal": "50.00",
+      "igv": "0",
+      "total_amount": "50.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 2,
+      "issued_at": "2027-02-10",
+      "subtotal": "30.00",
+      "igv": "0",
+      "total_amount": "30.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 3,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 3,
+      "issued_at": "2027-03-31",
+      "subtotal": "20.00",
+      "igv": "0",
+      "total_amount": "20.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 4,
+      "supplier_id": 2,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 4,
+      "issued_at": "2027-03-15",
+      "subtotal": "70.00",
+      "igv": "0",
+      "total_amount": "70.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 5,
+      "supplier_id": 2,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 5,
+      "issued_at": "2027-04-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 6,
+      "supplier_id": 2,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 6,
+      "issued_at": "2027-01-20",
+      "subtotal": "15.00",
+      "igv": "0",
+      "total_amount": "15.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2027-02-10",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0001",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": 2
+     },
+     {
+      "id": 2,
+      "entry_date": "2027-01-20",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0002",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": 6
+     },
+     {
+      "id": 3,
+      "entry_date": "2027-01-21",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0003",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": 6
+     }
+    ]
+   },
+   "expected_cols": [
+    "supplier_id",
+    "business_name",
+    "ruc",
+    "purchase_invoice_count",
+    "purchase_invoiced_total"
+   ],
+   "expected": [
+    [
+     1,
+     "Proveedor 1",
+     "20500000001",
+     2,
+     "70.00"
+    ],
+    [
+     2,
+     "Proveedor 2",
+     "20500000002",
+     1,
+     "70.00"
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0019": [
+  {
+   "fixture": {
+    "supplier": [
+     {
+      "id": 1,
+      "ruc": "20500000001",
+      "business_name": "Proveedor 1",
+      "active": true
+     }
+    ],
+    "purchase_invoice": [
+     {
+      "id": 1,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 1,
+      "issued_at": "2027-01-05",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 2,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 2,
+      "issued_at": "2027-02-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 3,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 3,
+      "issued_at": "2027-03-31",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     },
+     {
+      "id": 4,
+      "supplier_id": 1,
+      "purchase_order_id": 1,
+      "voucher_type": "FAC",
+      "series": "E001",
+      "number": 4,
+      "issued_at": "2027-04-01",
+      "subtotal": "10.00",
+      "igv": "0",
+      "total_amount": "10.00",
+      "created_at": "2027-01-01 00:00:00",
+      "active": true
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2027-01-05",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0001",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": 1
+     },
+     {
+      "id": 2,
+      "entry_date": "2027-01-06",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0002",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": 1
+     },
+     {
+      "id": 3,
+      "entry_date": "2027-03-31",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0003",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": 3
+     },
+     {
+      "id": 4,
+      "entry_date": "2027-04-01",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0004",
+      "sales_invoice_id": null,
+      "purchase_invoice_id": 4
+     }
+    ]
+   },
+   "expected_cols": [
+    "purchase_invoice_id",
+    "series",
+    "number",
+    "voucher_type",
+    "journal_entry_count"
+   ],
+   "expected": [
+    [
+     1,
+     "E001",
+     1,
+     "FAC",
+     2
+    ],
+    [
+     3,
+     "E001",
+     3,
+     "FAC",
+     1
+    ]
+   ],
+   "ordered": false
+  }
+ ],
+ "BDEV2-0020": [
+  {
+   "fixture": {
+    "customer": [
+     {
+      "id": 1,
+      "document_number": "10000001",
+      "first_name": "Ana",
+      "last_name": "Rios"
+     },
+     {
+      "id": 2,
+      "document_number": "10000002",
+      "first_name": "Luis",
+      "last_name": "Vega"
+     }
+    ],
+    "sales_invoice": [
+     {
+      "id": 1,
+      "order_id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 1,
+      "issued_at": "2027-02-01",
+      "subtotal": "80.00",
+      "igv": "0",
+      "total_amount": "80.00",
+      "status": "EMITIDA"
+     },
+     {
+      "id": 2,
+      "order_id": 1,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 2,
+      "issued_at": "2027-02-14",
+      "subtotal": "15.00",
+      "igv": "0",
+      "total_amount": "15.00",
+      "status": "EMITIDA"
+     },
+     {
+      "id": 3,
+      "order_id": 1,
+      "customer_id": 2,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 3,
+      "issued_at": "2027-02-28",
+      "subtotal": "33.30",
+      "igv": "0",
+      "total_amount": "33.30",
+      "status": "EMITIDA"
+     },
+     {
+      "id": 4,
+      "order_id": 1,
+      "customer_id": 1,
+      "voucher_type": "FAC",
+      "series": "F001",
+      "number": 4,
+      "issued_at": "2027-03-01",
+      "subtotal": "9.00",
+      "igv": "0",
+      "total_amount": "9.00",
+      "status": "EMITIDA"
+     }
+    ],
+    "journal_entry": [
+     {
+      "id": 1,
+      "entry_date": "2027-02-01",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0001",
+      "sales_invoice_id": 1,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 2,
+      "entry_date": "2027-02-02",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0002",
+      "sales_invoice_id": 1,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 3,
+      "entry_date": "2027-02-28",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0003",
+      "sales_invoice_id": 3,
+      "purchase_invoice_id": null
+     },
+     {
+      "id": 4,
+      "entry_date": "2027-03-01",
+      "description": "asiento",
+      "book": "Diario",
+      "status": true,
+      "code": "AS-0004",
+      "sales_invoice_id": 4,
+      "purchase_invoice_id": null
+     }
+    ]
+   },
+   "expected_cols": [
+    "sales_invoice_id",
+    "series",
+    "number",
+    "voucher_type",
+    "customer_id",
+    "first_name",
+    "last_name",
+    "document_number",
+    "invoiced_sales_total"
+   ],
+   "expected": [
+    [
+     1,
+     "F001",
+     1,
+     "FAC",
+     1,
+     "Ana",
+     "Rios",
+     "10000001",
+     "80.00"
+    ],
+    [
+     3,
+     "F001",
+     3,
+     "FAC",
+     2,
+     "Luis",
+     "Vega",
+     "10000002",
+     "33.30"
+    ]
+   ],
+   "ordered": false
+  }
+ ]
+}

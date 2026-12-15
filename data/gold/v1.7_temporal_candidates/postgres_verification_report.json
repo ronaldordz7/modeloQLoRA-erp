@@ -1,0 +1,16 @@
+{
+  "dataset": "v1.7_temporal_candidates",
+  "source_sha256": "5481ea1bb5d20d0db8fc00c6618a96549b28bd19c15b66df31244843a32000c1",
+  "candidates_checked": 1302,
+  "executable_sql": 533,
+  "rejected": 769,
+  "counts": {
+    "executed": 533,
+    "empty_result": 370,
+    "postgres_error": 769
+  },
+  "runtime_seconds": 1510.15,
+  "status": "EXECUTION CHECK ONLY; semantic correctness and diversity NOT established",
+  "validation_test_used": false,
+  "database_rows_exported": false
+}

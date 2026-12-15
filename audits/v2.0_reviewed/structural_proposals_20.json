@@ -1,0 +1,420 @@
+[
+  {
+    "id": "LB-V20-NEW-001",
+    "clasificacion_auditor": "CORRECTO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "period_rows",
+        "referencias": 1,
+        "clase": "INLINABLE_PREVIA_A_AGREGACION",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: period_rows=INLINABLE_PREVIA_A_AGREGACION"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-002",
+    "clasificacion_auditor": "CORRECTO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "per_entry",
+        "referencias": 1,
+        "clase": "SUMA_DE_SUMAS",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: per_entry=SUMA_DE_SUMAS"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-003",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "per_account",
+        "referencias": 1,
+        "clase": "INLINABLE_AGREGADO",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R04_ORDER_DESEMPATE:CONTRATO_AMBIGUO:1 clave(s) de desempate no solicitadas (con LIMIT: afectan qué filas se devuelven en empates)",
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: per_account=INLINABLE_AGREGADO"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-004",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "moved_accounts",
+        "referencias": 1,
+        "clase": "EQUIVALE_NOT_EXISTS",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R14_CONDICION:CONTRATO_AMBIGUO:Condición 'no_movements_in_period' sin definición en condition_catalog",
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: moved_accounts=EQUIVALE_NOT_EXISTS"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-005",
+    "clasificacion_auditor": "CORRECTO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "per_account",
+        "referencias": 1,
+        "clase": "SUMA_DE_SUMAS",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: per_account=SUMA_DE_SUMAS"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-006",
+    "clasificacion_auditor": "ERROR_CONFIRMADO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "per_account",
+        "referencias": 1,
+        "clase": "INLINABLE_AGREGADO",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": null,
+    "problemas": [
+      "R18_CONTRATO:CONTRATO_AMBIGUO:Métrica 'previous_debit' no está en metrics_catalog v0.3",
+      "R18_CONTRATO:CONTRATO_AMBIGUO:Métrica 'current_debit' no está en metrics_catalog v0.3",
+      "R18_CONTRATO:CONTRATO_AMBIGUO:intent=comparison con comparison=null",
+      "R12_TIEMPO:ERROR_CONFIRMADO:time=null pero el SQL filtra por fechas fijas",
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: per_account=INLINABLE_AGREGADO"
+    ],
+    "recomendacion": "EXCLUIR_HASTA_REDISENO",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-007",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "book_entries",
+        "referencias": 1,
+        "clase": "INLINABLE_PREVIA_A_AGREGACION",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R04_ORDER_DESEMPATE:CONTRATO_AMBIGUO:1 clave(s) de desempate no solicitadas",
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: book_entries=INLINABLE_PREVIA_A_AGREGACION"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-008",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "entry_totals",
+        "referencias": 1,
+        "clase": "EQUIVALE_HAVING",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R08_COLUMNA_NO_JUSTIFICADA:CONTRATO_AMBIGUO:Columna 'journal_entry_code' es atributo adicional de una dimensión (fuera de los campos por defecto)",
+      "R14_CONDICION:CONTRATO_AMBIGUO:Condición 'unbalanced_entry' sin definición en condition_catalog",
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: entry_totals=EQUIVALE_HAVING"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-009",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "daily_type",
+        "referencias": 1,
+        "clase": "INLINABLE_PREVIA_A_AGREGACION",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R04_ORDER_DESEMPATE:CONTRATO_AMBIGUO:1 clave(s) de desempate no solicitadas",
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: daily_type=INLINABLE_PREVIA_A_AGREGACION"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-010",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "credit_by_account",
+        "referencias": 1,
+        "clase": "EQUIVALE_HAVING",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R14_CONDICION:CONTRATO_AMBIGUO:Condición 'positive_credit' sin definición en condition_catalog",
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: credit_by_account=EQUIVALE_HAVING"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-011",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "account_totals",
+        "referencias": 1,
+        "clase": "EQUIVALE_HAVING",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R14_CONDICION:CONTRATO_AMBIGUO:Condición 'debit_exceeds_credit' sin definición en condition_catalog",
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: account_totals=EQUIVALE_HAVING"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-012",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": true,
+    "pista_cte": true,
+    "ctes": [
+      {
+        "cte": "account_book_pairs",
+        "referencias": 1,
+        "clase": "EQUIVALE_COUNT_DISTINCT",
+        "necesaria": false
+      }
+    ],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R18_CONTRATO:CONTRATO_AMBIGUO:Métrica 'account_count' no está en metrics_catalog v0.3",
+      "R04_ORDER_DESEMPATE:CONTRATO_AMBIGUO:1 clave(s) de desempate no solicitadas",
+      "PISTA_CTE: la evidencia instruye usar CTE",
+      "CTE_NO_NECESARIA: account_book_pairs=EQUIVALE_COUNT_DISTINCT"
+    ],
+    "recomendacion": "CORREGIR_CTE (reescribir sin CTE o rediseñar para que sea necesaria; quitar pista)",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-013",
+    "clasificacion_auditor": "REQUIERE_REVISION",
+    "tiene_cte": false,
+    "pista_cte": false,
+    "ctes": [],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R04_ORDER_DESEMPATE:CONTRATO_AMBIGUO:2 clave(s) de desempate no solicitadas",
+      "R07_METRICA_NO_PROYECTADA:CONTRATO_AMBIGUO:'total_debit' (agregada en el catálogo) pedida en un listado; el SQL devuelve la columna fila a fila",
+      "R07_METRICA_NO_PROYECTADA:CONTRATO_AMBIGUO:'total_credit' (agregada en el catálogo) pedida en un listado; el SQL devuelve la columna fila a fila",
+      "R08_COLUMNA_NO_JUSTIFICADA:CONTRATO_AMBIGUO:Columna 'journal_entry_code' es atributo adicional de una dimensión (fuera de los campos por defecto)",
+      "R08_COLUMNA_NO_JUSTIFICADA:REQUIERE_REVISION:Columna 'detail_id' es atributo del sujeto 'account_entry_lines' (no de una dimensión)"
+    ],
+    "recomendacion": "CORREGIR_CONTRATO_O_PROYECCION",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-014",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": false,
+    "pista_cte": false,
+    "ctes": [],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R04_ORDER_DESEMPATE:CONTRATO_AMBIGUO:1 clave(s) de desempate no solicitadas"
+    ],
+    "recomendacion": "CORREGIR_CONTRATO_O_PROYECCION",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-015",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": false,
+    "pista_cte": false,
+    "ctes": [],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": null,
+    "problemas": [
+      "R14_CONDICION:CONTRATO_AMBIGUO:Condición 'no_journal_detail_rows' sin definición para el sujeto 'account_without_any_details'"
+    ],
+    "recomendacion": "CORREGIR_CONTRATO_O_PROYECCION",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-016",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": false,
+    "pista_cte": false,
+    "ctes": [],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": null,
+    "problemas": [
+      "R14_CONDICION:CONTRATO_AMBIGUO:Condición 'has_parent_account' sin definición en condition_catalog"
+    ],
+    "recomendacion": "CORREGIR_CONTRATO_O_PROYECCION",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-017",
+    "clasificacion_auditor": "CORRECTO",
+    "tiene_cte": false,
+    "pista_cte": false,
+    "ctes": [],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [],
+    "recomendacion": "CANDIDATA_PENDIENTE_VALIDACION_SEMANTICA",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-018",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": false,
+    "pista_cte": false,
+    "ctes": [],
+    "esqueleto_duplicado_staging": [
+      "LB-V183-SALDO-CONTRATO-01-01",
+      "LB-V183-SALDO-CONTRATO-01-02",
+      "LB-V183-SALDO-CONTRATO-01-03"
+    ],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R08_COLUMNA_NO_JUSTIFICADA:CONTRATO_AMBIGUO:Columna 'account_type' es atributo adicional de una dimensión (fuera de los campos por defecto)",
+      "REDUNDANTE_CON_STAGING: mismo esqueleto que 24 registro(s), p. ej. LB-V183-SALDO-CONTRATO-01-01"
+    ],
+    "recomendacion": "EXCLUIR_REDUNDANTE",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-019",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": false,
+    "pista_cte": false,
+    "ctes": [],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": "2026-10-01",
+    "problemas": [
+      "R04_ORDER_DESEMPATE:CONTRATO_AMBIGUO:1 clave(s) de desempate no solicitadas (con LIMIT: afectan qué filas se devuelven en empates)"
+    ],
+    "recomendacion": "CORREGIR_CONTRATO_O_PROYECCION",
+    "certificado": false
+  },
+  {
+    "id": "LB-V20-NEW-020",
+    "clasificacion_auditor": "CONTRATO_AMBIGUO",
+    "tiene_cte": false,
+    "pista_cte": false,
+    "ctes": [],
+    "esqueleto_duplicado_staging": [],
+    "dominio": "accounting",
+    "periodo": null,
+    "problemas": [
+      "R08_COLUMNA_NO_JUSTIFICADA:CONTRATO_AMBIGUO:Columna 'account_type' es atributo adicional de una dimensión (fuera de los campos por defecto)",
+      "R14_CONDICION:CONTRATO_AMBIGUO:Condición 'active_accounts' sin definición en condition_catalog"
+    ],
+    "recomendacion": "CORREGIR_CONTRATO_O_PROYECCION",
+    "certificado": false
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "TRAIN": {
+    "descripcion": "Entrenamiento: históricos (H) y candidatos v2.0 (staging 400, propuestas, candidatos Fase 4). La selección final depende de aprobaciones pendientes.",
+    "registros_auditados": 5842
+  },
+  "DEV": {
+    "descripcion": "dev_v2 (piloto 20 + 70 futuros). Comparación de modelos y elección de configuraciones. Nunca para entrenar ni para diseñar casos a partir de errores.",
+    "registros": 20,
+    "familias_unicas": true
+  },
+  "TEST": {
+    "descripcion": "Test histórico congelado (7), NO abierto. Evaluación única tras congelar decisiones experimentales. Independencia garantizada solo por el split original (README: overlap 0); comparte el sesgo de origen del dataset v1.6.3.",
+    "sha256_precomputado": "4029958bef23d93b7f33532ee448d29a535321a49a56c8c028c9bc7a7844baed",
+    "fuente_del_hash": "data/raw/xiyansql_v1.6.3/reports/hashes_v1.6.3.json",
+    "abierto_en_esta_auditoria": false,
+    "recomendacion": "Construir TEST_v2 sellado (30-50 casos, familias nuevas, otro autor) con el mismo flujo de certificación y custodia de hash por un tercero."
+  },
+  "DIAGNOSTICO_RETROSPECTIVO": {
+    "descripcion": "Validación histórica (7). Sesgo de diseño: 65/100 Gold de entrenamiento creados tras sus diagnósticos; colisión de esqueleto con v1.7.1. No se usa para elegir modelos.",
+    "sha256_precomputado": "1522afad2f8d462413672f33c81ff7d47e9f2abf0c66c8550ba4a646e3cd2f56"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "version": "2.0-exp",
+  "productivo": false,
+  "advertencia": "No se añade al contrato productivo ni al ERP. Usar output_spec en entrenamiento solo si producción lo envía; de lo contrario se crea un desajuste entrenamiento/servicio.",
+  "clave_nueva_opcional": {
+    "output_spec": {
+      "identity": "derivada de dimensions (obligatorio + predeterminado del catálogo P-DIM)",
+      "metrics": "igual a metrics",
+      "default_attributes": "R-DOC-DATE, R-EVENT-DATE, R-ROW-PK (propuesta técnica)",
+      "requested_attributes": "atributos solicitables pedidos explícitamente (type, subtotal, igv, unit_cost, ...)",
+      "narrative_fields": "campos narrativos pedidos explícitamente (description, reason, observation)"
+    }
+  },
+  "clases": {
+    "narrativo": [
+      "inventory_movement.reason",
+      "journal_entry.description",
+      "journal_entry.observation",
+      "journal_entry.responsible",
+      "journal_entry_detail.description"
+    ],
+    "solicitable": [
+      "accounting_account.type",
+      "inventory_movement.unit_cost",
+      "purchase_invoice.igv",
+      "purchase_invoice.subtotal",
+      "purchase_order_item.unit_price",
+      "sales_invoice.igv",
+      "sales_invoice.subtotal",
+      "supply.type"
+    ],
+    "metrica": [
+      "inventory_movement.quantity",
+      "journal_entry_detail.credit",
+      "journal_entry_detail.debit",
+      "purchase_invoice.total_amount",
+      "purchase_order_item.quantity_received",
+      "sales_invoice.total_amount"
+    ],
+    "identidad_fk_sin_dimension": [
+      "journal_entry_detail.account_id"
+    ]
+  },
+  "decisiones": {
+    "narrativos_por_defecto_en_listados_de_lineas": "APROBACION_NEGOCIO_PENDIENTE",
+    "solicitables_por_defecto": "APROBACION_NEGOCIO_PENDIENTE",
+    "total_amount_como_atributo": "APROBACION_NEGOCIO_PENDIENTE (declarar métrica o eliminar)",
+    "fk_sin_dimension": "APROBACION_NEGOCIO_PENDIENTE (declarar dimensión o eliminar)"
+  },
+  "alternativas_por_registro": {
+    "A_declarar": "contrato 2.0-exp con output_spec que nombra las columnas; SQL sin cambios",
+    "B_minima": "contrato v1.0 sin cambios; se eliminan del SQL las columnas no predeterminadas no solicitadas"
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "paquete": "paquete_autor_v2",
+ "perfil": "v2",
+ "certificacion": "NO_CERTIFICADA",
+ "fecha_utc": "2026-11-08T22:10:13+00:00",
+ "archivos": {
+  "INSTRUCCIONES_AUTOR_INDEPENDIENTE_V21_G60.md": "69c92731eb4ec1771fc2ce579cb8da2d27be829abf12c57e616685b7fa5a1682",
+  "cobertura_requerida.json": "8a6bb4745d591b2ef5e1cd23c9c50be7c9fb2821ebd39a9713d1e1509ed3cfc3",
+  "esquema_los_betos.mschema.txt": "b8a01275891c7ad6e3be49ee37953afa84539bad9117c46caac916752126a219",
+  "plantilla_caso.json": "711ba074ae9208155bf6c66506ad1b2c9cd7b22d6cea646ccb6c03a78783f935",
+  "vocabulario_contrato.json": "09c93d0e24a8c5bb2437b9df641c78e52cc672a7b66567a504fd3a8b45cfe7fb"
+ },
+ "contiene_sql_de_casos_anteriores": false,
+ "version_anterior": {
+  "paquete": "paquete_autor_v1",
+  "manifiesto_sha256": "d27a5cd1e24d0baf8f35080f886c3d5dcd87cda612e7f186fc4b8070714d7e00"
+ },
+ "cambios": "60 casos generales por dificultad (20/20/20) para la comparación de aprendizaje; tipos de escenario ampliados; criterios de dificultad verificados en el sql_gold; mínimos de diversidad de tablas"
+}

@@ -1,0 +1,463 @@
+{
+  "version": "1.1-draft",
+  "approval_status": "pending_business_review",
+  "source_scope": "train_v1.6.3_only",
+  "notes": "Propuestas para normalizacion. No usar para entrenamiento mientras queden bloqueos o aprobacion pendiente.",
+  "time_concepts": {
+    "sales_payment_date": "sales_payment.paid_at",
+    "purchase_payment_date": "purchase_payment.paid_at",
+    "journal_entry_date": "journal_entry.entry_date",
+    "sales_invoice_date": "sales_invoice.issued_at",
+    "purchase_invoice_date": "purchase_invoice.issued_at",
+    "sales_order_date": "sales_order.ordered_at",
+    "inventory_movement_date": "inventory_movement.moved_at"
+  },
+  "comparison_by_subject": {
+    "sales_invoice_payment": "per_invoice_metric_difference",
+    "purchase_order_item": "per_group_quantity_comparison",
+    "purchase_invoice_payment": "per_invoice_metric_difference",
+    "invoice_counts": "side_by_side_metric_comparison",
+    "payments_sales_vs_purchases": "side_by_side_metric_comparison",
+    "sales_vs_purchase_invoicing": "side_by_side_metric_comparison",
+    "payment_type_sales_purchases": "grouped_side_by_side_comparison"
+  },
+  "projection_by_case": {},
+  "time_sources_by_case": {},
+  "result_rules_by_case": {},
+  "approved_time_scope_cases": [],
+  "approved_limited_metric_cases": [],
+  "projection_principle": {
+    "decision": "approved_by_user",
+    "scope": "list_detail_ranking_and_grouped_requests_with_explicit_dimensions",
+    "rule": "output_fields = available approved identity/description fields per explicit dimension + requested metrics; order preserved; unknown or ambiguous dimensions blocked",
+    "note": "Approval of the principle is not approval of every column, temporal interpretation, condition or the full v1.1 contract."
+  },
+  "projection_defaults": {
+    "entity_identity_fields": {
+      "supply": [
+        "supply.id",
+        "supply.name",
+        "supply.unit_of_measure"
+      ],
+      "supplier": [
+        "supplier.id",
+        "supplier.business_name"
+      ],
+      "customer": [
+        "customer.id",
+        "customer.first_name",
+        "customer.last_name"
+      ],
+      "dish": [
+        "dish.id",
+        "dish.name"
+      ],
+      "payment_type": [
+        "payment_type.id",
+        "payment_type.name"
+      ],
+      "accounting_account": [
+        "accounting_account.id",
+        "accounting_account.code",
+        "accounting_account.name"
+      ],
+      "journal_entry": [
+        "journal_entry.id",
+        "journal_entry.entry_date"
+      ],
+      "sales_invoice": [
+        "sales_invoice.id",
+        "sales_invoice.series",
+        "sales_invoice.number"
+      ],
+      "purchase_invoice": [
+        "purchase_invoice.id",
+        "purchase_invoice.series",
+        "purchase_invoice.number"
+      ],
+      "sales_order": [
+        "sales_order.id",
+        "sales_order.code"
+      ],
+      "purchase_order_item": [
+        "purchase_order_item.id"
+      ],
+      "inventory_movement": [
+        "inventory_movement.id"
+      ]
+    },
+    "scalar_dimension_column": {
+      "voucher_type": "voucher_type",
+      "order_type": "order_type",
+      "movement_type": "movement_type",
+      "book": "book",
+      "account_type": "type"
+    },
+    "policy": "Campos físicos se validan en db_schema. Dimensiones computadas o roles se admiten solo desde special_dimensions, con fuentes, intención, sujeto y agrupación verificadas. Todas pendientes de revisión de negocio.",
+    "deferred_dimensions": [],
+    "special_dimensions": {
+      "supply_type": {
+        "kind": "direct_column",
+        "subject": "supply",
+        "intent": "aggregate",
+        "requires_group_by": true,
+        "source_table": "supply",
+        "required_source_fields": [
+          "supply.type"
+        ],
+        "output_fields": [
+          "supply.type"
+        ],
+        "semantics": {
+          "definition": "Agrupar insumos por el valor registrado en supply.type; contar supply.id. No sumar existencias de distintas unidades.",
+          "source_column": "supply.type"
+        },
+        "evidence_origin": "LB-GOLD-0032 / db_schema y evidence (sin SQL Gold)",
+        "status": "pending_business_review"
+      },
+      "payment_day": {
+        "kind": "date_bucket",
+        "subject": "sales_payment",
+        "intent": "timeseries",
+        "requires_group_by": true,
+        "time_concept": "sales_payment_date",
+        "time_grain": "day",
+        "required_source_fields": [
+          "sales_payment.paid_at"
+        ],
+        "output_fields": [
+          "payment_day"
+        ],
+        "semantics": {
+          "definition": "Día calendario derivado de sales_payment.paid_at; agrupar y ordenar por día.",
+          "source_column": "sales_payment.paid_at",
+          "date_grain": "day",
+          "expression": "CAST(sales_payment.paid_at AS DATE)"
+        },
+        "evidence_origin": "LB-GOLD-0063 / request.time y evidence (sin SQL Gold)",
+        "status": "pending_business_review"
+      },
+      "journal_entry_date": {
+        "kind": "date_bucket",
+        "subject": "journal_entry",
+        "intent": "timeseries",
+        "requires_group_by": true,
+        "time_concept": "journal_entry_date",
+        "time_grain": "day",
+        "required_source_fields": [
+          "journal_entry.entry_date"
+        ],
+        "output_fields": [
+          "journal_entry_date"
+        ],
+        "semantics": {
+          "definition": "Fecha contable journal_entry.entry_date, de tipo DATE, como dimensión diaria.",
+          "source_column": "journal_entry.entry_date",
+          "date_grain": "day",
+          "expression": "journal_entry.entry_date"
+        },
+        "evidence_origin": "LB-GOLD-0092 / request.time y evidence (sin SQL Gold)",
+        "status": "pending_business_review"
+      },
+      "child_account": {
+        "kind": "self_join_role",
+        "subject": "accounting_account_hierarchy",
+        "intent": "list",
+        "source_table": "accounting_account",
+        "role": "child_account",
+        "required_source_fields": [
+          "accounting_account.id",
+          "accounting_account.parent_id",
+          "accounting_account.code",
+          "accounting_account.name"
+        ],
+        "output_fields": [
+          "child_account.id",
+          "child_account.code",
+          "child_account.name"
+        ],
+        "semantics": {
+          "definition": "Cuenta hija en una autorrelación de accounting_account. Identificar hijo y padre como roles distintos.",
+          "table": "accounting_account",
+          "alias": "child_account",
+          "fk": "accounting_account.parent_id",
+          "referenced_pk": "accounting_account.id",
+          "parent_nullable": true
+        },
+        "evidence_origin": "LB-GOLD-0097 / esquema FK y evidence (sin SQL Gold)",
+        "status": "pending_business_review"
+      },
+      "parent_account": {
+        "kind": "self_join_role",
+        "subject": "accounting_account_hierarchy",
+        "intent": "list",
+        "source_table": "accounting_account",
+        "role": "parent_account",
+        "required_source_fields": [
+          "accounting_account.id",
+          "accounting_account.parent_id",
+          "accounting_account.code",
+          "accounting_account.name"
+        ],
+        "output_fields": [
+          "parent_account.id",
+          "parent_account.code",
+          "parent_account.name"
+        ],
+        "semantics": {
+          "definition": "Cuenta padre referenciada por accounting_account.parent_id; puede no existir por NULL; conservar cuentas raíz mediante unión externa cuando corresponda.",
+          "table": "accounting_account",
+          "alias": "parent_account",
+          "fk": "accounting_account.parent_id",
+          "referenced_pk": "accounting_account.id",
+          "parent_nullable": true
+        },
+        "evidence_origin": "LB-GOLD-0097 / esquema FK y evidence (sin SQL Gold)",
+        "status": "pending_business_review"
+      },
+      "source_type": {
+        "kind": "derived_case",
+        "subject": "journal_entry",
+        "intent": "aggregate",
+        "requires_group_by": true,
+        "required_source_fields": [
+          "journal_entry.sales_invoice_id",
+          "journal_entry.purchase_invoice_id"
+        ],
+        "output_fields": [
+          "source_type"
+        ],
+        "semantics": {
+          "definition": "Clasificar asientos exclusivamente por presencia de claves foráneas de facturas; no interpretar journal_entry.status.",
+          "predicates": {
+            "sales_only": "sales_invoice_id IS NOT NULL AND purchase_invoice_id IS NULL",
+            "purchase_only": "sales_invoice_id IS NULL AND purchase_invoice_id IS NOT NULL",
+            "both_linked": "sales_invoice_id IS NOT NULL AND purchase_invoice_id IS NOT NULL",
+            "unlinked": "sales_invoice_id IS NULL AND purchase_invoice_id IS NULL"
+          },
+          "group_by": "resultado de CASE para las cuatro categorías"
+        },
+        "evidence_origin": "LB-GOLD-0099 / evidence y columnas del esquema (sin SQL Gold)",
+        "status": "pending_business_review"
+      },
+      "accounting_status": {
+        "kind": "derived_existence",
+        "subject": "sales_invoice_accounting_coverage",
+        "intent": "aggregate",
+        "requires_group_by": true,
+        "required_source_fields": [
+          "sales_invoice.id",
+          "journal_entry.sales_invoice_id"
+        ],
+        "output_fields": [
+          "accounting_status"
+        ],
+        "semantics": {
+          "definition": "Clasificar cada factura de ventas según existencia de al menos un journal_entry enlazado por sales_invoice_id, no según columna status.",
+          "linked": "EXISTS (SELECT 1 FROM journal_entry je WHERE je.sales_invoice_id = sales_invoice.id)",
+          "unlinked": "NOT EXISTS (SELECT 1 FROM journal_entry je WHERE je.sales_invoice_id = sales_invoice.id)",
+          "cardinality": "Una factura se cuenta una sola vez aunque tenga varios asientos enlazados"
+        },
+        "evidence_origin": "LB-GOLD-0114 / evidence y relación FK del esquema (sin SQL Gold)",
+        "status": "pending_business_review"
+      }
+    }
+  },
+  "time_resolution_policy": {
+    "version": "1.1-temporal-draft",
+    "single_temporal_schema_field": "candidate_only_requires_approval",
+    "single_field_approved": false,
+    "notes": "Un unico campo temporal en db_schema propone un origen, no acredita semantica. Sin SQL Gold. Revisar antes de aprobar."
+  },
+  "time_profiles_by_subject": {
+    "sales_invoice_payment": {
+      "allowed_metrics": [
+        "invoiced_sales_total",
+        "sales_payment_count",
+        "sales_payments_total",
+        "payment_difference"
+      ],
+      "sources": [
+        {
+          "scope": "entity_population",
+          "field": "sales_invoice.issued_at",
+          "entity": "sales_invoice"
+        }
+      ],
+      "note": "Periodo de facturas seleccionadas. No asignar paid_at a pagos sin una condicion expresa.",
+      "status": "pending_business_review"
+    },
+    "sales_invoice": {
+      "required_conditions": [
+        "no_payment_rows"
+      ],
+      "sources": [
+        {
+          "scope": "entity_population",
+          "field": "sales_invoice.issued_at",
+          "entity": "sales_invoice"
+        }
+      ],
+      "note": "Seleccionar facturas por fecha de emision; no por fecha de pago.",
+      "status": "pending_business_review"
+    },
+    "supplier_payments": {
+      "allowed_metrics": [
+        "purchase_payment_count",
+        "purchase_payments_total"
+      ],
+      "sources": [
+        {
+          "scope": "metric_group",
+          "field": "purchase_payment.paid_at",
+          "metrics": [
+            "purchase_payment_count",
+            "purchase_payments_total"
+          ]
+        }
+      ],
+      "note": "El periodo corresponde a pagos realizados, no a la emision de facturas vinculadas.",
+      "status": "pending_business_review"
+    },
+    "invoice_counts": {
+      "allowed_metrics": [
+        "sales_invoice_count",
+        "purchase_invoice_count"
+      ],
+      "sources": [
+        {
+          "scope": "metric",
+          "field": "sales_invoice.issued_at",
+          "metric": "sales_invoice_count"
+        },
+        {
+          "scope": "metric",
+          "field": "purchase_invoice.issued_at",
+          "metric": "purchase_invoice_count"
+        }
+      ],
+      "note": "Dos conteos independientes, cada uno por fecha de emision.",
+      "status": "pending_business_review"
+    },
+    "payments_sales_vs_purchases": {
+      "allowed_metrics": [
+        "sales_payments_total",
+        "purchase_payments_total"
+      ],
+      "sources": [
+        {
+          "scope": "metric",
+          "field": "sales_payment.paid_at",
+          "metric": "sales_payments_total"
+        },
+        {
+          "scope": "metric",
+          "field": "purchase_payment.paid_at",
+          "metric": "purchase_payments_total"
+        }
+      ],
+      "note": "Dos agregaciones de pagos independientes.",
+      "status": "pending_business_review"
+    },
+    "sales_vs_purchase_invoicing": {
+      "allowed_metrics": [
+        "invoiced_sales_total",
+        "purchase_invoiced_total"
+      ],
+      "sources": [
+        {
+          "scope": "metric",
+          "field": "sales_invoice.issued_at",
+          "metric": "invoiced_sales_total"
+        },
+        {
+          "scope": "metric",
+          "field": "purchase_invoice.issued_at",
+          "metric": "purchase_invoiced_total"
+        }
+      ],
+      "note": "Dos agregaciones de facturacion independientes.",
+      "status": "pending_business_review"
+    },
+    "customer_billing_payments": {
+      "required_conditions": [
+        "invoice_and_its_payment_both_in_requested_period"
+      ],
+      "allowed_metrics": [
+        "invoiced_sales_total",
+        "sales_payments_total"
+      ],
+      "sources": [
+        {
+          "scope": "entity_population",
+          "field": "sales_invoice.issued_at",
+          "entity": "sales_invoice"
+        },
+        {
+          "scope": "linked_payment_period",
+          "field": "sales_payment.paid_at",
+          "entity": "sales_payment"
+        }
+      ],
+      "note": "Ambos filtros deben aplicarse; los pagos han de estar enlazados a las facturas seleccionadas.",
+      "status": "pending_business_review"
+    },
+    "supplier_billing_payments": {
+      "required_conditions": [
+        "invoice_and_its_payment_both_in_requested_period"
+      ],
+      "allowed_metrics": [
+        "purchase_invoiced_total",
+        "purchase_payments_total"
+      ],
+      "sources": [
+        {
+          "scope": "entity_population",
+          "field": "purchase_invoice.issued_at",
+          "entity": "purchase_invoice"
+        },
+        {
+          "scope": "linked_payment_period",
+          "field": "purchase_payment.paid_at",
+          "entity": "purchase_payment"
+        }
+      ],
+      "note": "Ambos filtros deben aplicarse; los pagos han de estar enlazados a las facturas seleccionadas.",
+      "status": "pending_business_review"
+    },
+    "sales_invoice_accounting": {
+      "required_conditions": [
+        "no_accounting_entry"
+      ],
+      "allowed_metrics": [
+        "sales_invoices_without_accounting_count"
+      ],
+      "sources": [
+        {
+          "scope": "entity_population",
+          "field": "sales_invoice.issued_at",
+          "entity": "sales_invoice"
+        }
+      ],
+      "note": "Periodo por emision de factura; existencia contable es condicion, no filtro temporal.",
+      "status": "pending_business_review"
+    },
+    "purchase_invoice_accounting": {
+      "required_conditions": [
+        "no_accounting_entry"
+      ],
+      "allowed_metrics": [
+        "purchase_invoices_without_accounting_count"
+      ],
+      "sources": [
+        {
+          "scope": "entity_population",
+          "field": "purchase_invoice.issued_at",
+          "entity": "purchase_invoice"
+        }
+      ],
+      "note": "Periodo por emision de factura; existencia contable es condicion, no filtro temporal.",
+      "status": "pending_business_review"
+    }
+  }
+}

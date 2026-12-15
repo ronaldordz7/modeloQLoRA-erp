@@ -1,0 +1,295 @@
+{
+  "$schema_note": "Registro de condiciones por contexto: soporte documental desde evidencia de train v1.6.3. NO es código SQL ejecutable ni autoriza métricas adicionales.",
+  "version": "1.1-draft",
+  "status": "supported_by_train_evidence_pending_business_approval",
+  "source_dataset": "xiyansql_v1.6.3/splits/train_100.jsonl",
+  "scope": "train_only",
+  "conditions": {
+    "adjustment_movement": {
+      "contexts": {
+        "inventory_movement": {
+          "meaning": "Seleccionar movimientos donde inventory_movement.movement_type = 'Adjustment'. Conservar quantity exactamente como está almacenada; no deducir sentido o signo.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0084",
+              "rule_ids": [
+                "RB-INV-004",
+                "RB-INV-005"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "has_accounting_entry": {
+      "contexts": {
+        "purchase_invoice": {
+          "meaning": "Existe al menos un journal_entry relacionado mediante journal_entry.purchase_invoice_id = purchase_invoice.id. La multiplicidad de asientos se trata conforme a la proyección solicitada.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0045",
+              "rule_ids": [
+                "RB-CON-009"
+              ]
+            }
+          ]
+        },
+        "sales_invoice": {
+          "meaning": "Existe al menos un journal_entry relacionado mediante journal_entry.sales_invoice_id = sales_invoice.id. La multiplicidad de asientos se trata conforme a la proyección solicitada.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0044",
+              "rule_ids": [
+                "RB-CON-009"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invoice_and_its_payment_both_in_requested_period": {
+      "contexts": {
+        "customer_billing_payments": {
+          "meaning": "Incluir facturas de venta con sales_invoice.issued_at en [start,end_exclusive); sumar solo sus sales_payment con paid_at en el mismo intervalo. Agregar pagos primero por sales_invoice_id; las facturas sin pago aportan cero al agregado de pagos.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0108",
+              "rule_ids": [
+                "RB-VEN-001",
+                "RB-VEN-005",
+                "RB-SQL-001"
+              ]
+            }
+          ]
+        },
+        "supplier_billing_payments": {
+          "meaning": "Incluir facturas de compra con purchase_invoice.issued_at en [start,end_exclusive); sumar solo sus purchase_payment con paid_at en el mismo intervalo. Agregar pagos primero por purchase_invoice_id; las facturas sin pago aportan cero al agregado de pagos.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0109",
+              "rule_ids": [
+                "RB-COM-001",
+                "RB-COM-002",
+                "RB-SQL-001"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "low_stock": {
+      "contexts": {
+        "supply": {
+          "meaning": "supply.current_stock <= supply.minimum_stock.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0078",
+              "rule_ids": [
+                "RB-INV-001",
+                "RB-INV-002"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "no_accounting_entry": {
+      "contexts": {
+        "purchase_invoice_accounting": {
+          "meaning": "No existe journal_entry relacionado mediante journal_entry.purchase_invoice_id = purchase_invoice.id.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0111",
+              "rule_ids": [
+                "RB-CON-009"
+              ]
+            }
+          ]
+        },
+        "sales_invoice_accounting": {
+          "meaning": "No existe journal_entry relacionado mediante journal_entry.sales_invoice_id = sales_invoice.id.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0110",
+              "rule_ids": [
+                "RB-CON-009"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "no_journal_detail_rows": {
+      "contexts": {
+        "accounting_account": {
+          "meaning": "No existe journal_entry_detail relacionado mediante journal_entry_detail.account_id = accounting_account.id.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0096",
+              "rule_ids": [
+                "RB-CON-005"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "no_payment_rows": {
+      "contexts": {
+        "purchase_invoice": {
+          "meaning": "No existe purchase_payment relacionado mediante purchase_payment.purchase_invoice_id = purchase_invoice.id.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0074",
+              "rule_ids": [
+                "RB-SQL-001"
+              ]
+            }
+          ]
+        },
+        "sales_invoice": {
+          "meaning": "No existe sales_payment relacionado mediante sales_payment.sales_invoice_id = sales_invoice.id.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0062",
+              "rule_ids": [
+                "RB-SQL-001"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "out_of_stock": {
+      "contexts": {
+        "supply": {
+          "meaning": "supply.current_stock <= 0.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0031",
+              "rule_ids": [
+                "RB-INV-001",
+                "RB-INV-003"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "payment_difference_nonzero": {
+      "contexts": {
+        "purchase_invoice": {
+          "meaning": "purchase_invoice.total_amount - COALESCE(SUM(purchase_payment.amount para la misma factura),0) <> 0. Mantener facturas sin filas de pago.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0028",
+              "rule_ids": [
+                "RB-COM-001",
+                "RB-COM-002",
+                "RB-SQL-001",
+                "RB-SQL-002"
+              ]
+            }
+          ]
+        },
+        "sales_invoice": {
+          "meaning": "sales_invoice.total_amount - COALESCE(SUM(sales_payment.amount para la misma factura),0) <> 0. Mantener facturas sin filas de pago.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0019",
+              "rule_ids": [
+                "RB-VEN-001",
+                "RB-VEN-005",
+                "RB-SQL-001",
+                "RB-SQL-002"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "positive_low_stock": {
+      "contexts": {
+        "supply": {
+          "meaning": "supply.current_stock > 0 AND supply.current_stock <= supply.minimum_stock.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0079",
+              "rule_ids": [
+                "RB-INV-001",
+                "RB-INV-002"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "purchase_movement": {
+      "contexts": {
+        "inventory_movement": {
+          "meaning": "inventory_movement.movement_type = 'Purchase'. Conservar quantity exactamente como está almacenada; no deducir sentido o signo.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0085",
+              "rule_ids": [
+                "RB-INV-004",
+                "RB-INV-005"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "quantity_received_not_recorded": {
+      "contexts": {
+        "purchase_order_item": {
+          "meaning": "purchase_order_item.quantity_received IS NULL. El valor nulo significa que no hay cantidad recibida registrada; no equivale a cantidad cero.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0066",
+              "rule_ids": [
+                "RB-COM-005"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "quantity_received_recorded": {
+      "contexts": {
+        "purchase_order_item": {
+          "meaning": "purchase_order_item.quantity_received IS NOT NULL. No convertir valores nulos en cero; operar solo con cantidades expresamente registradas cuando la condición se solicita.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0064",
+              "rule_ids": [
+                "RB-COM-005"
+              ]
+            },
+            {
+              "case_id": "LB-GOLD-0065",
+              "rule_ids": [
+                "RB-COM-005"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "unit_cost_recorded": {
+      "contexts": {
+        "inventory_movement": {
+          "meaning": "inventory_movement.unit_cost IS NOT NULL. Calcular el promedio únicamente sobre costos unitarios registrados.",
+          "source_cases": [
+            {
+              "case_id": "LB-GOLD-0087",
+              "rule_ids": [
+                "RB-INV-005"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "dish": {
+    "casos": 7,
+    "obligatorio": {
+      "dish.id": 7
+    },
+    "predeterminado": {
+      "dish.name": 7
+    },
+    "opcional_observado": {}
+  },
+  "customer": {
+    "casos": 6,
+    "obligatorio": {
+      "customer.id": 6
+    },
+    "predeterminado": {
+      "customer.first_name": 6,
+      "customer.last_name": 6
+    },
+    "opcional_observado": {
+      "customer.document_number": 6
+    }
+  },
+  "payment_type": {
+    "casos": 5,
+    "obligatorio": {
+      "payment_type.id": 5
+    },
+    "predeterminado": {
+      "payment_type.name": 5
+    },
+    "opcional_observado": {}
+  },
+  "supplier": {
+    "casos": 9,
+    "obligatorio": {
+      "supplier.id": 7
+    },
+    "predeterminado": {
+      "supplier.business_name": 7
+    },
+    "opcional_observado": {
+      "supplier.ruc": 6
+    }
+  },
+  "sales_invoice": {
+    "casos": 10,
+    "obligatorio": {
+      "sales_invoice.id": 10
+    },
+    "predeterminado": {
+      "sales_invoice.series": 8,
+      "sales_invoice.number": 8
+    },
+    "opcional_observado": {
+      "sales_invoice.total_amount": 10,
+      "sales_invoice.issued_at": 8,
+      "sales_invoice.voucher_type": 8,
+      "sales_invoice.igv": 1,
+      "sales_invoice.subtotal": 1
+    }
+  },
+  "purchase_invoice": {
+    "casos": 8,
+    "obligatorio": {
+      "purchase_invoice.id": 8
+    },
+    "predeterminado": {
+      "purchase_invoice.series": 6,
+      "purchase_invoice.number": 6
+    },
+    "opcional_observado": {
+      "purchase_invoice.total_amount": 8,
+      "purchase_invoice.voucher_type": 6,
+      "purchase_invoice.issued_at": 6
+    }
+  },
+  "supply": {
+    "casos": 20,
+    "obligatorio": {
+      "supply.id": 20
+    },
+    "predeterminado": {
+      "supply.name": 20,
+      "supply.unit_of_measure": 20
+    },
+    "opcional_observado": {
+      "supply.current_stock": 8,
+      "supply.minimum_stock": 5,
+      "supply.type": 5,
+      "supply.average_cost": 2,
+      "supply.last_cost": 2
+    }
+  },
+  "journal_entry": {
+    "casos": 7,
+    "obligatorio": {
+      "journal_entry.id": 7
+    },
+    "predeterminado": {
+      "journal_entry.entry_date": 7
+    },
+    "opcional_observado": {
+      "journal_entry.code": 7
+    }
+  },
+  "accounting_account": {
+    "casos": 7,
+    "obligatorio": {
+      "accounting_account.id": 7
+    },
+    "predeterminado": {
+      "accounting_account.code": 7,
+      "accounting_account.name": 7
+    },
+    "opcional_observado": {
+      "accounting_account.type": 2
+    }
+  },
+  "sales_order": {
+    "casos": 1,
+    "obligatorio": {
+      "sales_order.id": 1
+    },
+    "predeterminado": {
+      "sales_order.code": 1
+    },
+    "opcional_observado": {}
+  }
+}

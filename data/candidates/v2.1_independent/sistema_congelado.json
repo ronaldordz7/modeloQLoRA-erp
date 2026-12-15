@@ -1,0 +1,33 @@
+{
+  "certificacion": "NO_CERTIFICADA",
+  "fecha_utc": "2026-11-08T21:55:24+00:00",
+  "proposito": "Pre-registro: sistema evaluado en el conjunto independiente, fijado ANTES de recibir los casos.",
+  "modelo": "XiYanSQL v2.1 (xiyansql_v21_struct_qv_constant_s42_exploratorio)",
+  "sistema": "v2.1 + planificador por granularidad r3 (post-proceso determinista)",
+  "archivos": {
+    "adaptador_v21_pesos": "outputs/exploratory_v20/adapters/xiyansql_v21_struct_qv_constant_s42_exploratorio/epoch_1/adapter_model.safetensors",
+    "adaptador_v21_config": "outputs/exploratory_v20/adapters/xiyansql_v21_struct_qv_constant_s42_exploratorio/epoch_1/adapter_config.json",
+    "planificador_r3": "src/evaluation/plan_two_routes_v21.py",
+    "catalogo_metricas_planificador": "src/data/struct_v20_exploratory.py",
+    "generador": "src/evaluation/generate_dev_v2.py",
+    "configuracion_generacion": "configs/generation_dev_v2.yaml",
+    "evaluador": "src/evaluation/evaluate_dev_v2.py",
+    "plantilla_prompt": "src/evaluation/evaluate_exact_match_xiyansql.py"
+  },
+  "sha256": {
+    "adaptador_v21_pesos": "a552f91aaa8bba2405835f31cbea71c58be503ce13e2549fd7b2c10165b518f8",
+    "adaptador_v21_config": "2bf159a1e3e4d370d21a3d6baf8b33c76e1c4ec9eecc6c7c2a9f25a9dfe7299d",
+    "planificador_r3": "4cbc01ce53d2e48433bfbe862a63b7ae47cf3baba0cc1a8293ba3efb78e68aab",
+    "catalogo_metricas_planificador": "fd27eed64d917bd06f929ca3e0ced887467cc26aa94eb011d24f3c34af9df0a0",
+    "generador": "27089b90ef32edf9bed6cac09c5fb1139abcc74e59bcca40bbf5a2f7ed861921",
+    "configuracion_generacion": "f6c137252c921118a05f5c6ccae2f1f6bf05e226c7a8d347ea749dc617510c6d",
+    "evaluador": "e28470eea8c8ddea46f2805499238b8cf662b562af98f5369a70c8024d945941",
+    "plantilla_prompt": "fce32ee7fd4143e2d644485463231b47639046d3ffbd64c4ed75e1ae6e916df1"
+  },
+  "planificador_r3_sha256_registrado": "4cbc01ce53d2e48433bfbe862a63b7ae47cf3baba0cc1a8293ba3efb78e68aab",
+  "reglas": [
+    "Mismas predicciones v2.1 para modelo y sistema; el sistema solo añade el planificador r3.",
+    "Métricas del modelo en outputs/exploratory_v20/independiente_v21_modelo/ y del sistema en outputs/exploratory_v20/independiente_v21_sistema/.",
+    "Prohibido ajustar el modelo, las reglas o el TRAIN con este conjunto."
+  ]
+}

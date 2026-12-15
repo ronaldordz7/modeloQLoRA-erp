@@ -1,0 +1,33 @@
+{
+  "version": "v2.0_staging_not_train_ready",
+  "training_staging_count": 400,
+  "partition": {
+    "original_gold": 100,
+    "temporal_verified_derivation": 276,
+    "saldo_contract_synthetic": 24,
+    "uncertified_structural": 0
+  },
+  "novel_proposals_count": 20,
+  "proposal_types": {
+    "CTE": 12,
+    "JOIN": 4,
+    "SELECT_ORDER": 4
+  },
+  "new_proposals_in_train": 0,
+  "families_cte_original": 13,
+  "temporal_cte_in_staging": 30,
+  "total_cte_in_staging": 43,
+  "proposals_cte": 12,
+  "benchmark_plan_count": 25,
+  "benchmark_gold_approved_count": 0,
+  "last_test_used": false,
+  "validation_7_unchanged": true,
+  "training_ready": false,
+  "notes": [
+    "No structural proposals included until business-approved and tests pass.",
+    "No independent new Gold evaluation cases frozen.",
+    "No PostgreSQL was accessed by packaging.",
+    "Do not change ERP.",
+    "Synthetic saldo examples are 1 SQL family; prevent overclaiming diversity."
+  ]
+}

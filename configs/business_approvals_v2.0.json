@@ -1,0 +1,4 @@
+{
+  "descripcion": "Registro explícito de aprobaciones de negocio. Solo el propietario del contrato puede añadir entradas (politica, aprobado_por, fecha, alcance). Ninguna IA puede registrar aprobaciones.",
+  "aprobaciones": []
+}

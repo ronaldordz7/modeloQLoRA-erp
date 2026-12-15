@@ -1,0 +1,152 @@
+{
+  "metricas_por_fila_propuestas": {
+    "line_debit": {
+      "domain": "accounting",
+      "definition": "Importe registrado en el debe de una línea de asiento.",
+      "source": "journal_entry_detail.debit",
+      "aggregation": null,
+      "grain": "journal_entry_detail",
+      "aggregate_counterpart": "total_debit"
+    },
+    "line_credit": {
+      "domain": "accounting",
+      "definition": "Importe registrado en el haber de una línea de asiento.",
+      "source": "journal_entry_detail.credit",
+      "aggregation": null,
+      "grain": "journal_entry_detail",
+      "aggregate_counterpart": "total_credit"
+    }
+  },
+  "casos": [
+    {
+      "id_base": "LB-GOLD-0040",
+      "coherencia": {
+        "intent_list": true,
+        "sin_agregacion": true,
+        "grano_journal_entry_detail": true,
+        "joins_n_a_1_desde_linea": true,
+        "columnas_debe_haber": [
+          "debit",
+          "credit"
+        ],
+        "sujeto": "accounting_account",
+        "sujeto_coherente_con_grano": false
+      },
+      "metricas_actuales": [
+        "total_debit",
+        "total_credit"
+      ],
+      "metricas_propuestas": [
+        "line_debit",
+        "line_credit"
+      ],
+      "cambio_sql_propuesto": "alias de salida: jed.debit AS line_debit, jed.credit AS line_credit (renombrado, ESQUEMA_SALIDA); sin cambiar filas ni valores",
+      "total_debit_total_credit": "sin cambios de significado (SUM en el catálogo)",
+      "estado": "PROPUESTA_PENDIENTE_APROBACION"
+    },
+    {
+      "id_base": "LB-GOLD-0089",
+      "coherencia": {
+        "intent_list": true,
+        "sin_agregacion": true,
+        "grano_journal_entry_detail": true,
+        "joins_n_a_1_desde_linea": true,
+        "columnas_debe_haber": [
+          "debit",
+          "credit"
+        ],
+        "sujeto": "accounting_account",
+        "sujeto_coherente_con_grano": false
+      },
+      "metricas_actuales": [
+        "total_debit",
+        "total_credit"
+      ],
+      "metricas_propuestas": [
+        "line_debit",
+        "line_credit"
+      ],
+      "cambio_sql_propuesto": "alias de salida: jed.debit AS line_debit, jed.credit AS line_credit (renombrado, ESQUEMA_SALIDA); sin cambiar filas ni valores",
+      "total_debit_total_credit": "sin cambios de significado (SUM en el catálogo)",
+      "estado": "PROPUESTA_PENDIENTE_APROBACION"
+    },
+    {
+      "id_base": "LB-GOLD-0093",
+      "coherencia": {
+        "intent_list": true,
+        "sin_agregacion": true,
+        "grano_journal_entry_detail": true,
+        "joins_n_a_1_desde_linea": true,
+        "columnas_debe_haber": [
+          "debit",
+          "credit"
+        ],
+        "sujeto": "journal_entry_detail",
+        "sujeto_coherente_con_grano": true
+      },
+      "metricas_actuales": [
+        "total_debit",
+        "total_credit"
+      ],
+      "metricas_propuestas": [
+        "line_debit",
+        "line_credit"
+      ],
+      "cambio_sql_propuesto": "alias de salida: jed.debit AS line_debit, jed.credit AS line_credit (renombrado, ESQUEMA_SALIDA); sin cambiar filas ni valores",
+      "total_debit_total_credit": "sin cambios de significado (SUM en el catálogo)",
+      "estado": "PROPUESTA_PENDIENTE_APROBACION"
+    },
+    {
+      "id_base": "LB-GOLD-0094",
+      "coherencia": {
+        "intent_list": true,
+        "sin_agregacion": true,
+        "grano_journal_entry_detail": true,
+        "joins_n_a_1_desde_linea": true,
+        "columnas_debe_haber": [
+          "debit",
+          "credit"
+        ],
+        "sujeto": "journal_entry_detail",
+        "sujeto_coherente_con_grano": true
+      },
+      "metricas_actuales": [
+        "total_debit",
+        "total_credit"
+      ],
+      "metricas_propuestas": [
+        "line_debit",
+        "line_credit"
+      ],
+      "cambio_sql_propuesto": "alias de salida: jed.debit AS line_debit, jed.credit AS line_credit (renombrado, ESQUEMA_SALIDA); sin cambiar filas ni valores",
+      "total_debit_total_credit": "sin cambios de significado (SUM en el catálogo)",
+      "estado": "PROPUESTA_PENDIENTE_APROBACION"
+    },
+    {
+      "id_base": "LB-GOLD-0095",
+      "coherencia": {
+        "intent_list": true,
+        "sin_agregacion": true,
+        "grano_journal_entry_detail": true,
+        "joins_n_a_1_desde_linea": true,
+        "columnas_debe_haber": [
+          "debit",
+          "credit"
+        ],
+        "sujeto": "journal_entry_detail",
+        "sujeto_coherente_con_grano": true
+      },
+      "metricas_actuales": [
+        "total_debit",
+        "total_credit"
+      ],
+      "metricas_propuestas": [
+        "line_debit",
+        "line_credit"
+      ],
+      "cambio_sql_propuesto": "alias de salida: jed.debit AS line_debit, jed.credit AS line_credit (renombrado, ESQUEMA_SALIDA); sin cambiar filas ni valores",
+      "total_debit_total_credit": "sin cambios de significado (SUM en el catálogo)",
+      "estado": "PROPUESTA_PENDIENTE_APROBACION"
+    }
+  ]
+}

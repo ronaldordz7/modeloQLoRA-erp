@@ -1,0 +1,49 @@
+# Política G7 v2 (memoria) para la rejilla XiYanSQL v2.0 (A0/A1/A2/B).
+# Sustituye a la política v1 SOLO en la compuerta. La v1 se conserva intacta como referencia histórica en
+# configs/qlora_v20_grid.yaml#presupuesto_memoria (límite 7.2 GiB de memoria reservada); ese fichero no se modifica.
+version: 2
+sustituye_a:
+  politica: v1
+  ubicacion: configs/qlora_v20_grid.yaml#presupuesto_memoria
+  limite_pico_reservado_gib: 7.2
+  estado: referencia histórica; se sigue evaluando y publicando en cada informe de la compuerta
+autorizacion:
+  quien: responsable del proyecto (usuario de la sesión)
+  fecha: "2026-11-07"
+  texto: >-
+    Autorizo expresamente superar el antiguo límite de 7.2 GiB y utilizar memoria compartida, siempre que el
+    entrenamiento permanezca estable.
+  alcance: >-
+    Solo el criterio G7. No autoriza el entrenamiento completo: la compuerta exige además G1 (DEV certificado y
+    congelado) y G3 (paridad con producción), entre otros.
+
+# Estados por ejecución de smoke (no excluyentes):
+#   smoke_completado        métricas escritas y pasos_optimizador == esperados
+#   OOM                     existe <id>_s<seed>_smoke_OOM.json  -> BLOQUEA
+#   memoria_compartida      reservada > dedicada (desborde WDDM/WSL2) -> permitido dentro de los techos
+#   advertencia_rendimiento desborde presente, pasos lentos o dispersión alta -> NO bloquea, se informa
+# Estado agregado: APTO | APTO_CON_ADVERTENCIAS | BLOQUEADO
+smoke:
+  pasos_optimizador_esperados: 2
+  seleccion: smoke_selection_v1
+  tokens_peor_caso: 818            # máximo del TRAIN (audits/training_v20/smoke_selection_v1.json)
+
+memoria_compartida:
+  permitida: true
+  desborde_max_gib: 3.0            # reservada − dedicada; por encima BLOQUEA
+  pico_reservado_max_gib: 11.0     # techo absoluto de memoria reservada; por encima BLOQUEA
+
+estabilidad:
+  perdida_media_max: 2.0           # pérdida media del smoke finita y <= este valor; si no, BLOQUEA
+
+rendimiento:
+  segundos_por_paso_advertencia: 60
+  segundos_por_paso_bloqueo: 300
+  dispersion_pasos_advertencia: 1.5   # max/min de segundos por paso
+  pasos_full: 100                      # para la cota superior de duración del entrenamiento completo
+
+ram:                                   # RAM de WSL2 (proceso Python); la memoria compartida de GPU es RAM de Windows
+  minimo_disponible_al_inicio_gib: 3.0 # el entrenador no arranca por debajo (comprobación previa)
+  minimo_disponible_durante_gib: 0.5   # mínimo muestreado durante el entrenamiento; por debajo BLOQUEA
+  swap_usado_max_gib: 1.0              # swap usada máxima muestreada; por encima BLOQUEA
+  sin_registro: advertencia            # smokes anteriores a esta política no registran RAM

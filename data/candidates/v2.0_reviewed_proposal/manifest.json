@@ -1,0 +1,114 @@
+{
+  "version": "v2.0_reviewed_PROPUESTA",
+  "no_es_dataset_de_entrenamiento": true,
+  "motivo": "Ubicado en data/candidates/; el entrenador solo acepta data/processed/. Requiere decisiones de negocio y EX en PostgreSQL local antes de materializarse.",
+  "auditor_version": "1.1",
+  "entradas_sha256": {
+    "data/raw/xiyansql_v1.6.3/splits/train_100.jsonl": "5481ea1bb5d20d0db8fc00c6618a96549b28bd19c15b66df31244843a32000c1",
+    "data/processed/v2.0_safe_base_400/train_xiyansql.jsonl": "ebd2219b5bea82b434f341a2f3bc8091d5376eb83d5e97a5e85ac7cce28e4f56",
+    "audits/v2.0/provenance_400.csv": "41a4db5231bf9698f7ab1dcbf0990c772101922571aa4b66b5b8a59cb386dedf",
+    "data/candidates/v2.0_structural_review/proposed_20.jsonl": "c2d46737b86ca24c888d93af73bfe5b3e3597328e695b026bd54c1ab97bd5542",
+    "data/raw/xiyansql_v1.6.3/rules/metrics_catalog_v0.3.json": "9bee5b7bc5ae742807c19d1ac0a4191950d31803896efcd9df4ad9e673efe7eb",
+    "configs/condition_catalog_v1.1_draft.json": "5c0b2408c0eef8a6033ade0b96caaf5df089048fd8692d3e16c070bcb23f59e0",
+    "configs/request_contract_v1.1_policies_draft.json": "a7293c16e210b071c92e96f75875604dfa69d2fa6e226f7893c004723b4cd9dc",
+    "configs/canonical_policies_v2.0.json": "0c4ef9d7863c4ed5fc9f01d8d391bd4d3dc5e12eb5fbfb6bdb88773c592a4877"
+  },
+  "scripts_sha256": {
+    "src/data/build_v20_reviewed_proposal.py": "f4a2b7d36132d5445de95bffe238674d42ea80a7c2b0f96f25dd44fde06a9afe",
+    "src/data/canonicalize_v20.py": "31b826856de7896aaa53d9425b064221058dd5a1d9e417c78a2b53e3697b608c",
+    "src/data/audit_contract_sql_consistency.py": "e21a42d18021d3b9fdec75015b27eeac00399cd2d4ae81970385732b6b164e73",
+    "src/data/audit_structural_proposals_v20.py": "b1c62ede47467b82ccc218b4c7e9ce6c79f27a0b92720018a29ee6f3e2dcae35"
+  },
+  "salidas_sha256": {
+    "audits/v2.0_reviewed/decision_matrix_gold100.csv": "2141abf8860377d13df7eb51e3c1ccbb4c6678968f36567bf44e535b9ced8dad",
+    "audits/v2.0_reviewed/structural_proposals_20.csv": "1123c4118797cf0dc6abaa54e2c4bff5f40b61a0cc8c91ed87c2ab2d8dcb9863",
+    "audits/v2.0_reviewed/structural_proposals_20.json": "28868c1361d9a533a6247712f97cbcfcc24e50e487d34cb583f0428c664e0e39",
+    "data/candidates/v2.0_contract_fixes/comparison_drafts_7.jsonl": "2526b22e51df575c91e8f4b9ba1a5917405e16c316487db2fd2b952ed204f194",
+    "data/candidates/v2.0_contract_fixes/contract_candidates_0051_0057.jsonl": "7aafcc5e66a0095d85442ae027ecb84519d6cbc164348af039a4aba77d4e97a3",
+    "data/candidates/v2.0_reviewed_proposal/canonical_verifiable.jsonl": "fb00d0128dc3238f727a61775e8572d5f25aef67f09edd8ed8fe13bc81541f49",
+    "data/candidates/v2.0_reviewed_proposal/equivalence_plan.jsonl": "7a43057da8db16b3fdddc02a0ed4dfd4afc5b2a6bb3978f84929f6920083a26a",
+    "data/candidates/v2.0_reviewed_proposal/excluded_temporal.jsonl": "af2dbec299e7115bc8edae4b95d73cefc8ccb308049be212c545a2c7b7a8b8bd",
+    "data/candidates/v2.0_reviewed_proposal/pending_approval.jsonl": "ede87f3529fdc22a3e7ea2fedcb93bde2e9cfd5dc2b85d3da34bcae323cf3194",
+    "data/candidates/v2.0_reviewed_proposal/structural_pending.jsonl": "80bf3c202d33a689f469aad04b9c3c779bb8563101f680f678b20157a498ff9d"
+  },
+  "conteos": {
+    "canonical_verifiable.jsonl": 274,
+    "pending_approval.jsonl": 118,
+    "excluded_temporal.jsonl": 8,
+    "structural_pending.jsonl": 20,
+    "equivalence_plan.jsonl": 301
+  },
+  "resumen": {
+    "gold_100": {
+      "clasificacion": {
+        "CANONICO_VERIFICABLE": 65,
+        "PENDIENTE_APROBACION": 33,
+        "EXCLUIDO_TEMPORAL": 2
+      },
+      "canonicos_sin_cambio_de_esquema": 44,
+      "canonicos_con_P-DIM (dependen de aprobar el catálogo)": 21,
+      "canonicos_sin_ningun_cambio": 19,
+      "pendientes_con_decision_de_negocio": 30,
+      "pendientes_solo_revision_tecnica": 3,
+      "tipo_cambio_aplicado": {
+        "NINGUNO": 22,
+        "ESQUEMA_SALIDA": 36,
+        "ORDEN_PRESENTACION": 26,
+        "ESTILO": 16
+      },
+      "pendientes_por_politica": {
+        "P-NULL": 15,
+        "P-ORD-4": 3,
+        "P-ATTR": 15,
+        "P-METRIC": 14,
+        "P-ORD-1": 4,
+        "P-COMP": 7,
+        "P-DIM": 6,
+        "P-ORD-2": 1
+      },
+      "invariantes_fallidos": []
+    },
+    "staging_400": {
+      "clasificacion": {
+        "CANONICO_VERIFICABLE": 274,
+        "PENDIENTE_APROBACION": 118,
+        "EXCLUIDO_TEMPORAL": 8
+      },
+      "por_origen_y_clasificacion": {
+        "original_gold|CANONICO_VERIFICABLE": 65,
+        "original_gold|PENDIENTE_APROBACION": 33,
+        "original_gold|EXCLUIDO_TEMPORAL": 2,
+        "variante_temporal|PENDIENTE_APROBACION": 85,
+        "variante_temporal|CANONICO_VERIFICABLE": 185,
+        "variante_temporal|EXCLUIDO_TEMPORAL": 6,
+        "saldo_sintetico|CANONICO_VERIFICABLE": 24
+      },
+      "variantes_incoherentes_con_raiz": []
+    },
+    "propuestas_20": {
+      "CORREGIR_CTE": 11,
+      "EXCLUIR_HASTA_REDISENO": 1,
+      "CORREGIR_CONTRATO_O_PROYECCION": 6,
+      "CANDIDATA_PENDIENTE_VALIDACION_SEMANTICA": 1,
+      "EXCLUIR_REDUNDANTE": 1
+    },
+    "candidatos_contrato": [
+      "LB-GOLD-0051-CFIX-01",
+      "LB-GOLD-0057-CFIX-01"
+    ],
+    "borradores_comparacion": {
+      "LB-GOLD-0061-COMP-01": true,
+      "LB-GOLD-0065-COMP-01": true,
+      "LB-GOLD-0073-COMP-01": true,
+      "LB-GOLD-0104-COMP-01": true,
+      "LB-GOLD-0105-COMP-01": true,
+      "LB-GOLD-0106-COMP-01": true,
+      "LB-GOLD-0107-COMP-01": true
+    }
+  },
+  "garantias": [
+    "Gold, staging, validación y test sin modificar",
+    "Sin conexión a bases de datos",
+    "Ningún registro marcado como certificado"
+  ]
+}

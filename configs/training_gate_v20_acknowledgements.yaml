@@ -1,0 +1,8 @@
+# Reconocimientos humanos de elementos de paridad NO_VERIFICADO/FALLA (criterio G3 de training_gate_v20.py).
+# Solo cuenta una entrada con los tres campos firmados por una PERSONA responsable. La IA no rellena este archivo.
+# Formato:
+#   - clave: P.evidence                 # clave exacta del informe audits/contract_parity/parity_*.json
+#     firmado_por: "<nombre y rol>"
+#     fecha: "AAAA-MM-DD"
+#     justificacion: "<por qué se acepta entrenar sin verificarlo>"
+reconocimientos: []

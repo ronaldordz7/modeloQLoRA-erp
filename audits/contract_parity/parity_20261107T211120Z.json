@@ -1,0 +1,188 @@
+{
+  "T.serializacion_json": {
+    "estado": "PASA",
+    "detalle": "400/400 solicitudes compactas, ordenadas y duplicadas idénticas"
+  },
+  "T.delimitadores": {
+    "estado": "PASA",
+    "detalle": "todos usan 〖〗 (la plantilla oficial de XiYan usa 【】: verificar contra producción)"
+  },
+  "T.orden_secciones": {
+    "estado": "PASA",
+    "detalle": "1 secuencia(s) de secciones distinta(s) en 400 prompts; todos terminan en ```sql: True"
+  },
+  "T.m_schema": {
+    "estado": "PASA",
+    "detalle": "400/400 bloques con formato M-Schema válido"
+  },
+  "T.proyeccion_saldo": {
+    "estado": "PASA",
+    "detalle": "24 registros saldo con 4 columnas exactas"
+  },
+  "T.filtros_obligatorios": {
+    "estado": "PASA",
+    "detalle": "sin journal_entry.status (P-4 lo añade producción según documentación); filtro de cuenta en saldo"
+  },
+  "I.plantillas_inferencia": {
+    "estado": "PASA",
+    "detalle": {
+      "src/evaluation/evaluate_exact_match_xiyansql.py": "100/100 prompts idénticos byte a byte",
+      "src/evaluation/evaluate_qlora_v163.py": "100/100 prompts idénticos byte a byte",
+      "src/evaluation/compare_input_modes.py": "100/100 prompts idénticos byte a byte"
+    }
+  },
+  "I.chat_template": {
+    "estado": "PASA",
+    "detalle": {
+      "llamadas_revisadas": 10,
+      "con_diferencias": {},
+      "jinja_adaptadores_sha256_unicos": [
+        "cd8e9439f057"
+      ]
+    }
+  },
+  "I.evidence_plantillas_base": {
+    "estado": "PASA",
+    "detalle": "las plantillas base reproducen la evidencia de entrenamiento byte a byte (ver I.plantillas_inferencia)"
+  },
+  "D.probar_prompt_saldo_ab_v184": {
+    "estado": "DIFERENCIA_DELIBERADA",
+    "detalle": {
+      "cambio": "brazo B de la A/B v1.8.4: evidencia de saldo ampliada (proyección estricta de 4 columnas)",
+      "documento": "LEEME_PROMPT_AB_V184.md",
+      "uso_permitido": "solo diagnóstico A/B; no para seleccionar modelos en dev_v2"
+    }
+  },
+  "D.probar_prompt_saldo_ab_compacto": {
+    "estado": "DIFERENCIA_NO_DOCUMENTADA",
+    "detalle": {
+      "cambio": "variante compacta de la A/B v1.8.4 (evidencia ampliada)",
+      "documento": null,
+      "uso_permitido": "solo diagnóstico A/B"
+    }
+  },
+  "D.evaluar_ex_saldo_oct2026": {
+    "estado": "DIFERENCIA_DELIBERADA",
+    "detalle": {
+      "cambio": "evidencia ampliada + sustitución de código de cuenta y fechas; lee Neon",
+      "documento": "LEEME_EVALUADOR.md",
+      "uso_permitido": "ninguno bajo las restricciones actuales (usa Neon)"
+    }
+  },
+  "D.sonda_saldo_warmstart_v183": {
+    "estado": "PARAMETRIZACION_DE_VALORES",
+    "detalle": {
+      "cambio": "solo fechas del período (aserción: 2 apariciones en el prompt)",
+      "documento": "LEEME_AJUSTE_RAPIDO_V183.md",
+      "uso_permitido": "sonda de saldo"
+    }
+  },
+  "D.sonda_saldo_v183": {
+    "estado": "PARAMETRIZACION_DE_VALORES",
+    "detalle": {
+      "cambio": "solo fechas del período (aserción: 2 apariciones en el prompt)",
+      "documento": null,
+      "uso_permitido": "sonda de saldo"
+    }
+  },
+  "I.prompts_dev_v2": {
+    "estado": "PASA",
+    "detalle": "20/20 prompts del piloto con serialización, delimitadores, orden y M-Schema de entrenamiento"
+  },
+  "P.saldo_cuenta.serializacion_json": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.saldo_cuenta.chat_template": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.saldo_cuenta.delimitadores": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.saldo_cuenta.orden_secciones": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.saldo_cuenta.m_schema": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.saldo_cuenta.evidence": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.saldo_cuenta.proyeccion": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.saldo_cuenta.filtros": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.familia.serializacion_json": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.familia.chat_template": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.familia.delimitadores": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.familia.orden_secciones": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.familia.m_schema": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.familia.evidence": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.familia.proyeccion": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.familia.filtros": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.libre.serializacion_json": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.libre.chat_template": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.libre.delimitadores": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.libre.orden_secciones": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.libre.m_schema": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.libre.evidence": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.libre.proyeccion": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  },
+  "P.libre.filtros": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real anonimizado de esta ruta"
+  }
+}

@@ -1,0 +1,35 @@
+# Diseño factorial 2x2 (A0, A1, A2, B). Verificación: src/training/check_experiment_grid.py
+# Factores: modulos (q/v vs 7 proyecciones lineales) x programa_lr (constante vs cosine+warmup 6 %).
+# Clipping: CONSTANTE (max_grad_norm null en las cuatro, como en v1.7). Si se quiere estudiar, va como factor
+# aparte (C = B + max_grad_norm 1.0), nunca mezclado en las comparaciones principales.
+configuraciones:
+  A0: configs/qlora_v20_A0_qv_constant.yaml
+  A1: configs/qlora_v20_A1_alllinear_constant.yaml
+  A2: configs/qlora_v20_A2_qv_cosine.yaml
+  B: configs/qlora_v20_B_alllinear_cosine.yaml
+factores:
+  modulos: [lora.target_modules]
+  programa_lr: [training.lr_scheduler, training.warmup_ratio]
+constantes_obligatorias: [training.max_grad_norm, training.seed, training.learning_rate, training.weight_decay,
+                          training.gradient_accumulation_steps, training.num_train_epochs, lora.r, lora.alpha,
+                          lora.dropout, paths.train, paths.validation, dataset.id, model.max_length]
+comparaciones:
+  - {de: A0, a: A1, factores: [modulos]}
+  - {de: A0, a: A2, factores: [programa_lr]}
+  - {de: A1, a: B, factores: [programa_lr]}
+  - {de: A2, a: B, factores: [modulos]}
+  - {de: A0, a: B, factores: [modulos, programa_lr]}   # solo para interacción, no para atribuir efectos
+semillas: [42, 43, 44]   # fijas; cada configuración se entrena con las tres
+presupuesto_memoria:
+  vram_total_gib: 8.0
+  limite_pico_reservado_gib: 7.2   # 90 %; por encima se considera riesgo de OOM
+  procedimiento_oom: >-
+    1) --mode smoke con cada configuración (usa los 8 ejemplos más largos, 2 pasos de optimizador);
+    2) se registra peak_vram_gib y peak_vram_reserved_gib en outputs/metrics/<id>_s<seed>_smoke.json;
+    3) un OOM queda en outputs/metrics/<id>_s<seed>_smoke_OOM.json y bloquea esa configuración;
+    4) no se cambian batch, max_length ni r para «hacer caber» una configuración: se documenta y se excluye.
+reproducibilidad: >-
+  Equivalencia MATEMÁTICA: con LR constante y sin clipping, el bucle v2 realiza las mismas operaciones que el
+  entrenador histórico (probado en CPU con un modelo de juguete). NO se afirma identidad de pesos efectiva en GPU:
+  kernels bitsandbytes/cuBLAS no deterministas y versiones de librerías pueden producir diferencias; A0 debe
+  compararse con v1.7 por métricas y por distancia entre adaptadores, no por igualdad de bits.

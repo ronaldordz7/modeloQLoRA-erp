@@ -1,0 +1,123 @@
+{
+  "fecha_utc": "2026-11-07T22:41:38+00:00",
+  "autorizado": false,
+  "criterios": {
+    "G1_dev_certificado_congelado": {
+      "ok": false,
+      "manifiesto": "data/candidates/dev_v2_pilot/frozen_piloto_manifest.json",
+      "existe": false,
+      "ledger_cadena_valida": true,
+      "estados": {
+        "VALIDACION_AUTOMATICA": 20
+      },
+      "congelados": 0
+    },
+    "G2_independencia": {
+      "ok": true,
+      "coincidencias_auditoria": {},
+      "train_de_la_rejilla_auditado": true,
+      "sql_dev_en_train_exacto": 0,
+      "dev_auditado": 20,
+      "nota": "Si el DEV congelado crece más allá de lo auditado, hay que repetir la auditoría de fase 6."
+    },
+    "G3_paridad_contrato": {
+      "ok": false,
+      "informe": "audits/contract_parity/parity_20261107T211120Z.json",
+      "sin_reconocer": [
+        "D.probar_prompt_saldo_ab_compacto",
+        "P.familia.chat_template",
+        "P.familia.delimitadores",
+        "P.familia.evidence",
+        "P.familia.filtros",
+        "P.familia.m_schema",
+        "P.familia.orden_secciones",
+        "P.familia.proyeccion",
+        "P.familia.serializacion_json",
+        "P.libre.chat_template",
+        "P.libre.delimitadores",
+        "P.libre.evidence",
+        "P.libre.filtros",
+        "P.libre.m_schema",
+        "P.libre.orden_secciones",
+        "P.libre.proyeccion",
+        "P.libre.serializacion_json",
+        "P.saldo_cuenta.chat_template",
+        "P.saldo_cuenta.delimitadores",
+        "P.saldo_cuenta.evidence",
+        "P.saldo_cuenta.filtros",
+        "P.saldo_cuenta.m_schema",
+        "P.saldo_cuenta.orden_secciones",
+        "P.saldo_cuenta.proyeccion",
+        "P.saldo_cuenta.serializacion_json"
+      ],
+      "reconocidos": [],
+      "estados": {
+        "PASA": 10,
+        "DIFERENCIA_DELIBERADA": 2,
+        "DIFERENCIA_NO_DOCUMENTADA": 1,
+        "PARAMETRIZACION_DE_VALORES": 2,
+        "NO_VERIFICADO": 24
+      }
+    },
+    "G4_integridad_historicos": {
+      "ok": true,
+      "alterados": [],
+      "linea_base": true,
+      "ficheros_linea_base": 77,
+      "nota": "La línea base solo detecta cambios posteriores a su creación; antes, la integridad se apoya en los manifiestos de fase."
+    },
+    "G5_configs_semillas_fijadas": {
+      "ok": true,
+      "rejilla": "PASA",
+      "lock": "config_lock_v2.json",
+      "distintos_del_lock": [],
+      "semillas": [
+        42,
+        43,
+        44
+      ]
+    },
+    "G6_plan_evaluacion": {
+      "ok": true,
+      "faltan": [],
+      "cableado_a_validacion_7": [],
+      "ts_ves_posteriores_no_oficiales": true,
+      "evaluador_declara_ts_ves_no_implementado": true,
+      "nota": "G6 comprueba que la implementación existe; su uso real exige el DEV congelado (G1)."
+    },
+    "G7_memoria_oom": {
+      "ok": false,
+      "limite_reservado_gib": 7.2,
+      "seleccion_congelada": true,
+      "configuraciones": {
+        "A0": {
+          "smokes": 0,
+          "detalle": {},
+          "ok": false
+        },
+        "A1": {
+          "smokes": 0,
+          "detalle": {},
+          "ok": false
+        },
+        "A2": {
+          "smokes": 0,
+          "detalle": {},
+          "ok": false
+        },
+        "B": {
+          "smokes": 0,
+          "detalle": {},
+          "ok": false
+        }
+      },
+      "historico_max_memory_allocated_gib": {
+        "xiyansql_v163_json_v10_full": 9.48,
+        "xiyansql_v171_json_v10_semantic_full": 9.49,
+        "xiyansql_v17_json_v10_balanced_full": 9.48,
+        "xiyansql_v19_curated_candidate_full": 9.48
+      },
+      "diagnostico": "El histórico registró solo memoria ASIGNADA (max_memory_allocated) y ya superaba la VRAM dedicada de 8 GB: hubo desborde a memoria compartida vía controlador WDDM/WSL2. Con el límite actual (7,2 GiB reservada), A0 —réplica de v1.7— fallará previsiblemente; cambiar el límite o tolerar el desborde es una decisión humana explícita, no automática."
+    }
+  }
+}

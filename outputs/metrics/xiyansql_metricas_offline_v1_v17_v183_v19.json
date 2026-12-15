@@ -1,0 +1,734 @@
+{
+  "protocol": "v1: validation historical 7, greedy generation, max_new_tokens=256",
+  "validation_sha256": "163d89ff116c219d843c9ab4e91430c2a2d472fad6004bc58738d37c740f0e43",
+  "metrics_scope": {
+    "em_texto": "igualdad exacta luego de strip; NO EM oficial Spider",
+    "em_sqlglot_normalizado": "igualdad canonica AST SQLGlot; NO EM oficial Spider",
+    "set_proxy": "multiconjuntos de componentes AST; NO Spider oficial",
+    "precision_recall_f1": "multiconjuntos de fragmentos AST por clausula; positional SELECT/ORDER BY",
+    "ex": null,
+    "ts": null,
+    "ves": null
+  },
+  "models": {
+    "v17": {
+      "adapter": "xiyansql_v17_json_v10_balanced_full",
+      "n": 7,
+      "parse_ok": 7,
+      "read_only_ok": 7,
+      "em_texto": 0,
+      "em_sqlglot_normalizado": 3,
+      "set_proxy": 3,
+      "overall_components_micro": {
+        "precision": 0.704225,
+        "recall": 0.746269,
+        "f1": 0.724638,
+        "true_positive": 50,
+        "gold_count": 67,
+        "predicted_count": 71,
+        "macro_f1_active_cases": 0.806061,
+        "active_cases": 7
+      },
+      "components": {
+        "SELECT": {
+          "precision": 0.692308,
+          "recall": 0.72,
+          "f1": 0.705882,
+          "true_positive": 18,
+          "gold_count": 25,
+          "predicted_count": 26,
+          "macro_f1_active_cases": 0.78022,
+          "active_cases": 7
+        },
+        "FROM": {
+          "precision": 0.818182,
+          "recall": 0.818182,
+          "f1": 0.818182,
+          "true_positive": 9,
+          "gold_count": 11,
+          "predicted_count": 11,
+          "macro_f1_active_cases": 0.904762,
+          "active_cases": 7
+        },
+        "JOIN": {
+          "precision": 0.4,
+          "recall": 0.666667,
+          "f1": 0.5,
+          "true_positive": 4,
+          "gold_count": 6,
+          "predicted_count": 10,
+          "macro_f1_active_cases": 0.5,
+          "active_cases": 4
+        },
+        "WHERE": {
+          "precision": 1.0,
+          "recall": 0.933333,
+          "f1": 0.965517,
+          "true_positive": 14,
+          "gold_count": 15,
+          "predicted_count": 14,
+          "macro_f1_active_cases": 0.944444,
+          "active_cases": 6
+        },
+        "GROUP_BY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positive": 3,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "macro_f1_active_cases": 1.0,
+          "active_cases": 1
+        },
+        "HAVING": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "ORDER_BY": {
+          "precision": 0.666667,
+          "recall": 0.666667,
+          "f1": 0.666667,
+          "true_positive": 2,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "macro_f1_active_cases": 0.666667,
+          "active_cases": 3
+        },
+        "LIMIT": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "OFFSET": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "DISTINCT": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "CTE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "true_positive": 0,
+          "gold_count": 4,
+          "predicted_count": 4,
+          "macro_f1_active_cases": 0.0,
+          "active_cases": 2
+        },
+        "SET_OP": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "OTHER": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": true,
+          "set_proxy": true,
+          "f1_components": 1.0,
+          "componentes_distintos": []
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": true,
+          "set_proxy": true,
+          "f1_components": 1.0,
+          "componentes_distintos": []
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.909091,
+          "componentes_distintos": [
+            "ORDER_BY"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.666667,
+          "componentes_distintos": [
+            "SELECT",
+            "WHERE"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.533333,
+          "componentes_distintos": [
+            "SELECT",
+            "FROM",
+            "JOIN",
+            "CTE"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.533333,
+          "componentes_distintos": [
+            "SELECT",
+            "FROM",
+            "JOIN",
+            "CTE"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": true,
+          "set_proxy": true,
+          "f1_components": 1.0,
+          "componentes_distintos": []
+        }
+      ]
+    },
+    "v183": {
+      "adapter": "xiyansql_v183_saldo_warmstart_full",
+      "n": 7,
+      "parse_ok": 7,
+      "read_only_ok": 7,
+      "em_texto": 0,
+      "em_sqlglot_normalizado": 3,
+      "set_proxy": 3,
+      "overall_components_micro": {
+        "precision": 0.704225,
+        "recall": 0.746269,
+        "f1": 0.724638,
+        "true_positive": 50,
+        "gold_count": 67,
+        "predicted_count": 71,
+        "macro_f1_active_cases": 0.806061,
+        "active_cases": 7
+      },
+      "components": {
+        "SELECT": {
+          "precision": 0.692308,
+          "recall": 0.72,
+          "f1": 0.705882,
+          "true_positive": 18,
+          "gold_count": 25,
+          "predicted_count": 26,
+          "macro_f1_active_cases": 0.78022,
+          "active_cases": 7
+        },
+        "FROM": {
+          "precision": 0.818182,
+          "recall": 0.818182,
+          "f1": 0.818182,
+          "true_positive": 9,
+          "gold_count": 11,
+          "predicted_count": 11,
+          "macro_f1_active_cases": 0.904762,
+          "active_cases": 7
+        },
+        "JOIN": {
+          "precision": 0.4,
+          "recall": 0.666667,
+          "f1": 0.5,
+          "true_positive": 4,
+          "gold_count": 6,
+          "predicted_count": 10,
+          "macro_f1_active_cases": 0.5,
+          "active_cases": 4
+        },
+        "WHERE": {
+          "precision": 1.0,
+          "recall": 0.933333,
+          "f1": 0.965517,
+          "true_positive": 14,
+          "gold_count": 15,
+          "predicted_count": 14,
+          "macro_f1_active_cases": 0.944444,
+          "active_cases": 6
+        },
+        "GROUP_BY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positive": 3,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "macro_f1_active_cases": 1.0,
+          "active_cases": 1
+        },
+        "HAVING": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "ORDER_BY": {
+          "precision": 0.666667,
+          "recall": 0.666667,
+          "f1": 0.666667,
+          "true_positive": 2,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "macro_f1_active_cases": 0.666667,
+          "active_cases": 3
+        },
+        "LIMIT": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "OFFSET": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "DISTINCT": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "CTE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "true_positive": 0,
+          "gold_count": 4,
+          "predicted_count": 4,
+          "macro_f1_active_cases": 0.0,
+          "active_cases": 2
+        },
+        "SET_OP": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "OTHER": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": true,
+          "set_proxy": true,
+          "f1_components": 1.0,
+          "componentes_distintos": []
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": true,
+          "set_proxy": true,
+          "f1_components": 1.0,
+          "componentes_distintos": []
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.909091,
+          "componentes_distintos": [
+            "ORDER_BY"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.666667,
+          "componentes_distintos": [
+            "SELECT",
+            "WHERE"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.533333,
+          "componentes_distintos": [
+            "SELECT",
+            "FROM",
+            "JOIN",
+            "CTE"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.533333,
+          "componentes_distintos": [
+            "SELECT",
+            "FROM",
+            "JOIN",
+            "CTE"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": true,
+          "set_proxy": true,
+          "f1_components": 1.0,
+          "componentes_distintos": []
+        }
+      ]
+    },
+    "v19": {
+      "adapter": "xiyansql_v19_curated_candidate_full",
+      "n": 7,
+      "parse_ok": 7,
+      "read_only_ok": 7,
+      "em_texto": 1,
+      "em_sqlglot_normalizado": 3,
+      "set_proxy": 3,
+      "overall_components_micro": {
+        "precision": 0.690141,
+        "recall": 0.731343,
+        "f1": 0.710145,
+        "true_positive": 49,
+        "gold_count": 67,
+        "predicted_count": 71,
+        "macro_f1_active_cases": 0.794156,
+        "active_cases": 7
+      },
+      "components": {
+        "SELECT": {
+          "precision": 0.653846,
+          "recall": 0.68,
+          "f1": 0.666667,
+          "true_positive": 17,
+          "gold_count": 25,
+          "predicted_count": 26,
+          "macro_f1_active_cases": 0.758242,
+          "active_cases": 7
+        },
+        "FROM": {
+          "precision": 0.818182,
+          "recall": 0.818182,
+          "f1": 0.818182,
+          "true_positive": 9,
+          "gold_count": 11,
+          "predicted_count": 11,
+          "macro_f1_active_cases": 0.904762,
+          "active_cases": 7
+        },
+        "JOIN": {
+          "precision": 0.4,
+          "recall": 0.666667,
+          "f1": 0.5,
+          "true_positive": 4,
+          "gold_count": 6,
+          "predicted_count": 10,
+          "macro_f1_active_cases": 0.5,
+          "active_cases": 4
+        },
+        "WHERE": {
+          "precision": 1.0,
+          "recall": 0.933333,
+          "f1": 0.965517,
+          "true_positive": 14,
+          "gold_count": 15,
+          "predicted_count": 14,
+          "macro_f1_active_cases": 0.944444,
+          "active_cases": 6
+        },
+        "GROUP_BY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positive": 3,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "macro_f1_active_cases": 1.0,
+          "active_cases": 1
+        },
+        "HAVING": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "ORDER_BY": {
+          "precision": 0.666667,
+          "recall": 0.666667,
+          "f1": 0.666667,
+          "true_positive": 2,
+          "gold_count": 3,
+          "predicted_count": 3,
+          "macro_f1_active_cases": 0.666667,
+          "active_cases": 3
+        },
+        "LIMIT": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "OFFSET": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "DISTINCT": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "CTE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "true_positive": 0,
+          "gold_count": 4,
+          "predicted_count": 4,
+          "macro_f1_active_cases": 0.0,
+          "active_cases": 2
+        },
+        "SET_OP": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        },
+        "OTHER": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "true_positive": 0,
+          "gold_count": 0,
+          "predicted_count": 0,
+          "macro_f1_active_cases": null,
+          "active_cases": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "LB-GOLD-0008",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": true,
+          "set_proxy": true,
+          "f1_components": 1.0,
+          "componentes_distintos": []
+        },
+        {
+          "id": "LB-GOLD-0039",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": true,
+          "set_proxy": true,
+          "f1_components": 1.0,
+          "componentes_distintos": []
+        },
+        {
+          "id": "LB-GOLD-0026",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.909091,
+          "componentes_distintos": [
+            "ORDER_BY"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0027",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.583333,
+          "componentes_distintos": [
+            "SELECT",
+            "WHERE"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0046",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.533333,
+          "componentes_distintos": [
+            "SELECT",
+            "FROM",
+            "JOIN",
+            "CTE"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0047",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": false,
+          "em_sqlglot_normalizado": false,
+          "set_proxy": false,
+          "f1_components": 0.533333,
+          "componentes_distintos": [
+            "SELECT",
+            "FROM",
+            "JOIN",
+            "CTE"
+          ]
+        },
+        {
+          "id": "LB-GOLD-0003",
+          "parse_ok": true,
+          "read_only": true,
+          "em_texto": true,
+          "em_sqlglot_normalizado": true,
+          "set_proxy": true,
+          "f1_components": 1.0,
+          "componentes_distintos": []
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Solo 7 casos historicos; no son prueba independiente amplia.",
+    "No lee el test congelado; no almacena SQL, prompts, claves ni credenciales.",
+    "EX, TS y VES requieren protocolos de ejecucion separados."
+  ]
+}

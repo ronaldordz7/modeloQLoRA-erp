@@ -1,0 +1,41 @@
+{
+  "description": "Sonda estructural, 4 variaciones de una familia; no EX oficial ni certificacion financiera",
+  "model": "xiyansql_v17_json_v10_balanced_full",
+  "cases": [
+    {
+      "id": "SALDO-SONDA-2028-01",
+      "parse": true,
+      "read_only_ast": true,
+      "component_set_match_local": false,
+      "component_micro_f1": 0.647059,
+      "parse_error_type": null
+    },
+    {
+      "id": "SALDO-SONDA-2028-02",
+      "parse": true,
+      "read_only_ast": true,
+      "component_set_match_local": false,
+      "component_micro_f1": 0.647059,
+      "parse_error_type": null
+    },
+    {
+      "id": "SALDO-SONDA-2028-03",
+      "parse": true,
+      "read_only_ast": true,
+      "component_set_match_local": false,
+      "component_micro_f1": 0.647059,
+      "parse_error_type": null
+    },
+    {
+      "id": "SALDO-SONDA-2028-04",
+      "parse": true,
+      "read_only_ast": true,
+      "component_set_match_local": false,
+      "component_micro_f1": 0.647059,
+      "parse_error_type": null
+    }
+  ],
+  "parse_ok": 4,
+  "set_proxy_ok": 0,
+  "micro_f1_mean_unweighted": 0.6471
+}

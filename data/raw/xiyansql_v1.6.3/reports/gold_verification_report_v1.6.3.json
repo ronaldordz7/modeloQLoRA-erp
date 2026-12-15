@@ -1,0 +1,80 @@
+{
+  "version": "1.6.3-gold-verified",
+  "records_total": 114,
+  "expansion_promoted": 65,
+  "splits": {
+    "train": 100,
+    "validation": 7,
+    "test": 7
+  },
+  "postgres_gates": {
+    "v1.6_initial": {
+      "pass": 65,
+      "fail": 0
+    },
+    "v1.6.1_semantic_patch": {
+      "pass": 22,
+      "fail": 4,
+      "reason_for_fail": "alias reference after normalization"
+    },
+    "v1.6.2_alias_fix": {
+      "pass": 4,
+      "fail": 0
+    },
+    "final_expansion_sql_verified": true
+  },
+  "semantic_review_verified": true,
+  "metrics_catalog_version": "0.3",
+  "integrity": {
+    "unique_ids": 114,
+    "unique_source_case_ids": 114,
+    "unique_template_ids": 114,
+    "split_source_id_overlap": 0,
+    "validation_modified_by_expansion": false,
+    "test_modified_by_expansion": false,
+    "test_used_for_model_selection": false
+  },
+  "domain_counts": {
+    "train": {
+      "sales": 26,
+      "purchases": 21,
+      "accounting": 19,
+      "inventory": 17,
+      "cross_domain": 17
+    },
+    "validation": {
+      "sales": 1,
+      "accounting": 1,
+      "purchases": 2,
+      "cross_domain": 2,
+      "inventory": 1
+    },
+    "test": {
+      "sales": 2,
+      "purchases": 1,
+      "inventory": 2,
+      "accounting": 1,
+      "cross_domain": 1
+    }
+  },
+  "difficulty_counts": {
+    "train": {
+      "easy": 12,
+      "medium": 40,
+      "hard": 36,
+      "complex": 12
+    },
+    "validation": {
+      "easy": 2,
+      "medium": 2,
+      "hard": 3
+    },
+    "test": {
+      "easy": 2,
+      "medium": 3,
+      "hard": 1,
+      "complex": 1
+    }
+  },
+  "methodology_note": "Validation has already been used as a development set. Test remains the final untouched holdout."
+}

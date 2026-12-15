@@ -1,0 +1,806 @@
+{
+ "BDEV2-0001": {
+  "distinguidos": 7,
+  "total": 7,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 2,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT c.id AS customer_id, c.first_name, c.last_name, c.document_number, SUM(sp.amount) AS sales_payments_total, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN sales_invoice AS si ON si.id = sp.sales_invoice_id JOIN customer AS c ON c.id = si.customer_id WHERE sp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND sp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY c.id, c.first_name, c.last_name, c.document_number HAVING SUM(sp.amount) >= 500",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT c.id AS customer_id, c.first_name, c.last_name, c.document_number, SUM(sp.amount) AS sales_payments_total, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN sales_invoice AS si ON si.id = sp.sales_invoice_id JOIN customer AS c ON c.id = si.customer_id WHERE sp.paid_at > CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND sp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY c.id, c.first_name, c.last_name, c.document_number HAVING SUM(sp.amount) > 500",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT c.id AS customer_id, c.first_name, c.last_name, c.document_number, SUM(sp.amount) AS sales_payments_total, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN sales_invoice AS si ON si.id = sp.sales_invoice_id JOIN customer AS c ON c.id = si.customer_id WHERE sp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND sp.paid_at <= CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY c.id, c.first_name, c.last_name, c.document_number HAVING SUM(sp.amount) > 500",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT c.id AS customer_id, c.first_name, c.last_name, c.document_number, SUM(sp.amount) AS sales_payments_total, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN sales_invoice AS si ON si.id = sp.sales_invoice_id JOIN customer AS c ON c.id = si.customer_id WHERE sp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) GROUP BY c.id, c.first_name, c.last_name, c.document_number HAVING SUM(sp.amount) > 500",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT c.id AS customer_id, c.first_name, c.last_name, c.document_number, SUM(sp.amount) AS sales_payments_total, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN sales_invoice AS si ON si.id = sp.sales_invoice_id JOIN customer AS c ON c.id = si.customer_id WHERE sp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY c.id, c.first_name, c.last_name, c.document_number HAVING SUM(sp.amount) > 500",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 5,
+    "sql": "SELECT c.id AS customer_id, c.first_name, c.last_name, c.document_number, AVG(sp.amount) AS sales_payments_total, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN sales_invoice AS si ON si.id = sp.sales_invoice_id JOIN customer AS c ON c.id = si.customer_id WHERE sp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND sp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY c.id, c.first_name, c.last_name, c.document_number HAVING SUM(sp.amount) > 500",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 6,
+    "sql": "SELECT c.id AS customer_id, c.first_name, c.last_name, c.document_number, SUM(sp.amount) AS sales_payments_total, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN sales_invoice AS si ON si.id = sp.sales_invoice_id JOIN customer AS c ON c.id = si.customer_id WHERE sp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND sp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY c.id, c.first_name, c.last_name, c.document_number HAVING AVG(sp.amount) > 500",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0002": {
+  "distinguidos": 5,
+  "total": 5,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 1,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT pt.id AS payment_type_id, pt.name, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN payment_type AS pt ON pt.id = sp.payment_type_id WHERE sp.paid_at > CAST('2027-03-01 00:00:00' AS TIMESTAMP) AND sp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pt.id, pt.name ORDER BY sales_payment_count DESC, pt.id ASC LIMIT 3",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT pt.id AS payment_type_id, pt.name, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN payment_type AS pt ON pt.id = sp.payment_type_id WHERE sp.paid_at >= CAST('2027-03-01 00:00:00' AS TIMESTAMP) AND sp.paid_at <= CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pt.id, pt.name ORDER BY sales_payment_count DESC, pt.id ASC LIMIT 3",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT pt.id AS payment_type_id, pt.name, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN payment_type AS pt ON pt.id = sp.payment_type_id WHERE sp.paid_at >= CAST('2027-03-01 00:00:00' AS TIMESTAMP) GROUP BY pt.id, pt.name ORDER BY sales_payment_count DESC, pt.id ASC LIMIT 3",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT pt.id AS payment_type_id, pt.name, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN payment_type AS pt ON pt.id = sp.payment_type_id WHERE sp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pt.id, pt.name ORDER BY sales_payment_count DESC, pt.id ASC LIMIT 3",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT pt.id AS payment_type_id, pt.name, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN payment_type AS pt ON pt.id = sp.payment_type_id WHERE sp.paid_at >= CAST('2027-03-01 00:00:00' AS TIMESTAMP) AND sp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pt.id, pt.name ORDER BY sales_payment_count ASC NULLS FIRST, pt.id ASC LIMIT 3",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0003": {
+  "distinguidos": 5,
+  "total": 5,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 0,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT CAST(sp.paid_at AS DATE) AS payment_day, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp WHERE sp.paid_at > CAST('2027-02-01 00:00:00' AS TIMESTAMP) AND sp.paid_at < CAST('2027-02-08 00:00:00' AS TIMESTAMP) GROUP BY CAST(sp.paid_at AS DATE) ORDER BY payment_day ASC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT CAST(sp.paid_at AS DATE) AS payment_day, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp WHERE sp.paid_at >= CAST('2027-02-01 00:00:00' AS TIMESTAMP) AND sp.paid_at <= CAST('2027-02-08 00:00:00' AS TIMESTAMP) GROUP BY CAST(sp.paid_at AS DATE) ORDER BY payment_day ASC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT CAST(sp.paid_at AS DATE) AS payment_day, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp WHERE sp.paid_at >= CAST('2027-02-01 00:00:00' AS TIMESTAMP) GROUP BY CAST(sp.paid_at AS DATE) ORDER BY payment_day ASC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT CAST(sp.paid_at AS DATE) AS payment_day, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp WHERE sp.paid_at < CAST('2027-02-08 00:00:00' AS TIMESTAMP) GROUP BY CAST(sp.paid_at AS DATE) ORDER BY payment_day ASC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT CAST(sp.paid_at AS DATE) AS payment_day, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp WHERE sp.paid_at >= CAST('2027-02-01 00:00:00' AS TIMESTAMP) AND sp.paid_at < CAST('2027-02-08 00:00:00' AS TIMESTAMP) GROUP BY CAST(sp.paid_at AS DATE) ORDER BY payment_day DESC NULLS LAST",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0004": {
+  "distinguidos": 2,
+  "total": 2,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 2,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT d.id AS dish_id, d.name, AVG(oi.quantity) AS item_quantity, SUM(oi.subtotal) AS order_items_subtotal FROM order_item AS oi JOIN sales_order AS so ON so.id = oi.order_id JOIN dish AS d ON d.id = oi.dish_id WHERE so.code = 'PED-27-042' GROUP BY d.id, d.name",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT d.id AS dish_id, d.name, SUM(oi.quantity) AS item_quantity, AVG(oi.subtotal) AS order_items_subtotal FROM order_item AS oi JOIN sales_order AS so ON so.id = oi.order_id JOIN dish AS d ON d.id = oi.dish_id WHERE so.code = 'PED-27-042' GROUP BY d.id, d.name",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0005": {
+  "distinguidos": 4,
+  "total": 4,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 1,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.voucher_type, s.id AS supplier_id, s.business_name, s.ruc FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at > CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-02-01' AS DATE) AND NOT EXISTS(SELECT 1 FROM purchase_payment AS pp WHERE pp.purchase_invoice_id = pi.id)",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.voucher_type, s.id AS supplier_id, s.business_name, s.ruc FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at <= CAST('2027-02-01' AS DATE) AND NOT EXISTS(SELECT 1 FROM purchase_payment AS pp WHERE pp.purchase_invoice_id = pi.id)",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.voucher_type, s.id AS supplier_id, s.business_name, s.ruc FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-02-01' AS DATE)",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.voucher_type, s.id AS supplier_id, s.business_name, s.ruc FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE NOT EXISTS(SELECT 1 FROM purchase_payment AS pp WHERE pp.purchase_invoice_id = pi.id)",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0006": {
+  "distinguidos": 8,
+  "total": 8,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 1,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "WITH invoiced AS (SELECT pi.supplier_id, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi WHERE pi.issued_at > CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY pi.supplier_id), paid AS (SELECT pi.supplier_id, SUM(pp.amount) AS purchase_payments_total FROM purchase_payment AS pp JOIN purchase_invoice AS pi ON pi.id = pp.purchase_invoice_id WHERE pp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND pp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pi.supplier_id) SELECT s.id AS supplier_id, s.business_name, s.ruc, COALESCE(i.purchase_invoiced_total, 0) AS purchase_invoiced_total, COALESCE(p.purchase_payments_total, 0) AS purchase_payments_total FROM supplier AS s LEFT JOIN invoiced AS i ON i.supplier_id = s.id LEFT JOIN paid AS p ON p.supplier_id = s.id WHERE NOT i.supplier_id IS NULL OR NOT p.supplier_id IS NULL",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "WITH invoiced AS (SELECT pi.supplier_id, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at <= CAST('2027-04-01' AS DATE) GROUP BY pi.supplier_id), paid AS (SELECT pi.supplier_id, SUM(pp.amount) AS purchase_payments_total FROM purchase_payment AS pp JOIN purchase_invoice AS pi ON pi.id = pp.purchase_invoice_id WHERE pp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND pp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pi.supplier_id) SELECT s.id AS supplier_id, s.business_name, s.ruc, COALESCE(i.purchase_invoiced_total, 0) AS purchase_invoiced_total, COALESCE(p.purchase_payments_total, 0) AS purchase_payments_total FROM supplier AS s LEFT JOIN invoiced AS i ON i.supplier_id = s.id LEFT JOIN paid AS p ON p.supplier_id = s.id WHERE NOT i.supplier_id IS NULL OR NOT p.supplier_id IS NULL",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "WITH invoiced AS (SELECT pi.supplier_id, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY pi.supplier_id), paid AS (SELECT pi.supplier_id, SUM(pp.amount) AS purchase_payments_total FROM purchase_payment AS pp JOIN purchase_invoice AS pi ON pi.id = pp.purchase_invoice_id WHERE pp.paid_at > CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND pp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pi.supplier_id) SELECT s.id AS supplier_id, s.business_name, s.ruc, COALESCE(i.purchase_invoiced_total, 0) AS purchase_invoiced_total, COALESCE(p.purchase_payments_total, 0) AS purchase_payments_total FROM supplier AS s LEFT JOIN invoiced AS i ON i.supplier_id = s.id LEFT JOIN paid AS p ON p.supplier_id = s.id WHERE NOT i.supplier_id IS NULL OR NOT p.supplier_id IS NULL",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "WITH invoiced AS (SELECT pi.supplier_id, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY pi.supplier_id), paid AS (SELECT pi.supplier_id, SUM(pp.amount) AS purchase_payments_total FROM purchase_payment AS pp JOIN purchase_invoice AS pi ON pi.id = pp.purchase_invoice_id WHERE pp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND pp.paid_at <= CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pi.supplier_id) SELECT s.id AS supplier_id, s.business_name, s.ruc, COALESCE(i.purchase_invoiced_total, 0) AS purchase_invoiced_total, COALESCE(p.purchase_payments_total, 0) AS purchase_payments_total FROM supplier AS s LEFT JOIN invoiced AS i ON i.supplier_id = s.id LEFT JOIN paid AS p ON p.supplier_id = s.id WHERE NOT i.supplier_id IS NULL OR NOT p.supplier_id IS NULL",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "WITH invoiced AS (SELECT pi.supplier_id, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY pi.supplier_id), paid AS (SELECT pi.supplier_id, SUM(pp.amount) AS purchase_payments_total FROM purchase_payment AS pp JOIN purchase_invoice AS pi ON pi.id = pp.purchase_invoice_id WHERE pp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND pp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pi.supplier_id) SELECT s.id AS supplier_id, s.business_name, s.ruc, COALESCE(i.purchase_invoiced_total, 0) AS purchase_invoiced_total, COALESCE(p.purchase_payments_total, 0) AS purchase_payments_total FROM supplier AS s JOIN invoiced AS i ON i.supplier_id = s.id LEFT JOIN paid AS p ON p.supplier_id = s.id WHERE NOT i.supplier_id IS NULL OR NOT p.supplier_id IS NULL",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   },
+   {
+    "mutante": 5,
+    "sql": "WITH invoiced AS (SELECT pi.supplier_id, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY pi.supplier_id), paid AS (SELECT pi.supplier_id, SUM(pp.amount) AS purchase_payments_total FROM purchase_payment AS pp JOIN purchase_invoice AS pi ON pi.id = pp.purchase_invoice_id WHERE pp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND pp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pi.supplier_id) SELECT s.id AS supplier_id, s.business_name, s.ruc, COALESCE(i.purchase_invoiced_total, 0) AS purchase_invoiced_total, COALESCE(p.purchase_payments_total, 0) AS purchase_payments_total FROM supplier AS s LEFT JOIN invoiced AS i ON i.supplier_id = s.id JOIN paid AS p ON p.supplier_id = s.id WHERE NOT i.supplier_id IS NULL OR NOT p.supplier_id IS NULL",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   },
+   {
+    "mutante": 6,
+    "sql": "WITH invoiced AS (SELECT pi.supplier_id, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY pi.supplier_id), paid AS (SELECT pi.supplier_id, SUM(pp.amount) AS purchase_payments_total FROM purchase_payment AS pp JOIN purchase_invoice AS pi ON pi.id = pp.purchase_invoice_id WHERE pp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND pp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pi.supplier_id) SELECT s.id AS supplier_id, s.business_name, s.ruc, i.purchase_invoiced_total AS purchase_invoiced_total, COALESCE(p.purchase_payments_total, 0) AS purchase_payments_total FROM supplier AS s LEFT JOIN invoiced AS i ON i.supplier_id = s.id LEFT JOIN paid AS p ON p.supplier_id = s.id WHERE NOT i.supplier_id IS NULL OR NOT p.supplier_id IS NULL",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   },
+   {
+    "mutante": 7,
+    "sql": "WITH invoiced AS (SELECT pi.supplier_id, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY pi.supplier_id), paid AS (SELECT pi.supplier_id, SUM(pp.amount) AS purchase_payments_total FROM purchase_payment AS pp JOIN purchase_invoice AS pi ON pi.id = pp.purchase_invoice_id WHERE pp.paid_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND pp.paid_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY pi.supplier_id) SELECT s.id AS supplier_id, s.business_name, s.ruc, COALESCE(i.purchase_invoiced_total, 0) AS purchase_invoiced_total, p.purchase_payments_total AS purchase_payments_total FROM supplier AS s LEFT JOIN invoiced AS i ON i.supplier_id = s.id LEFT JOIN paid AS p ON p.supplier_id = s.id WHERE NOT i.supplier_id IS NULL OR NOT p.supplier_id IS NULL",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0007": {
+  "distinguidos": 1,
+  "total": 1,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 1,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, AVG(poi.quantity_ordered) AS ordered_quantity, AVG(poi.unit_price) AS average_purchase_unit_price FROM purchase_order_item AS poi JOIN supply AS s ON s.id = poi.supply_id WHERE poi.quantity_received IS NULL GROUP BY s.id, s.name, s.unit_of_measure",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0008": {
+  "distinguidos": 5,
+  "total": 5,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 1,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT s.id AS supplier_id, s.business_name, s.ruc, COUNT(pi.id) AS purchase_invoice_count FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at > CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-07-01' AS DATE) GROUP BY s.id, s.business_name, s.ruc ORDER BY purchase_invoice_count DESC, s.id ASC LIMIT 2",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT s.id AS supplier_id, s.business_name, s.ruc, COUNT(pi.id) AS purchase_invoice_count FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at <= CAST('2027-07-01' AS DATE) GROUP BY s.id, s.business_name, s.ruc ORDER BY purchase_invoice_count DESC, s.id ASC LIMIT 2",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT s.id AS supplier_id, s.business_name, s.ruc, COUNT(pi.id) AS purchase_invoice_count FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) GROUP BY s.id, s.business_name, s.ruc ORDER BY purchase_invoice_count DESC, s.id ASC LIMIT 2",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT s.id AS supplier_id, s.business_name, s.ruc, COUNT(pi.id) AS purchase_invoice_count FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at < CAST('2027-07-01' AS DATE) GROUP BY s.id, s.business_name, s.ruc ORDER BY purchase_invoice_count DESC, s.id ASC LIMIT 2",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT s.id AS supplier_id, s.business_name, s.ruc, COUNT(pi.id) AS purchase_invoice_count FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-07-01' AS DATE) GROUP BY s.id, s.business_name, s.ruc ORDER BY purchase_invoice_count ASC NULLS FIRST, s.id ASC LIMIT 2",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0009": {
+  "distinguidos": 5,
+  "total": 5,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 1,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, COUNT(im.id) AS inventory_movement_count FROM inventory_movement AS im JOIN supply AS s ON s.id = im.supply_id WHERE im.movement_type = 'Adjustment' AND im.moved_at >= CAST('2027-04-01 00:00:00' AS TIMESTAMP) AND im.moved_at < CAST('2027-07-01 00:00:00' AS TIMESTAMP) GROUP BY s.id, s.name, s.unit_of_measure HAVING COUNT(im.id) >= 2",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, COUNT(im.id) AS inventory_movement_count FROM inventory_movement AS im JOIN supply AS s ON s.id = im.supply_id WHERE im.movement_type = 'Adjustment' AND im.moved_at >= CAST('2027-04-01 00:00:00' AS TIMESTAMP) AND im.moved_at <= CAST('2027-07-01 00:00:00' AS TIMESTAMP) GROUP BY s.id, s.name, s.unit_of_measure HAVING COUNT(im.id) > 2",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, COUNT(im.id) AS inventory_movement_count FROM inventory_movement AS im JOIN supply AS s ON s.id = im.supply_id WHERE im.movement_type = 'Adjustment' AND im.moved_at > CAST('2027-04-01 00:00:00' AS TIMESTAMP) AND im.moved_at < CAST('2027-07-01 00:00:00' AS TIMESTAMP) GROUP BY s.id, s.name, s.unit_of_measure HAVING COUNT(im.id) > 2",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, COUNT(im.id) AS inventory_movement_count FROM inventory_movement AS im JOIN supply AS s ON s.id = im.supply_id WHERE im.movement_type = 'Adjustment' AND im.moved_at >= CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY s.id, s.name, s.unit_of_measure HAVING COUNT(im.id) > 2",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, COUNT(im.id) AS inventory_movement_count FROM inventory_movement AS im JOIN supply AS s ON s.id = im.supply_id WHERE im.moved_at < CAST('2027-07-01 00:00:00' AS TIMESTAMP) GROUP BY s.id, s.name, s.unit_of_measure HAVING COUNT(im.id) > 2",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0010": {
+  "distinguidos": 1,
+  "total": 1,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 0,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, s.last_cost FROM supply AS s WHERE s.current_stock < 0",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0011": {
+  "distinguidos": 5,
+  "total": 5,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 0,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, s.last_cost, s.average_cost, s.last_cost - s.average_cost AS cost_difference FROM supply AS s WHERE s.current_stock >= 0 AND s.current_stock <= s.minimum_stock ORDER BY cost_difference DESC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, s.last_cost, s.average_cost, s.last_cost - s.average_cost AS cost_difference FROM supply AS s WHERE s.current_stock > 0 AND s.current_stock < s.minimum_stock ORDER BY cost_difference DESC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, s.last_cost, s.average_cost, s.last_cost - s.average_cost AS cost_difference FROM supply AS s WHERE s.current_stock > 0 ORDER BY cost_difference DESC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, s.last_cost, s.average_cost, s.last_cost - s.average_cost AS cost_difference FROM supply AS s WHERE s.current_stock <= s.minimum_stock ORDER BY cost_difference DESC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, s.last_cost, s.average_cost, s.last_cost - s.average_cost AS cost_difference FROM supply AS s WHERE s.current_stock > 0 AND s.current_stock <= s.minimum_stock ORDER BY cost_difference ASC NULLS FIRST",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0012": {
+  "distinguidos": 4,
+  "total": 4,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 1,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, AVG(im.unit_cost) AS average_movement_unit_cost, COUNT(im.id) AS inventory_movement_count FROM inventory_movement AS im JOIN supply AS s ON s.id = im.supply_id WHERE im.movement_type = 'Purchase' AND NOT im.unit_cost IS NULL AND im.moved_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND im.moved_at <= CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY s.id, s.name, s.unit_of_measure",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, AVG(im.unit_cost) AS average_movement_unit_cost, COUNT(im.id) AS inventory_movement_count FROM inventory_movement AS im JOIN supply AS s ON s.id = im.supply_id WHERE im.movement_type = 'Purchase' AND NOT im.unit_cost IS NULL AND im.moved_at > CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND im.moved_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY s.id, s.name, s.unit_of_measure",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, AVG(im.unit_cost) AS average_movement_unit_cost, COUNT(im.id) AS inventory_movement_count FROM inventory_movement AS im JOIN supply AS s ON s.id = im.supply_id WHERE im.movement_type = 'Purchase' AND NOT im.unit_cost IS NULL AND im.moved_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) GROUP BY s.id, s.name, s.unit_of_measure",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, AVG(im.unit_cost) AS average_movement_unit_cost, COUNT(im.id) AS inventory_movement_count FROM inventory_movement AS im JOIN supply AS s ON s.id = im.supply_id WHERE im.moved_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) GROUP BY s.id, s.name, s.unit_of_measure",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0013": {
+  "distinguidos": 6,
+  "total": 6,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 2,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT p.id AS parent_account_id, p.code AS parent_account_code, p.name AS parent_account_name, SUM(jed.debit) AS total_debit FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS c ON c.id = jed.account_id JOIN accounting_account AS p ON p.id = c.parent_id WHERE je.entry_date > CAST('2027-01-01' AS DATE) AND je.entry_date < CAST('2027-04-01' AS DATE) GROUP BY p.id, p.code, p.name",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT p.id AS parent_account_id, p.code AS parent_account_code, p.name AS parent_account_name, SUM(jed.debit) AS total_debit FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS c ON c.id = jed.account_id JOIN accounting_account AS p ON p.id = c.parent_id WHERE je.entry_date >= CAST('2027-01-01' AS DATE) AND je.entry_date <= CAST('2027-04-01' AS DATE) GROUP BY p.id, p.code, p.name",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT p.id AS parent_account_id, p.code AS parent_account_code, p.name AS parent_account_name, SUM(jed.debit) AS total_debit FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS c ON c.id = jed.account_id LEFT JOIN accounting_account AS p ON p.id = c.parent_id WHERE je.entry_date >= CAST('2027-01-01' AS DATE) AND je.entry_date < CAST('2027-04-01' AS DATE) GROUP BY p.id, p.code, p.name",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT p.id AS parent_account_id, p.code AS parent_account_code, p.name AS parent_account_name, SUM(jed.debit) AS total_debit FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS c ON c.id = jed.account_id JOIN accounting_account AS p ON p.id = c.parent_id WHERE je.entry_date >= CAST('2027-01-01' AS DATE) GROUP BY p.id, p.code, p.name",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT p.id AS parent_account_id, p.code AS parent_account_code, p.name AS parent_account_name, SUM(jed.debit) AS total_debit FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS c ON c.id = jed.account_id JOIN accounting_account AS p ON p.id = c.parent_id WHERE je.entry_date < CAST('2027-04-01' AS DATE) GROUP BY p.id, p.code, p.name",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 5,
+    "sql": "SELECT p.id AS parent_account_id, p.code AS parent_account_code, p.name AS parent_account_name, AVG(jed.debit) AS total_debit FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS c ON c.id = jed.account_id JOIN accounting_account AS p ON p.id = c.parent_id WHERE je.entry_date >= CAST('2027-01-01' AS DATE) AND je.entry_date < CAST('2027-04-01' AS DATE) GROUP BY p.id, p.code, p.name",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0014": {
+  "distinguidos": 5,
+  "total": 5,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 2,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT aa.id AS account_id, aa.code, aa.name, COUNT(DISTINCT je.id) AS journal_entry_count FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS aa ON aa.id = jed.account_id WHERE je.entry_date > CAST('2027-04-01' AS DATE) AND je.entry_date < CAST('2027-07-01' AS DATE) GROUP BY aa.id, aa.code, aa.name ORDER BY journal_entry_count DESC, aa.id ASC LIMIT 2",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT aa.id AS account_id, aa.code, aa.name, COUNT(DISTINCT je.id) AS journal_entry_count FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS aa ON aa.id = jed.account_id WHERE je.entry_date >= CAST('2027-04-01' AS DATE) AND je.entry_date <= CAST('2027-07-01' AS DATE) GROUP BY aa.id, aa.code, aa.name ORDER BY journal_entry_count DESC, aa.id ASC LIMIT 2",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT aa.id AS account_id, aa.code, aa.name, COUNT(DISTINCT je.id) AS journal_entry_count FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS aa ON aa.id = jed.account_id WHERE je.entry_date >= CAST('2027-04-01' AS DATE) GROUP BY aa.id, aa.code, aa.name ORDER BY journal_entry_count DESC, aa.id ASC LIMIT 2",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT aa.id AS account_id, aa.code, aa.name, COUNT(DISTINCT je.id) AS journal_entry_count FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS aa ON aa.id = jed.account_id WHERE je.entry_date < CAST('2027-07-01' AS DATE) GROUP BY aa.id, aa.code, aa.name ORDER BY journal_entry_count DESC, aa.id ASC LIMIT 2",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT aa.id AS account_id, aa.code, aa.name, COUNT(DISTINCT je.id) AS journal_entry_count FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS aa ON aa.id = jed.account_id WHERE je.entry_date >= CAST('2027-04-01' AS DATE) AND je.entry_date < CAST('2027-07-01' AS DATE) GROUP BY aa.id, aa.code, aa.name ORDER BY journal_entry_count ASC NULLS FIRST, aa.id ASC LIMIT 2",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0015": {
+  "distinguidos": 5,
+  "total": 5,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 0,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT je.entry_date AS journal_entry_date, COUNT(je.id) AS journal_entry_count FROM journal_entry AS je WHERE je.book = 'Diario' AND je.entry_date >= CAST('2027-03-01' AS DATE) AND je.entry_date <= CAST('2027-03-08' AS DATE) GROUP BY je.entry_date ORDER BY journal_entry_date ASC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT je.entry_date AS journal_entry_date, COUNT(je.id) AS journal_entry_count FROM journal_entry AS je WHERE je.book = 'Diario' AND je.entry_date > CAST('2027-03-01' AS DATE) AND je.entry_date < CAST('2027-03-08' AS DATE) GROUP BY je.entry_date ORDER BY journal_entry_date ASC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT je.entry_date AS journal_entry_date, COUNT(je.id) AS journal_entry_count FROM journal_entry AS je WHERE je.book = 'Diario' AND je.entry_date >= CAST('2027-03-01' AS DATE) GROUP BY je.entry_date ORDER BY journal_entry_date ASC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT je.entry_date AS journal_entry_date, COUNT(je.id) AS journal_entry_count FROM journal_entry AS je WHERE je.entry_date < CAST('2027-03-08' AS DATE) GROUP BY je.entry_date ORDER BY journal_entry_date ASC",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT je.entry_date AS journal_entry_date, COUNT(je.id) AS journal_entry_count FROM journal_entry AS je WHERE je.book = 'Diario' AND je.entry_date >= CAST('2027-03-01' AS DATE) AND je.entry_date < CAST('2027-03-08' AS DATE) GROUP BY je.entry_date ORDER BY journal_entry_date DESC NULLS LAST",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0016": {
+  "distinguidos": 2,
+  "total": 2,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 2,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT aa.id AS account_id, aa.code, aa.name, AVG(jed.debit) AS total_debit, SUM(jed.credit) AS total_credit FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS aa ON aa.id = jed.account_id WHERE je.code = 'AS-27-0103' GROUP BY aa.id, aa.code, aa.name",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT aa.id AS account_id, aa.code, aa.name, SUM(jed.debit) AS total_debit, AVG(jed.credit) AS total_credit FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS aa ON aa.id = jed.account_id WHERE je.code = 'AS-27-0103' GROUP BY aa.id, aa.code, aa.name",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0017": {
+  "distinguidos": 8,
+  "total": 8,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 1,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "WITH ordered AS (SELECT SUM(oi.subtotal) AS dish_sales_amount FROM order_item AS oi JOIN sales_order AS so ON so.id = oi.order_id WHERE so.ordered_at > CAST('2027-05-01 00:00:00' AS TIMESTAMP) AND so.ordered_at < CAST('2027-06-01 00:00:00' AS TIMESTAMP)), invoiced AS (SELECT SUM(si.total_amount) AS invoiced_sales_total FROM sales_invoice AS si WHERE si.issued_at >= CAST('2027-05-01' AS DATE) AND si.issued_at < CAST('2027-06-01' AS DATE)) SELECT COALESCE(o.dish_sales_amount, 0) AS dish_sales_amount, COALESCE(i.invoiced_sales_total, 0) AS invoiced_sales_total FROM ordered AS o CROSS JOIN invoiced AS i",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "WITH ordered AS (SELECT SUM(oi.subtotal) AS dish_sales_amount FROM order_item AS oi JOIN sales_order AS so ON so.id = oi.order_id WHERE so.ordered_at >= CAST('2027-05-01 00:00:00' AS TIMESTAMP) AND so.ordered_at <= CAST('2027-06-01 00:00:00' AS TIMESTAMP)), invoiced AS (SELECT SUM(si.total_amount) AS invoiced_sales_total FROM sales_invoice AS si WHERE si.issued_at >= CAST('2027-05-01' AS DATE) AND si.issued_at < CAST('2027-06-01' AS DATE)) SELECT COALESCE(o.dish_sales_amount, 0) AS dish_sales_amount, COALESCE(i.invoiced_sales_total, 0) AS invoiced_sales_total FROM ordered AS o CROSS JOIN invoiced AS i",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "WITH ordered AS (SELECT SUM(oi.subtotal) AS dish_sales_amount FROM order_item AS oi JOIN sales_order AS so ON so.id = oi.order_id WHERE so.ordered_at >= CAST('2027-05-01 00:00:00' AS TIMESTAMP) AND so.ordered_at < CAST('2027-06-01 00:00:00' AS TIMESTAMP)), invoiced AS (SELECT SUM(si.total_amount) AS invoiced_sales_total FROM sales_invoice AS si WHERE si.issued_at > CAST('2027-05-01' AS DATE) AND si.issued_at < CAST('2027-06-01' AS DATE)) SELECT COALESCE(o.dish_sales_amount, 0) AS dish_sales_amount, COALESCE(i.invoiced_sales_total, 0) AS invoiced_sales_total FROM ordered AS o CROSS JOIN invoiced AS i",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "WITH ordered AS (SELECT SUM(oi.subtotal) AS dish_sales_amount FROM order_item AS oi JOIN sales_order AS so ON so.id = oi.order_id WHERE so.ordered_at >= CAST('2027-05-01 00:00:00' AS TIMESTAMP) AND so.ordered_at < CAST('2027-06-01 00:00:00' AS TIMESTAMP)), invoiced AS (SELECT SUM(si.total_amount) AS invoiced_sales_total FROM sales_invoice AS si WHERE si.issued_at >= CAST('2027-05-01' AS DATE) AND si.issued_at <= CAST('2027-06-01' AS DATE)) SELECT COALESCE(o.dish_sales_amount, 0) AS dish_sales_amount, COALESCE(i.invoiced_sales_total, 0) AS invoiced_sales_total FROM ordered AS o CROSS JOIN invoiced AS i",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "WITH ordered AS (SELECT SUM(oi.subtotal) AS dish_sales_amount FROM order_item AS oi JOIN sales_order AS so ON so.id = oi.order_id WHERE so.ordered_at >= CAST('2027-05-01 00:00:00' AS TIMESTAMP) AND so.ordered_at < CAST('2027-06-01 00:00:00' AS TIMESTAMP)), invoiced AS (SELECT SUM(si.total_amount) AS invoiced_sales_total FROM sales_invoice AS si WHERE si.issued_at >= CAST('2027-05-01' AS DATE) AND si.issued_at < CAST('2027-06-01' AS DATE)) SELECT o.dish_sales_amount AS dish_sales_amount, COALESCE(i.invoiced_sales_total, 0) AS invoiced_sales_total FROM ordered AS o CROSS JOIN invoiced AS i",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   },
+   {
+    "mutante": 5,
+    "sql": "WITH ordered AS (SELECT SUM(oi.subtotal) AS dish_sales_amount FROM order_item AS oi JOIN sales_order AS so ON so.id = oi.order_id WHERE so.ordered_at >= CAST('2027-05-01 00:00:00' AS TIMESTAMP) AND so.ordered_at < CAST('2027-06-01 00:00:00' AS TIMESTAMP)), invoiced AS (SELECT SUM(si.total_amount) AS invoiced_sales_total FROM sales_invoice AS si WHERE si.issued_at >= CAST('2027-05-01' AS DATE) AND si.issued_at < CAST('2027-06-01' AS DATE)) SELECT COALESCE(o.dish_sales_amount, 0) AS dish_sales_amount, i.invoiced_sales_total AS invoiced_sales_total FROM ordered AS o CROSS JOIN invoiced AS i",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 6,
+    "sql": "WITH ordered AS (SELECT AVG(oi.subtotal) AS dish_sales_amount FROM order_item AS oi JOIN sales_order AS so ON so.id = oi.order_id WHERE so.ordered_at >= CAST('2027-05-01 00:00:00' AS TIMESTAMP) AND so.ordered_at < CAST('2027-06-01 00:00:00' AS TIMESTAMP)), invoiced AS (SELECT SUM(si.total_amount) AS invoiced_sales_total FROM sales_invoice AS si WHERE si.issued_at >= CAST('2027-05-01' AS DATE) AND si.issued_at < CAST('2027-06-01' AS DATE)) SELECT COALESCE(o.dish_sales_amount, 0) AS dish_sales_amount, COALESCE(i.invoiced_sales_total, 0) AS invoiced_sales_total FROM ordered AS o CROSS JOIN invoiced AS i",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 7,
+    "sql": "WITH ordered AS (SELECT SUM(oi.subtotal) AS dish_sales_amount FROM order_item AS oi JOIN sales_order AS so ON so.id = oi.order_id WHERE so.ordered_at >= CAST('2027-05-01 00:00:00' AS TIMESTAMP) AND so.ordered_at < CAST('2027-06-01 00:00:00' AS TIMESTAMP)), invoiced AS (SELECT AVG(si.total_amount) AS invoiced_sales_total FROM sales_invoice AS si WHERE si.issued_at >= CAST('2027-05-01' AS DATE) AND si.issued_at < CAST('2027-06-01' AS DATE)) SELECT COALESCE(o.dish_sales_amount, 0) AS dish_sales_amount, COALESCE(i.invoiced_sales_total, 0) AS invoiced_sales_total FROM ordered AS o CROSS JOIN invoiced AS i",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0018": {
+  "distinguidos": 5,
+  "total": 5,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 1,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT s.id AS supplier_id, s.business_name, s.ruc, COUNT(pi.id) AS purchase_invoice_count, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at > CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) AND NOT EXISTS(SELECT 1 FROM journal_entry AS je WHERE je.purchase_invoice_id = pi.id) GROUP BY s.id, s.business_name, s.ruc",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT s.id AS supplier_id, s.business_name, s.ruc, COUNT(pi.id) AS purchase_invoice_count, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at <= CAST('2027-04-01' AS DATE) AND NOT EXISTS(SELECT 1 FROM journal_entry AS je WHERE je.purchase_invoice_id = pi.id) GROUP BY s.id, s.business_name, s.ruc",
+    "distinguido_generico": false,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT s.id AS supplier_id, s.business_name, s.ruc, COUNT(pi.id) AS purchase_invoice_count, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY s.id, s.business_name, s.ruc",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT s.id AS supplier_id, s.business_name, s.ruc, COUNT(pi.id) AS purchase_invoice_count, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE NOT EXISTS(SELECT 1 FROM journal_entry AS je WHERE je.purchase_invoice_id = pi.id) GROUP BY s.id, s.business_name, s.ruc",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT s.id AS supplier_id, s.business_name, s.ruc, COUNT(pi.id) AS purchase_invoice_count, AVG(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi JOIN supplier AS s ON s.id = pi.supplier_id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) AND NOT EXISTS(SELECT 1 FROM journal_entry AS je WHERE je.purchase_invoice_id = pi.id) GROUP BY s.id, s.business_name, s.ruc",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0019": {
+  "distinguidos": 5,
+  "total": 5,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 0,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.voucher_type, COUNT(je.id) AS journal_entry_count FROM purchase_invoice AS pi JOIN journal_entry AS je ON je.purchase_invoice_id = pi.id WHERE pi.issued_at > CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY pi.id, pi.series, pi.number, pi.voucher_type",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.voucher_type, COUNT(je.id) AS journal_entry_count FROM purchase_invoice AS pi JOIN journal_entry AS je ON je.purchase_invoice_id = pi.id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at <= CAST('2027-04-01' AS DATE) GROUP BY pi.id, pi.series, pi.number, pi.voucher_type",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.voucher_type, COUNT(je.id) AS journal_entry_count FROM purchase_invoice AS pi LEFT JOIN journal_entry AS je ON je.purchase_invoice_id = pi.id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) AND pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY pi.id, pi.series, pi.number, pi.voucher_type",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.voucher_type, COUNT(je.id) AS journal_entry_count FROM purchase_invoice AS pi JOIN journal_entry AS je ON je.purchase_invoice_id = pi.id WHERE pi.issued_at >= CAST('2027-01-01' AS DATE) GROUP BY pi.id, pi.series, pi.number, pi.voucher_type",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 4,
+    "sql": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.voucher_type, COUNT(je.id) AS journal_entry_count FROM purchase_invoice AS pi JOIN journal_entry AS je ON je.purchase_invoice_id = pi.id WHERE pi.issued_at < CAST('2027-04-01' AS DATE) GROUP BY pi.id, pi.series, pi.number, pi.voucher_type",
+    "distinguido_generico": true,
+    "distinguido_fixture": false,
+    "distinguido": true
+   }
+  ]
+ },
+ "BDEV2-0020": {
+  "distinguidos": 4,
+  "total": 4,
+  "tasa": 1.0,
+  "equivalentes_por_restriccion_omitidos": 1,
+  "mutantes": [
+   {
+    "mutante": 0,
+    "sql": "SELECT si.id AS sales_invoice_id, si.series, si.number, si.voucher_type, c.id AS customer_id, c.first_name, c.last_name, c.document_number, si.total_amount AS invoiced_sales_total FROM sales_invoice AS si JOIN customer AS c ON c.id = si.customer_id WHERE si.issued_at > CAST('2027-02-01' AS DATE) AND si.issued_at < CAST('2027-03-01' AS DATE) AND EXISTS(SELECT 1 FROM journal_entry AS je WHERE je.sales_invoice_id = si.id)",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 1,
+    "sql": "SELECT si.id AS sales_invoice_id, si.series, si.number, si.voucher_type, c.id AS customer_id, c.first_name, c.last_name, c.document_number, si.total_amount AS invoiced_sales_total FROM sales_invoice AS si JOIN customer AS c ON c.id = si.customer_id WHERE si.issued_at >= CAST('2027-02-01' AS DATE) AND si.issued_at <= CAST('2027-03-01' AS DATE) AND EXISTS(SELECT 1 FROM journal_entry AS je WHERE je.sales_invoice_id = si.id)",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 2,
+    "sql": "SELECT si.id AS sales_invoice_id, si.series, si.number, si.voucher_type, c.id AS customer_id, c.first_name, c.last_name, c.document_number, si.total_amount AS invoiced_sales_total FROM sales_invoice AS si JOIN customer AS c ON c.id = si.customer_id WHERE si.issued_at >= CAST('2027-02-01' AS DATE) AND si.issued_at < CAST('2027-03-01' AS DATE)",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   },
+   {
+    "mutante": 3,
+    "sql": "SELECT si.id AS sales_invoice_id, si.series, si.number, si.voucher_type, c.id AS customer_id, c.first_name, c.last_name, c.document_number, si.total_amount AS invoiced_sales_total FROM sales_invoice AS si JOIN customer AS c ON c.id = si.customer_id WHERE EXISTS(SELECT 1 FROM journal_entry AS je WHERE je.sales_invoice_id = si.id)",
+    "distinguido_generico": true,
+    "distinguido_fixture": true,
+    "distinguido": true
+   }
+  ]
+ }
+}

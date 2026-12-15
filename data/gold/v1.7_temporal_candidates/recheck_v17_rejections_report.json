@@ -1,0 +1,15 @@
+{
+  "source_hashes": {
+    "candidates.jsonl": "2f6c6468f2977c0ef8196cd087a00ff1a67a3fd65902609af8dd47ec423af7cc",
+    "executable_candidates.jsonl": "dd1d66ea9d398f94f3c1c2b68b6f4cc844b24a80f5c0eeeb1c8c9e77fdf0be55",
+    "postgres_rejections.jsonl": "e002878892d7149c777d978bd92be65eddcf4ee7b02f0c7520400cd60b29351b"
+  },
+  "original_accepted": 533,
+  "rechecked": 769,
+  "new_executable": 769,
+  "remaining_errors": 0,
+  "total_executable": 1302,
+  "status": "EXECUTION CHECK ONLY; semantic correctness NOT established",
+  "validation_test_used": false,
+  "database_rows_exported": false
+}

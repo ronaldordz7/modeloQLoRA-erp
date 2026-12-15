@@ -1,0 +1,37 @@
+{
+  "version": "v2.0_phase3_clasificacion",
+  "no_es_dataset_de_entrenamiento": true,
+  "equivalencia": "audits/v2.0_phase3/equivalence_results_20261107T151935Z.json",
+  "equivalencia_sha256": "80f66444c2f043315cde78768b8ff76e66f7f24b65852cdda18c697eddc3ab27",
+  "entradas_sha256": {
+    "data/raw/xiyansql_v1.6.3/splits/train_100.jsonl": "5481ea1bb5d20d0db8fc00c6618a96549b28bd19c15b66df31244843a32000c1",
+    "data/processed/v2.0_safe_base_400/train_xiyansql.jsonl": "ebd2219b5bea82b434f341a2f3bc8091d5376eb83d5e97a5e85ac7cce28e4f56",
+    "data/candidates/v2.0_contract_fixes/contract_candidates_0051_0057.jsonl": "7aafcc5e66a0095d85442ae027ecb84519d6cbc164348af039a4aba77d4e97a3",
+    "data/candidates/v2.0_contract_fixes/comparison_drafts_7.jsonl": "2526b22e51df575c91e8f4b9ba1a5917405e16c316487db2fd2b952ed204f194"
+  },
+  "grupos": {
+    "1_VERIFICADO_SIN_CAMBIOS": 129,
+    "3_PENDIENTE_DECISION_O_PRUEBA": 211,
+    "2_TRANSFORMACION_APROBADA_EQUIVALENTE": 52,
+    "4_EXCLUIDO_TEMPORAL": 8
+  },
+  "por_origen": {
+    "gold|1_VERIFICADO_SIN_CAMBIOS": 24,
+    "gold|2_TRANSFORMACION_APROBADA_EQUIVALENTE": 16,
+    "gold|3_PENDIENTE_DECISION_O_PRUEBA": 58,
+    "gold|4_EXCLUIDO_TEMPORAL": 2,
+    "saldo|1_VERIFICADO_SIN_CAMBIOS": 20,
+    "saldo|3_PENDIENTE_DECISION_O_PRUEBA": 4,
+    "variante|1_VERIFICADO_SIN_CAMBIOS": 85,
+    "variante|2_TRANSFORMACION_APROBADA_EQUIVALENTE": 36,
+    "variante|3_PENDIENTE_DECISION_O_PRUEBA": 149,
+    "variante|4_EXCLUIDO_TEMPORAL": 6
+  },
+  "salidas_sha256": {
+    "data/candidates/v2.0_phase3/group_1_VERIFICADO_SIN_CAMBIOS.jsonl": "17d3af1369291da07bdc6eb28dab00bb7589bf2c986b7f84d920e082c493be2c",
+    "data/candidates/v2.0_phase3/group_2_TRANSFORMACION_APROBADA_EQUIVALENTE.jsonl": "3d31b4a1e5fdfe602263ebdb3401c1e5e6bd21c0d884ba342830aad29773c366",
+    "data/candidates/v2.0_phase3/group_3_PENDIENTE_DECISION_O_PRUEBA.jsonl": "41a3b9c154692733849edf768a8b18ecdf47df5981d26a70b19d12d17ae0ff96",
+    "data/candidates/v2.0_phase3/group_4_EXCLUIDO_TEMPORAL.jsonl": "9374a11678456104a6897c4eb0e2a3c009ebf16cc1aa43eb013ebcd5137a5994",
+    "audits/v2.0_phase3/classification_400.csv": "f8f59f90ab47810ed102c614bcfb5b328f859f524fec19c9dfea54d4b8c5b1e2"
+  }
+}

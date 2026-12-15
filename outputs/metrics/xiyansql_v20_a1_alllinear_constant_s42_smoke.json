@@ -1,0 +1,36 @@
+{
+  "experiment_id": "xiyansql_v20_a1_alllinear_constant_s42",
+  "config_path": "configs/qlora_v20_A1_alllinear_constant.yaml",
+  "mode": "smoke",
+  "seed": 42,
+  "optimizer_steps": 2,
+  "warmup_steps": 0,
+  "scheduler": "constant",
+  "max_grad_norm": null,
+  "train_loss_mean": 0.49199704080820084,
+  "grad_norm_max": null,
+  "clipped_steps": 0,
+  "peak_vram_gib": 9.281691551208496,
+  "peak_vram_reserved_gib": 9.77734375,
+  "max_input_tokens": 818,
+  "dedicated_total_gib": 7.95953369140625,
+  "desborde_memoria_compartida": true,
+  "nvidia_smi_peak_used_mib": 7847,
+  "nvidia_smi_total_mib": 8151,
+  "segundos_por_paso": [
+    49.17131654200057,
+    47.678349602996605
+  ],
+  "segundos_total_pasos": 96.84966614499717,
+  "logits_solo_etiquetados": false,
+  "pytorch_cuda_alloc_conf": null,
+  "seleccion_smoke": "smoke_selection_v1",
+  "versiones": {
+    "torch": "2.13.0+cu132",
+    "transformers": "5.17.0",
+    "peft": "0.21.0",
+    "bitsandbytes": "0.50.2",
+    "driver": "610.74, NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "seleccion": "dev_v2 certificado (EX, EM, P/R/F1); NO usar la validaci\u00f3n hist\u00f3rica"
+}

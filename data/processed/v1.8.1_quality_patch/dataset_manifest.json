@@ -1,0 +1,25 @@
+{
+  "version": "v1.8.1_quality_patch",
+  "status": "CANDIDATO_NO_CERTIFICADO_SEMANTICAMENTE_NO_ENTRENAR_SIN_REVISION",
+  "input_candidate_sha256": "7205cc0217ca632830d008f1a682916b8aa0c2ba15e59af77ee85af460a5cdb8",
+  "output_sha256": "68141fe2ad2e2d2b34a2e8bb24d1ede4714b59ff08f5ddf666fe2590e59c7557",
+  "selected_total": 400,
+  "base_gold_original": 100,
+  "temporal_variants_retained": 240,
+  "structural_candidates_selected": {
+    "having": 20,
+    "bounded": 20,
+    "reverse": 20
+  },
+  "cte_sql_examples": 43,
+  "cte_distinct_parent_gold_ids": 13,
+  "deterministic_ordering_fixes": 15,
+  "fix_type": "Agrega desempate por clave primaria/clave de grupo en 15 consultas con LIMIT 3",
+  "validation_source": "data/processed/v1.6.3_json_v1.0/validation_xiyansql.jsonl",
+  "validation_used_for_curation": false,
+  "heldout_test_used": false,
+  "postgresql_revalidation": "NOT_RUN",
+  "semantic_business_certification": "NOT_DONE",
+  "evaluation": "No inferencia, no EM ni EX nueva; test congelado no utilizado",
+  "legacy_dataset_sha256": "7205cc0217ca632830d008f1a682916b8aa0c2ba15e59af77ee85af460a5cdb8"
+}

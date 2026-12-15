@@ -1,0 +1,369 @@
+{
+  "casos": [
+    {
+      "id": "BDEV2-0001",
+      "errores": [
+        "S5: filas solo en 0 escenario(s)",
+        "S6: mutantes distinguidos 1/7"
+      ],
+      "tags": [
+        "COMERCIAL",
+        "FINANCIERO",
+        "GROUP_BY",
+        "HAVING",
+        "JOIN",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "1/7"
+    },
+    {
+      "id": "BDEV2-0002",
+      "errores": [
+        "S6: mutantes distinguidos 3/5"
+      ],
+      "tags": [
+        "FINANCIERO",
+        "GROUP_BY",
+        "JOIN",
+        "ORDER_LIMIT",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "3/5"
+    },
+    {
+      "id": "BDEV2-0003",
+      "errores": [],
+      "tags": [
+        "FINANCIERO",
+        "GROUP_BY",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "4/5"
+    },
+    {
+      "id": "BDEV2-0004",
+      "errores": [],
+      "tags": [
+        "COMERCIAL",
+        "GROUP_BY",
+        "JOIN",
+        "PROYECCION"
+      ],
+      "mutantes": "2/2"
+    },
+    {
+      "id": "BDEV2-0005",
+      "errores": [],
+      "tags": [
+        "ANTI_JOIN",
+        "COMERCIAL",
+        "FINANCIERO",
+        "JOIN",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "4/4"
+    },
+    {
+      "id": "BDEV2-0006",
+      "errores": [],
+      "tags": [
+        "COMERCIAL",
+        "CROSS_SOURCE",
+        "CTE_MULTIETAPA",
+        "FINANCIERO",
+        "GROUP_BY",
+        "JOIN",
+        "NULL_COND",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "7/8"
+    },
+    {
+      "id": "BDEV2-0007",
+      "errores": [],
+      "tags": [
+        "COMERCIAL",
+        "GROUP_BY",
+        "JOIN",
+        "NULL_COND",
+        "PROYECCION"
+      ],
+      "mutantes": "1/1"
+    },
+    {
+      "id": "BDEV2-0008",
+      "errores": [
+        "S6: mutantes distinguidos 3/5"
+      ],
+      "tags": [
+        "COMERCIAL",
+        "GROUP_BY",
+        "JOIN",
+        "ORDER_LIMIT",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "3/5"
+    },
+    {
+      "id": "BDEV2-0009",
+      "errores": [
+        "S5: filas solo en 0 escenario(s)",
+        "S6: mutantes distinguidos 2/5"
+      ],
+      "tags": [
+        "GROUP_BY",
+        "HAVING",
+        "JOIN",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "2/5"
+    },
+    {
+      "id": "BDEV2-0010",
+      "errores": [],
+      "tags": [
+        "PROYECCION"
+      ],
+      "mutantes": "1/1"
+    },
+    {
+      "id": "BDEV2-0011",
+      "errores": [],
+      "tags": [
+        "CROSS_SOURCE",
+        "PROYECCION"
+      ],
+      "mutantes": "4/5"
+    },
+    {
+      "id": "BDEV2-0012",
+      "errores": [
+        "S6: mutantes distinguidos 3/4"
+      ],
+      "tags": [
+        "GROUP_BY",
+        "JOIN",
+        "NULL_COND",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "3/4"
+    },
+    {
+      "id": "BDEV2-0013",
+      "errores": [],
+      "tags": [
+        "FINANCIERO",
+        "GROUP_BY",
+        "JOIN",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "6/6"
+    },
+    {
+      "id": "BDEV2-0014",
+      "errores": [
+        "S6: mutantes distinguidos 3/5"
+      ],
+      "tags": [
+        "FINANCIERO",
+        "GROUP_BY",
+        "JOIN",
+        "ORDER_LIMIT",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "3/5"
+    },
+    {
+      "id": "BDEV2-0015",
+      "errores": [],
+      "tags": [
+        "FINANCIERO",
+        "GROUP_BY",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "4/5"
+    },
+    {
+      "id": "BDEV2-0016",
+      "errores": [],
+      "tags": [
+        "FINANCIERO",
+        "GROUP_BY",
+        "JOIN",
+        "PROYECCION"
+      ],
+      "mutantes": "2/2"
+    },
+    {
+      "id": "BDEV2-0017",
+      "errores": [
+        "S6: mutantes distinguidos 5/8"
+      ],
+      "tags": [
+        "COMERCIAL",
+        "CROSS_SOURCE",
+        "CTE_MULTIETAPA",
+        "JOIN",
+        "NULL_COND",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "5/8"
+    },
+    {
+      "id": "BDEV2-0018",
+      "errores": [],
+      "tags": [
+        "ANTI_JOIN",
+        "COMERCIAL",
+        "CROSS_SOURCE",
+        "FINANCIERO",
+        "GROUP_BY",
+        "JOIN",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "4/5"
+    },
+    {
+      "id": "BDEV2-0019",
+      "errores": [],
+      "tags": [
+        "COMERCIAL",
+        "CROSS_SOURCE",
+        "FINANCIERO",
+        "GROUP_BY",
+        "JOIN",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "5/5"
+    },
+    {
+      "id": "BDEV2-0020",
+      "errores": [],
+      "tags": [
+        "COMERCIAL",
+        "CROSS_SOURCE",
+        "FINANCIERO",
+        "JOIN",
+        "PROYECCION",
+        "TEMPORAL"
+      ],
+      "mutantes": "4/4"
+    }
+  ],
+  "aceptados": 13,
+  "politica": "phase4",
+  "cuotas": {
+    "tamano": 20,
+    "objetivo": 20,
+    "dominio": {
+      "sales": [
+        4,
+        4
+      ],
+      "purchases": [
+        4,
+        4
+      ],
+      "inventory": [
+        4,
+        4
+      ],
+      "accounting": [
+        4,
+        4
+      ],
+      "cross_domain": [
+        4,
+        4
+      ]
+    },
+    "intent": {
+      "aggregate": [
+        5,
+        5
+      ],
+      "list": [
+        5,
+        5
+      ],
+      "ranking": [
+        3,
+        3
+      ],
+      "comparison": [
+        3,
+        3
+      ],
+      "timeseries": [
+        2,
+        2
+      ],
+      "detail": [
+        2,
+        2
+      ]
+    },
+    "estructura": {
+      "JOIN": [
+        16,
+        8
+      ],
+      "ANTI_JOIN": [
+        2,
+        2
+      ],
+      "CTE_MULTIETAPA": [
+        2,
+        2
+      ],
+      "GROUP_BY": [
+        15,
+        8
+      ],
+      "HAVING": [
+        2,
+        2
+      ],
+      "CROSS_SOURCE": [
+        6,
+        3
+      ],
+      "NULL_COND": [
+        4,
+        2
+      ],
+      "ORDER_LIMIT": [
+        3,
+        3
+      ],
+      "TEMPORAL": [
+        15,
+        7
+      ],
+      "FINANCIERO": [
+        12,
+        7
+      ],
+      "COMERCIAL": [
+        10,
+        7
+      ]
+    },
+    "familias_repetidas": [],
+    "cumple_cuotas": true
+  }
+}

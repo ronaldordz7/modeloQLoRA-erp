@@ -1,0 +1,25 @@
+{
+  "experiment": "xiyansql_v183_saldo_contract",
+  "source": "v1.7 (400 registros originales de entrenamiento; ninguna variante v1.8.1 no certificada incorporada)",
+  "source_user_code": "xiyansql-contrato-saldo.zip: plan_to_request.py, result_adapter.py, generator.py, evidence.py, mschema.py",
+  "train_total": 424,
+  "train_prior": 400,
+  "train_new_contract_examples": 24,
+  "train_new_distinct_structural_families": 1,
+  "codes": "1011 presente en entrenamiento; 101/201/401 son filtros numéricos sintéticos, no cuentas confirmadas del ERP",
+  "dates": "6 ventanas mensuales de 2026, enero-junio",
+  "sql_gold_status": "24 respuestas de referencia construidas a partir de reglas del backend; verificación offline sintética, no certificación con PostgreSQL real",
+  "prompt_schema_exactness": "M-Schema reconstruido a partir de TRAINED_COLUMNS, mschema.py y ejemplos históricos; sin metadata/allowlist desplegada no se ha comparado byte a byte con el prompt real",
+  "p4_policy": "El SQL de entrenamiento omite je.status intencionalmente; el generador aplica P-4 después de generar. No evaluar ejecución sin aplicar política o separar el alcance.",
+  "excluded": "Las 60 variantes estructurales de v1.8.1 no se incorporaron; revisión de negocio pendiente",
+  "validation": "data/processed/v1.6.3_json_v1.0/validation_xiyansql.jsonl — 7 casos históricos, no copiados ni usados para creación de 24",
+  "test": "no inspeccionado, no incluido",
+  "limitations": [
+    "24 permutaciones de una sola estructura; corrigen composición OOD pero no añaden 24 familias independientes",
+    "La configuración de entrenamiento es candidata, no prueba de mejora",
+    "PG real no ejecutado",
+    "El objetivo para saldo_cuenta no es CTE: el adaptador la rechaza"
+  ],
+  "sha256_training": "7dfa47d9d23bbccce676b08f0c389acced1d9808d29b067e38d0d1c74c1899d1",
+  "sha256_original400": "081394f7ff24b07e7ddc445ebf900f6daaba265bd94d237467ef3bf9a3cb19c9"
+}

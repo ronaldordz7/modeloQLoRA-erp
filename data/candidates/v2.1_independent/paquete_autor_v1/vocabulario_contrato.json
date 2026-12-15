@@ -1,0 +1,214 @@
+{
+ "aviso": "Vocabulario conocido por el sistema. Puede usar otros nombres si los define en evidence.",
+ "claves_solicitud": [
+  "comparison",
+  "conditions",
+  "dimensions",
+  "domain",
+  "filters",
+  "group_by",
+  "intent",
+  "limit",
+  "metrics",
+  "order_by",
+  "subject",
+  "time"
+ ],
+ "intents": [
+  "aggregate",
+  "comparison",
+  "detail",
+  "list",
+  "ranking",
+  "timeseries"
+ ],
+ "dominios": [
+  "accounting",
+  "cross_domain",
+  "inventory",
+  "purchases",
+  "sales"
+ ],
+ "dimensiones": [
+  "account_type",
+  "accounting_account",
+  "accounting_status",
+  "book",
+  "child_account",
+  "customer",
+  "dish",
+  "journal_entry",
+  "journal_entry_date",
+  "movement_type",
+  "order_type",
+  "parent_account",
+  "payment_day",
+  "payment_type",
+  "purchase_invoice",
+  "sales_invoice",
+  "sales_order",
+  "source_type",
+  "supplier",
+  "supply",
+  "supply_type",
+  "voucher_type"
+ ],
+ "metricas": {
+  "average_cost": "definición: descríbala en evidence",
+  "average_historical_unit_price": "The price of an ordered line is order_item.unit_price, averaged over lines; the line takes sales_order.ordered_at of its order.",
+  "average_movement_unit_cost": "The unit cost of a movement is inventory_movement.unit_cost; movements without a recorded cost do not take part in the average.",
+  "average_purchase_unit_price": "The agreed price of a purchase order line is purchase_order_item.unit_price, averaged over lines.",
+  "cost_difference": "definición: descríbala en evidence",
+  "current_stock": "definición: descríbala en evidence",
+  "dish_sales_amount": "The amount of an ordered line is order_item.subtotal; the line takes sales_order.ordered_at of its order.",
+  "dish_units_sold": "Units of an ordered line are order_item.quantity; the line takes sales_order.ordered_at of its order.",
+  "inventory_movement_count": "Each stock movement is one row of inventory_movement, dated by inventory_movement.moved_at.",
+  "inventory_movement_quantity": "definición: descríbala en evidence",
+  "invoiced_sales_total": "Invoiced sales are sales_invoice.total_amount, dated by sales_invoice.issued_at.",
+  "item_line_count": "Each ordered line is one row of order_item; the line takes sales_order.ordered_at of its order.",
+  "item_quantity": "definición: descríbala en evidence",
+  "journal_entry_count": "Each accounting entry is one row of journal_entry, dated by journal_entry.entry_date; an entry with several lines is one entry.",
+  "last_cost": "definición: descríbala en evidence",
+  "minimum_stock": "definición: descríbala en evidence",
+  "order_items_subtotal": "definición: descríbala en evidence",
+  "ordered_quantity": "Requested quantities are purchase_order_item.quantity_ordered.",
+  "payment_difference": "definición: descríbala en evidence",
+  "purchase_invoice_count": "Each purchase invoice is one row of purchase_invoice, dated by purchase_invoice.issued_at.",
+  "purchase_invoiced_total": "Invoiced purchases are purchase_invoice.total_amount, dated by purchase_invoice.issued_at.",
+  "purchase_invoices_without_accounting_count": "definición: descríbala en evidence",
+  "purchase_linked_entry_count": "definición: descríbala en evidence",
+  "purchase_payment_count": "Each supplier payment is one row of purchase_payment, dated by purchase_payment.paid_at.",
+  "purchase_payment_difference": "definición: descríbala en evidence",
+  "purchase_payments_total": "Money paid to suppliers is purchase_payment.amount, dated by purchase_payment.paid_at.",
+  "quantity_difference": "definición: descríbala en evidence",
+  "received_quantity": "Received quantities are purchase_order_item.quantity_received; a NULL received quantity is not zero.",
+  "sales_invoice_count": "Each sales invoice is one row of sales_invoice, dated by sales_invoice.issued_at.",
+  "sales_invoices_without_accounting_count": "definición: descríbala en evidence",
+  "sales_linked_entry_count": "definición: descríbala en evidence",
+  "sales_order_count": "Each sales order is one row of sales_order, dated by sales_order.ordered_at.",
+  "sales_payment_count": "Each customer payment is one row of sales_payment, dated by sales_payment.paid_at.",
+  "sales_payments_total": "Money received from customers is sales_payment.amount, dated by sales_payment.paid_at.",
+  "stock_gap": "definición: descríbala en evidence",
+  "supply_count": "definición: descríbala en evidence",
+  "total_credit": "Credit amounts are journal_entry_detail.credit; a line takes journal_entry.entry_date of its entry.",
+  "total_debit": "Debit amounts are journal_entry_detail.debit; a line takes journal_entry.entry_date of its entry."
+ },
+ "conceptos_fecha": [
+  "date",
+  "inventory_movement_date",
+  "journal_entry_date",
+  "purchase_invoice_date",
+  "purchase_payment_date",
+  "sales_invoice_date",
+  "sales_order_date",
+  "sales_payment_date"
+ ],
+ "campos_filtro": [
+  "account_code",
+  "average_historical_unit_price",
+  "average_movement_unit_cost",
+  "average_purchase_unit_price",
+  "credit",
+  "current_stock",
+  "debit",
+  "dish_sales_amount",
+  "dish_units_sold",
+  "inventory_movement_count",
+  "invoiced_sales_total",
+  "item_line_count",
+  "journal_entry_code",
+  "journal_entry_count",
+  "ordered_quantity",
+  "purchase_invoice_count",
+  "purchase_invoiced_total",
+  "purchase_payment_count",
+  "purchase_payments_total",
+  "sales_invoice_count",
+  "sales_payment_count",
+  "sales_payments_total",
+  "supplier_ruc",
+  "supply_name",
+  "supply_type",
+  "total_amount",
+  "total_credit"
+ ],
+ "operadores_filtro": [
+  "contains",
+  "eq",
+  "gt",
+  "gte",
+  "lt",
+  "lte"
+ ],
+ "condiciones": {
+  "adjustment_movement": {
+   "inventory_movement": "Seleccionar movimientos donde inventory_movement.movement_type = 'Adjustment'. Conservar quantity exactamente como está almacenada; no deducir sentido o signo."
+  },
+  "has_accounting_entry": {
+   "purchase_invoice": "Existe al menos un journal_entry relacionado mediante journal_entry.purchase_invoice_id = purchase_invoice.id. La multiplicidad de asientos se trata conforme a la proyección solicitada.",
+   "sales_invoice": "Existe al menos un journal_entry relacionado mediante journal_entry.sales_invoice_id = sales_invoice.id. La multiplicidad de asientos se trata conforme a la proyección solicitada."
+  },
+  "invoice_and_its_payment_both_in_requested_period": {
+   "customer_billing_payments": "Incluir facturas de venta con sales_invoice.issued_at en [start,end_exclusive); sumar solo sus sales_payment con paid_at en el mismo intervalo. Agregar pagos primero por sales_invoice_id; las facturas sin pago aportan cero al agregado de pagos.",
+   "supplier_billing_payments": "Incluir facturas de compra con purchase_invoice.issued_at en [start,end_exclusive); sumar solo sus purchase_payment con paid_at en el mismo intervalo. Agregar pagos primero por purchase_invoice_id; las facturas sin pago aportan cero al agregado de pagos."
+  },
+  "low_stock": {
+   "supply": "supply.current_stock <= supply.minimum_stock."
+  },
+  "no_accounting_entry": {
+   "purchase_invoice_accounting": "No existe journal_entry relacionado mediante journal_entry.purchase_invoice_id = purchase_invoice.id.",
+   "sales_invoice_accounting": "No existe journal_entry relacionado mediante journal_entry.sales_invoice_id = sales_invoice.id."
+  },
+  "no_journal_detail_rows": {
+   "accounting_account": "No existe journal_entry_detail relacionado mediante journal_entry_detail.account_id = accounting_account.id."
+  },
+  "no_payment_rows": {
+   "purchase_invoice": "No existe purchase_payment relacionado mediante purchase_payment.purchase_invoice_id = purchase_invoice.id.",
+   "sales_invoice": "No existe sales_payment relacionado mediante sales_payment.sales_invoice_id = sales_invoice.id."
+  },
+  "out_of_stock": {
+   "supply": "supply.current_stock <= 0."
+  },
+  "payment_difference_nonzero": {
+   "purchase_invoice": "purchase_invoice.total_amount - COALESCE(SUM(purchase_payment.amount para la misma factura),0) <> 0. Mantener facturas sin filas de pago.",
+   "sales_invoice": "sales_invoice.total_amount - COALESCE(SUM(sales_payment.amount para la misma factura),0) <> 0. Mantener facturas sin filas de pago."
+  },
+  "positive_low_stock": {
+   "supply": "supply.current_stock > 0 AND supply.current_stock <= supply.minimum_stock."
+  },
+  "purchase_movement": {
+   "inventory_movement": "inventory_movement.movement_type = 'Purchase'. Conservar quantity exactamente como está almacenada; no deducir sentido o signo."
+  },
+  "quantity_received_not_recorded": {
+   "purchase_order_item": "purchase_order_item.quantity_received IS NULL. El valor nulo significa que no hay cantidad recibida registrada; no equivale a cantidad cero."
+  },
+  "quantity_received_recorded": {
+   "purchase_order_item": "purchase_order_item.quantity_received IS NOT NULL. No convertir valores nulos en cero; operar solo con cantidades expresamente registradas cuando la condición se solicita."
+  },
+  "unit_cost_recorded": {
+   "inventory_movement": "inventory_movement.unit_cost IS NOT NULL. Calcular el promedio únicamente sobre costos unitarios registrados."
+  }
+ },
+ "formato": {
+  "time": {
+   "concept": "<concepto>",
+   "start": "AAAA-MM-DD",
+   "end_exclusive": "AAAA-MM-DD",
+   "grain": "null | day | month"
+  },
+  "filters": [
+   {
+    "field": "<campo>",
+    "operator": "<op>",
+    "value": "<valor>"
+   }
+  ],
+  "order_by": [
+   {
+    "field": "<columna de salida>",
+    "direction": "asc | desc"
+   }
+  ],
+  "comparison": "null o un objeto que describa los dos periodos/grupos comparados"
+ }
+}

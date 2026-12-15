@@ -1,0 +1,172 @@
+〖DB_ID〗 los_betos
+〖Schema〗
+# Table: accounting_account
+[
+(id:INTEGER, Primary Key),
+(parent_id:INTEGER, Nullable),
+(code:VARCHAR(10)),
+(name:VARCHAR(100)),
+(type:VARCHAR(20)),
+(active:BOOLEAN)
+]
+# Table: customer
+[
+(id:INTEGER, Primary Key),
+(document_number:VARCHAR(11)),
+(first_name:VARCHAR(100)),
+(last_name:VARCHAR(100)),
+(person_type:person_type),
+(active:BOOLEAN)
+]
+# Table: dish
+[
+(id:INTEGER, Primary Key),
+(name:VARCHAR(100)),
+(price:DECIMAL(7,2)),
+(active:BOOLEAN)
+]
+# Table: inventory_movement
+[
+(id:INTEGER, Primary Key),
+(supply_id:INTEGER),
+(movement_type:inventory_movement_type),
+(quantity:DECIMAL(10,2)),
+(unit_cost:DECIMAL(10,2), Nullable),
+(reason:VARCHAR(100), Nullable),
+(moved_at:TIMESTAMP)
+]
+# Table: journal_entry
+[
+(id:INTEGER, Primary Key),
+(entry_date:DATE),
+(description:VARCHAR(200)),
+(book:VARCHAR(60)),
+(status:BOOLEAN),
+(code:VARCHAR(20)),
+(sales_invoice_id:INTEGER, Nullable),
+(purchase_invoice_id:INTEGER, Nullable),
+(responsible:VARCHAR(100), Nullable),
+(observation:VARCHAR(200), Nullable)
+]
+# Table: journal_entry_detail
+[
+(id:INTEGER, Primary Key),
+(entry_id:INTEGER),
+(account_id:INTEGER),
+(description:VARCHAR(200), Nullable),
+(debit:DECIMAL(12,2)),
+(credit:DECIMAL(12,2))
+]
+# Table: order_item
+[
+(id:INTEGER, Primary Key),
+(order_id:INTEGER),
+(dish_id:INTEGER),
+(quantity:SMALLINT),
+(unit_price:DECIMAL(10,2)),
+(subtotal:DECIMAL(10,2)),
+(dish_status:VARCHAR(30))
+]
+# Table: payment_type
+[
+(id:INTEGER, Primary Key),
+(name:VARCHAR(30)),
+(active:BOOLEAN)
+]
+# Table: purchase_invoice
+[
+(id:INTEGER, Primary Key),
+(supplier_id:INTEGER),
+(purchase_order_id:INTEGER),
+(voucher_type:VARCHAR(10)),
+(series:VARCHAR(4)),
+(number:INTEGER),
+(issued_at:DATE),
+(subtotal:DECIMAL(7,2)),
+(igv:DECIMAL(7,2)),
+(total_amount:DECIMAL(7,2)),
+(created_at:TIMESTAMP),
+(active:BOOLEAN)
+]
+# Table: purchase_order_item
+[
+(id:INTEGER, Primary Key),
+(purchase_order_id:INTEGER),
+(supply_id:INTEGER),
+(quantity_ordered:DECIMAL(10,2)),
+(quantity_received:DECIMAL(10,2), Nullable),
+(unit_price:DECIMAL(10,2))
+]
+# Table: purchase_payment
+[
+(id:INTEGER, Primary Key),
+(purchase_invoice_id:INTEGER),
+(payment_type_id:INTEGER),
+(amount:DECIMAL(10,2)),
+(paid_at:TIMESTAMP)
+]
+# Table: sales_invoice
+[
+(id:INTEGER, Primary Key),
+(order_id:INTEGER),
+(customer_id:INTEGER),
+(voucher_type:VARCHAR(10)),
+(series:VARCHAR(4)),
+(number:INTEGER),
+(issued_at:DATE),
+(subtotal:DECIMAL(10,2)),
+(igv:DECIMAL(10,2)),
+(total_amount:DECIMAL(10,2)),
+(status:VARCHAR(15))
+]
+# Table: sales_order
+[
+(id:INTEGER, Primary Key),
+(ordered_at:TIMESTAMP),
+(status:VARCHAR(15)),
+(code:VARCHAR(20)),
+(order_type:VARCHAR(10))
+]
+# Table: sales_payment
+[
+(id:INTEGER, Primary Key),
+(sales_invoice_id:INTEGER),
+(payment_type_id:INTEGER),
+(amount:DECIMAL(7,2)),
+(paid_at:TIMESTAMP)
+]
+# Table: supplier
+[
+(id:INTEGER, Primary Key),
+(ruc:VARCHAR(11)),
+(business_name:VARCHAR(150)),
+(active:BOOLEAN)
+]
+# Table: supply
+[
+(id:INTEGER, Primary Key),
+(name:VARCHAR(50)),
+(type:supply_type),
+(affectation_igv:affectation_igv),
+(unit_of_measure:VARCHAR(10)),
+(current_stock:DECIMAL(10,2)),
+(minimum_stock:DECIMAL(10,2)),
+(last_cost:DECIMAL(10,2)),
+(average_cost:DECIMAL(10,2)),
+(active:BOOLEAN)
+]
+〖Foreign keys〗
+inventory_movement.supply_id=supply.id
+journal_entry.purchase_invoice_id=purchase_invoice.id
+journal_entry.sales_invoice_id=sales_invoice.id
+journal_entry_detail.account_id=accounting_account.id
+journal_entry_detail.entry_id=journal_entry.id
+order_item.dish_id=dish.id
+order_item.order_id=sales_order.id
+purchase_invoice.supplier_id=supplier.id
+purchase_order_item.supply_id=supply.id
+purchase_payment.payment_type_id=payment_type.id
+purchase_payment.purchase_invoice_id=purchase_invoice.id
+sales_invoice.customer_id=customer.id
+sales_payment.payment_type_id=payment_type.id
+sales_payment.sales_invoice_id=sales_invoice.id

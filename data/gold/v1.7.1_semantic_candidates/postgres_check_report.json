@@ -1,0 +1,10 @@
+{
+  "source_hash": "42c2adc0d924471097995ca660410f1c1abbdbc1b548bfb437102e7c8ded55df",
+  "checked": 564,
+  "executable": 564,
+  "rejected": 0,
+  "elapsed_seconds": 556.19,
+  "status": "EXECUTION CHECK ONLY; semantic Gold status not certified",
+  "no_exported_rows": true,
+  "read_only": true
+}

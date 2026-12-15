@@ -1,0 +1,36 @@
+{
+  "train": "data/processed/v1.7_json_v1.0_balanced/train_xiyansql.jsonl",
+  "train_sha256": "081394f7ff24b07e7ddc445ebf900f6daaba265bd94d237467ef3bf9a3cb19c9",
+  "indices": [
+    87,
+    88,
+    93,
+    132,
+    183,
+    234,
+    285,
+    336
+  ],
+  "ids": [
+    "LB-GOLD-0102",
+    "LB-GOLD-0103",
+    "LB-GOLD-0108",
+    "LB-GOLD-0108-TMP-202505",
+    "LB-GOLD-0108-TMP-202508",
+    "LB-GOLD-0108-TMP-202509",
+    "LB-GOLD-0108-TMP-202603",
+    "LB-GOLD-0108-TMP-202610"
+  ],
+  "tokens": [
+    818,
+    818,
+    784,
+    784,
+    784,
+    784,
+    784,
+    784
+  ],
+  "tokens_max_dataset": 818,
+  "tokens_media_dataset": 576.0
+}

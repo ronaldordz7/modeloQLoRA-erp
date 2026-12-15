@@ -1,0 +1,136 @@
+{
+  "id": "BDEV2-0004",
+  "family_id": "FAM-SAL-ORDER-DISH-DETAIL",
+  "contrato": {
+    "comparison": null,
+    "conditions": [],
+    "dimensions": [
+      "dish"
+    ],
+    "domain": "sales",
+    "filters": [
+      {
+        "field": "sales_order_code",
+        "operator": "eq",
+        "value": "PED-27-042"
+      }
+    ],
+    "group_by": [
+      "dish"
+    ],
+    "intent": "detail",
+    "limit": null,
+    "metrics": [
+      "item_quantity",
+      "order_items_subtotal"
+    ],
+    "order_by": [],
+    "subject": "sales_order_dish_breakdown",
+    "time": null
+  },
+  "esquema_mschema": "〖DB_ID〗 los_betos\n〖Schema〗\n# Table: order_item\n[\n(id:INTEGER, Primary Key),\n(order_id:INTEGER),\n(dish_id:INTEGER),\n(quantity:SMALLINT),\n(unit_price:DECIMAL(10,2)),\n(subtotal:DECIMAL(10,2)),\n(dish_status:VARCHAR(30))\n]\n# Table: sales_order\n[\n(id:INTEGER, Primary Key),\n(ordered_at:TIMESTAMP),\n(status:VARCHAR(15)),\n(code:VARCHAR(20)),\n(order_type:VARCHAR(10))\n]\n# Table: dish\n[\n(id:INTEGER, Primary Key),\n(name:VARCHAR(100)),\n(price:DECIMAL(7,2)),\n(active:BOOLEAN)\n]\n〖Foreign keys〗\norder_item.dish_id=dish.id\norder_item.order_id=sales_order.id",
+  "catalogos": {
+    "metricas": {
+      "item_quantity": {
+        "id": "item_quantity",
+        "domain": "sales",
+        "definition": "Suma de quantity registrada en order_item dentro del agrupamiento consultado.",
+        "source": "order_item.quantity",
+        "aggregation": "SUM",
+        "status": "enabled",
+        "introduced_in": "0.3"
+      },
+      "order_items_subtotal": {
+        "id": "order_items_subtotal",
+        "domain": "sales",
+        "definition": "Suma histórica de subtotales registrados en order_item.",
+        "source": "order_item.subtotal",
+        "aggregation": "SUM",
+        "status": "enabled",
+        "introduced_in": "0.3"
+      }
+    },
+    "condiciones": {},
+    "dimensiones": {
+      "dish": {
+        "obligatorio": [
+          "dish.id"
+        ],
+        "predeterminado": [
+          "dish.name"
+        ],
+        "opcional": []
+      }
+    },
+    "politicas": {
+      "P-ORD-1": {
+        "estado": "APROBADA",
+        "aplicacion": "edición mínima; 128 ítems",
+        "excepciones": {
+          "estado": "PROPUESTA_TECNICA",
+          "casos": [
+            "LB-GOLD-0068 (+variantes): declarar order_by del ranking",
+            "LB-GOLD-0092 (+variantes): declarar orden cronológico"
+          ],
+          "registros": 7
+        }
+      },
+      "P-ORD-2b": {
+        "estado": "PROPUESTA_TECNICA",
+        "naturaleza": "SEMANTICA (cambia filas en empates)",
+        "registros": 33,
+        "evidencia": "33/33 candidatos deterministas al invertir el orden de inserción; difieren del original solo en filas empatadas"
+      },
+      "P-NULL": {
+        "estado": "PROPUESTA_TECNICA",
+        "regla": "COALESCE(SUM(x),0) admitido solo si x es NOT NULL en el esquema (0 = sin movimientos, nunca oculta un desconocido)",
+        "registros_conformes": 27
+      },
+      "P-COMP": {
+        "estado": "PROPUESTA_TECNICA",
+        "vocabulario": "comparison_by_subject del catálogo; no de la validación",
+        "registros": 30
+      }
+    }
+  },
+  "descripcion_funcional": {
+    "evidencia": "Ordered lines are rows of order_item linked to sales_order by order_id and to dish by dish_id; quantity and subtotal are stored per line. The order is identified by sales_order.code.",
+    "lectura_del_contrato": "Intención: detail sobre «sales_order_dish_breakdown» (dominio sales). Medidas solicitadas: item_quantity, order_items_subtotal. Una fila por: dish; mostrar la identidad de dish. Filtro: sales_order_code eq PED-27-042."
+  },
+  "criterios_aceptacion_negocio": [
+    "El resultado contiene exactamente las columnas de identidad de cada dimensión y las medidas pedidas",
+    "Las filas cumplen todas las condiciones, filtros y el período semiabierto",
+    "Sin orden solicitado, el orden no forma parte de la respuesta; con límite, el desempate es determinista",
+    "NULL no se trata como cero salvo regla explícita; un total sin movimientos vale 0 solo si la evidencia lo dice",
+    "La respuesta no depende de datos concretos: debe ser correcta para cualquier contenido de la base"
+  ],
+  "instrucciones": [
+    "No consulte el SQL Gold ni los fixtures ni los resultados del autor.",
+    "Proponga su SQL PostgreSQL de solo lectura.",
+    "Diseñe al menos 2 escenarios propios (datos sintéticos, FK coherentes) con sus resultados esperados calculados a mano o con código independiente de SQL; al menos uno debe producir filas.",
+    "Incluya casos límite: bordes del período, empates, NULL, umbrales de filtros (igual / por encima / por debajo).",
+    "Registre ambigüedades del contrato y su interpretación."
+  ],
+  "plantilla_respuesta": {
+    "id": "BDEV2-0004",
+    "revisor": "",
+    "revisor_humano_independiente": true,
+    "declaracion_independencia": "No he visto el SQL Gold, fixtures ni resultados del autor",
+    "sql": "",
+    "escenarios": [
+      {
+        "nombre": "",
+        "proposito": "",
+        "datos": {},
+        "esperado": {
+          "columnas": [],
+          "filas": []
+        },
+        "ordenado": false
+      }
+    ],
+    "casos_limite": [],
+    "interpretacion": "",
+    "ambiguedades_contrato": []
+  }
+}

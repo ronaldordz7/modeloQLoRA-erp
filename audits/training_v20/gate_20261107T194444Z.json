@@ -1,0 +1,95 @@
+{
+  "fecha_utc": "2026-11-07T19:44:44+00:00",
+  "autorizado": false,
+  "criterios": {
+    "G1_dev_certificado_congelado": {
+      "ok": false,
+      "manifiesto": "data/candidates/dev_v2_pilot/frozen_piloto_manifest.json",
+      "existe": false,
+      "ledger_cadena_valida": true,
+      "estados": {
+        "VALIDACION_AUTOMATICA": 20
+      },
+      "congelados": 0
+    },
+    "G2_independencia": {
+      "ok": true,
+      "coincidencias_auditoria": {},
+      "train_de_la_rejilla_auditado": true,
+      "sql_dev_en_train_exacto": 0,
+      "dev_auditado": 20,
+      "nota": "Si el DEV congelado crece más allá de lo auditado, hay que repetir la auditoría de fase 6."
+    },
+    "G3_paridad_contrato": {
+      "ok": false,
+      "informe": "audits/contract_parity/parity_20261107T193935Z.json",
+      "sin_reconocer": [
+        "I.evidence",
+        "P.chat_template",
+        "P.delimitadores",
+        "P.evidence",
+        "P.filtros",
+        "P.m_schema",
+        "P.proyeccion",
+        "P.serializacion_json"
+      ],
+      "reconocidos": []
+    },
+    "G4_integridad_historicos": {
+      "ok": true,
+      "alterados": [],
+      "linea_base": true,
+      "ficheros_linea_base": 77,
+      "nota": "La línea base solo detecta cambios posteriores a su creación; antes, la integridad se apoya en los manifiestos de fase."
+    },
+    "G5_configs_semillas_fijadas": {
+      "ok": true,
+      "rejilla": "PASA",
+      "lock": true,
+      "distintos_del_lock": [],
+      "semillas": [
+        42,
+        43,
+        44
+      ]
+    },
+    "G6_plan_evaluacion": {
+      "ok": false,
+      "faltan": [
+        "EX: src/evaluation/evaluate_dev_v2.py"
+      ],
+      "em_prf1_cableado_a_validacion_7": true,
+      "ts_ves_posteriores_no_oficiales": true
+    },
+    "G7_memoria_oom": {
+      "ok": false,
+      "limite_gib": 7.2,
+      "configuraciones": {
+        "A0": {
+          "smoke": 0,
+          "oom": 0,
+          "pico_reservado_gib": null,
+          "ok": false
+        },
+        "A1": {
+          "smoke": 0,
+          "oom": 0,
+          "pico_reservado_gib": null,
+          "ok": false
+        },
+        "A2": {
+          "smoke": 0,
+          "oom": 0,
+          "pico_reservado_gib": null,
+          "ok": false
+        },
+        "B": {
+          "smoke": 0,
+          "oom": 0,
+          "pico_reservado_gib": null,
+          "ok": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "lote": 1,
+  "tamano": 15,
+  "cuotas_dominio": {
+    "sales": 3,
+    "purchases": 3,
+    "inventory": 3,
+    "accounting": 3,
+    "cross_domain": 3
+  },
+  "cuotas_intent": {
+    "aggregate": 4,
+    "list": 4,
+    "ranking": 2,
+    "comparison": 2,
+    "timeseries": 2,
+    "detail": 1
+  },
+  "minimos_estructura_lote": {
+    "JOIN": 4,
+    "ANTI_JOIN": 2,
+    "CTE_MULTIETAPA": 2,
+    "GROUP_BY": 4,
+    "HAVING": 2,
+    "CROSS_SOURCE": 2,
+    "NULL_COND": 2,
+    "ORDER_LIMIT": 2,
+    "TEMPORAL": 3,
+    "FINANCIERO": 4,
+    "COMERCIAL": 4
+  },
+  "slots": [
+    {
+      "slot": "L1-01",
+      "dominio": "cross_domain",
+      "intent": "ranking",
+      "estructuras_requeridas": [
+        "COMERCIAL",
+        "FINANCIERO",
+        "GROUP_BY",
+        "JOIN",
+        "ORDER_LIMIT",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-02",
+      "dominio": "cross_domain",
+      "intent": "ranking",
+      "estructuras_requeridas": [
+        "COMERCIAL",
+        "FINANCIERO",
+        "GROUP_BY",
+        "JOIN",
+        "ORDER_LIMIT",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-03",
+      "dominio": "cross_domain",
+      "intent": "comparison",
+      "estructuras_requeridas": [
+        "COMERCIAL",
+        "CROSS_SOURCE",
+        "CTE_MULTIETAPA",
+        "FINANCIERO",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-04",
+      "dominio": "accounting",
+      "intent": "comparison",
+      "estructuras_requeridas": [
+        "CROSS_SOURCE",
+        "CTE_MULTIETAPA",
+        "FINANCIERO",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-05",
+      "dominio": "accounting",
+      "intent": "timeseries",
+      "estructuras_requeridas": [
+        "FINANCIERO",
+        "GROUP_BY",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-06",
+      "dominio": "accounting",
+      "intent": "timeseries",
+      "estructuras_requeridas": [
+        "FINANCIERO",
+        "GROUP_BY",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-07",
+      "dominio": "sales",
+      "intent": "aggregate",
+      "estructuras_requeridas": [
+        "COMERCIAL",
+        "GROUP_BY",
+        "HAVING",
+        "JOIN",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-08",
+      "dominio": "sales",
+      "intent": "aggregate",
+      "estructuras_requeridas": [
+        "COMERCIAL",
+        "GROUP_BY",
+        "HAVING",
+        "JOIN",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-09",
+      "dominio": "sales",
+      "intent": "aggregate",
+      "estructuras_requeridas": [
+        "COMERCIAL",
+        "GROUP_BY",
+        "HAVING",
+        "JOIN",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-10",
+      "dominio": "purchases",
+      "intent": "aggregate",
+      "estructuras_requeridas": [
+        "COMERCIAL",
+        "GROUP_BY",
+        "HAVING",
+        "JOIN",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-11",
+      "dominio": "purchases",
+      "intent": "list",
+      "estructuras_requeridas": [
+        "ANTI_JOIN",
+        "COMERCIAL",
+        "JOIN",
+        "NULL_COND",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-12",
+      "dominio": "purchases",
+      "intent": "list",
+      "estructuras_requeridas": [
+        "ANTI_JOIN",
+        "COMERCIAL",
+        "JOIN",
+        "NULL_COND",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-13",
+      "dominio": "inventory",
+      "intent": "list",
+      "estructuras_requeridas": [
+        "ANTI_JOIN",
+        "JOIN",
+        "NULL_COND",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-14",
+      "dominio": "inventory",
+      "intent": "list",
+      "estructuras_requeridas": [
+        "ANTI_JOIN",
+        "JOIN",
+        "NULL_COND",
+        "TEMPORAL"
+      ]
+    },
+    {
+      "slot": "L1-15",
+      "dominio": "inventory",
+      "intent": "detail",
+      "estructuras_requeridas": [
+        "JOIN"
+      ]
+    }
+  ],
+  "verificacion": {
+    "dominio": true,
+    "intent": true,
+    "estructura": true
+  },
+  "reglas": [
+    "Familias nuevas: novedad en 6 niveles frente a TRAIN, DEV previo y firmas de diagnóstico",
+    "No diseñar a partir de errores de modelos sobre DEV ni de la validación histórica",
+    "Puerta de inicio: procedimiento de revisión ciega del piloto ejecutado con al menos un revisor humano independiente",
+    "Flujo: CANDIDATO → VALIDACION_AUTOMATICA → REVISION_CIEGA → ADJUDICACION → GOLD_APROBADO → CONGELADO"
+  ],
+  "estado": "PLANIFICADO_NO_GENERADO"
+}

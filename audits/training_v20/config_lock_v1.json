@@ -1,0 +1,15 @@
+{
+  "semillas": [
+    42,
+    43,
+    44
+  ],
+  "sha256": {
+    "configs/qlora_v20_grid.yaml": "d6e09928397d786cba8811f47cb88c16bb49258d8349d1b84498095b471c0d58",
+    "configs/evaluation_plan_v20.yaml": "79e7006ab8f04e937d5695681a8cabe59cd04859b35288fe6c7db403e40fd8f8",
+    "configs/qlora_v20_A0_qv_constant.yaml": "52f5127cc5886c2a65aec18be5390bf0faf862638bec5d476c875fe03695828d",
+    "configs/qlora_v20_A1_alllinear_constant.yaml": "dc5293afd881a3d463ae03d43a94a80afe6b7201d1771d06e185bb82c088d8c2",
+    "configs/qlora_v20_A2_qv_cosine.yaml": "c711305f11fd9c54dd471a75f5636c0dfd5f53209ece6b56e825ad3cde8f864c",
+    "configs/qlora_v20_B_alllinear_cosine.yaml": "71d57fd5dbdeb0319ffba42810fb9d6967dc793f3a5d839a5f9cb6427ee73a43"
+  }
+}

@@ -1,0 +1,85 @@
+[
+  {
+    "id_candidato": "LB-GOLD-0061-COMP-01",
+    "tipo": "per_invoice_metric_difference",
+    "metricas": [
+      "invoiced_sales_total",
+      "sales_payments_total"
+    ],
+    "derivadas": [
+      "payment_difference"
+    ],
+    "errores_especificacion": [],
+    "valido": true
+  },
+  {
+    "id_candidato": "LB-GOLD-0065-COMP-01",
+    "tipo": "per_group_quantity_comparison",
+    "metricas": [
+      "ordered_quantity",
+      "received_quantity"
+    ],
+    "derivadas": [
+      "quantity_difference"
+    ],
+    "errores_especificacion": [],
+    "valido": true
+  },
+  {
+    "id_candidato": "LB-GOLD-0073-COMP-01",
+    "tipo": "per_invoice_metric_difference",
+    "metricas": [
+      "purchase_invoiced_total",
+      "purchase_payments_total"
+    ],
+    "derivadas": [
+      "purchase_payment_difference"
+    ],
+    "errores_especificacion": [],
+    "valido": true
+  },
+  {
+    "id_candidato": "LB-GOLD-0104-COMP-01",
+    "tipo": "side_by_side_metric_comparison",
+    "metricas": [
+      "sales_invoice_count",
+      "purchase_invoice_count"
+    ],
+    "derivadas": [],
+    "errores_especificacion": [],
+    "valido": true
+  },
+  {
+    "id_candidato": "LB-GOLD-0105-COMP-01",
+    "tipo": "side_by_side_metric_comparison",
+    "metricas": [
+      "sales_payments_total",
+      "purchase_payments_total"
+    ],
+    "derivadas": [],
+    "errores_especificacion": [],
+    "valido": true
+  },
+  {
+    "id_candidato": "LB-GOLD-0106-COMP-01",
+    "tipo": "side_by_side_metric_comparison",
+    "metricas": [
+      "invoiced_sales_total",
+      "purchase_invoiced_total"
+    ],
+    "derivadas": [],
+    "errores_especificacion": [],
+    "valido": true
+  },
+  {
+    "id_candidato": "LB-GOLD-0107-COMP-01",
+    "tipo": "grouped_side_by_side_comparison",
+    "metricas": [
+      "sales_payments_total",
+      "purchase_payments_total"
+    ],
+    "derivadas": [],
+    "errores_especificacion": [],
+    "valido": true
+  }
+]

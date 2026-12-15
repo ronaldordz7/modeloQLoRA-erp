@@ -1,0 +1,68 @@
+{
+  "envio": "data/candidates/dev_v2_pilot/reviews_selftest/selftest_submission_phase6.jsonl",
+  "resultados": [
+    {
+      "caso": "BDEV2-0010",
+      "revisor": "IA:claude-opus-5.5",
+      "estado": "ENVIO_INVALIDO",
+      "errores": [
+        "revisor ausente o igual al autor",
+        "falta declaración de independencia"
+      ]
+    },
+    {
+      "caso": "BDEV2-0001",
+      "revisor": "IA:autoprueba-importador",
+      "revisor_humano_independiente": false,
+      "comparacion_genericos": "INCONCLUSO_SIN_FILAS",
+      "fixtures_autor": [
+        true,
+        true,
+        true
+      ],
+      "escenarios_revisor": [
+        {
+          "escenario": "umbral_exacto",
+          "filas_gold": 1,
+          "sql_coincide": true,
+          "gold_coincide_con_esperado_revisor": true
+        },
+        {
+          "escenario": "bordes_periodo",
+          "filas_gold": 1,
+          "sql_coincide": true,
+          "gold_coincide_con_esperado_revisor": true
+        }
+      ],
+      "mutantes_having": "3/3",
+      "discrepancias": [
+        "SQL_REVISOR_DIFIERE_DEL_GOLD"
+      ],
+      "estado": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    },
+    {
+      "caso": "BDEV2-0009",
+      "revisor": "IA:autoprueba-importador",
+      "revisor_humano_independiente": false,
+      "comparacion_genericos": "EQUIVALENTE_EN_ESCENARIOS",
+      "fixtures_autor": [
+        true,
+        true,
+        true
+      ],
+      "escenarios_revisor": [
+        {
+          "escenario": "dos_frente_a_tres",
+          "filas_gold": 1,
+          "sql_coincide": true,
+          "gold_coincide_con_esperado_revisor": true
+        }
+      ],
+      "mutantes_having": "2/2",
+      "discrepancias": [],
+      "estado": "PENDIENTE_REVISION_INDEPENDIENTE",
+      "certificado": false
+    }
+  ]
+}

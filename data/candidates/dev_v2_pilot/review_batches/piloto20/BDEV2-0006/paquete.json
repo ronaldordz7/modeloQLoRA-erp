@@ -1,0 +1,142 @@
+{
+  "id": "BDEV2-0006",
+  "family_id": "FAM-PUR-SUPPLIER-INVOICED-VS-PAID",
+  "contrato": {
+    "comparison": {
+      "metrics": [
+        "purchase_invoiced_total",
+        "purchase_payments_total"
+      ],
+      "type": "grouped_side_by_side_comparison"
+    },
+    "conditions": [],
+    "dimensions": [
+      "supplier"
+    ],
+    "domain": "purchases",
+    "filters": [],
+    "group_by": [
+      "supplier"
+    ],
+    "intent": "comparison",
+    "limit": null,
+    "metrics": [
+      "purchase_invoiced_total",
+      "purchase_payments_total"
+    ],
+    "order_by": [],
+    "subject": "supplier_invoicing_vs_payments",
+    "time": {
+      "concept": "date",
+      "start": "2027-01-01",
+      "end_exclusive": "2027-04-01",
+      "grain": null
+    }
+  },
+  "esquema_mschema": "〖DB_ID〗 los_betos\n〖Schema〗\n# Table: purchase_invoice\n[\n(id:INTEGER, Primary Key),\n(supplier_id:INTEGER),\n(purchase_order_id:INTEGER),\n(voucher_type:VARCHAR(10)),\n(series:VARCHAR(4)),\n(number:INTEGER),\n(issued_at:DATE),\n(subtotal:DECIMAL(7,2)),\n(igv:DECIMAL(7,2)),\n(total_amount:DECIMAL(7,2)),\n(created_at:TIMESTAMP),\n(active:BOOLEAN)\n]\n# Table: purchase_payment\n[\n(id:INTEGER, Primary Key),\n(purchase_invoice_id:INTEGER),\n(payment_type_id:INTEGER),\n(amount:DECIMAL(10,2)),\n(paid_at:TIMESTAMP)\n]\n# Table: supplier\n[\n(id:INTEGER, Primary Key),\n(ruc:VARCHAR(11)),\n(business_name:VARCHAR(150)),\n(active:BOOLEAN)\n]\n〖Foreign keys〗\npurchase_invoice.supplier_id=supplier.id\npurchase_payment.purchase_invoice_id=purchase_invoice.id",
+  "catalogos": {
+    "metricas": {
+      "purchase_invoiced_total": {
+        "id": "purchase_invoiced_total",
+        "domain": "purchases",
+        "definition": "Total facturado en compras.",
+        "source": "purchase_invoice.total_amount",
+        "aggregation": "SUM",
+        "status": "enabled"
+      },
+      "purchase_payments_total": {
+        "id": "purchase_payments_total",
+        "domain": "purchases",
+        "definition": "Total de pagos registrados de compras.",
+        "source": "purchase_payment.amount",
+        "aggregation": "SUM",
+        "status": "enabled"
+      }
+    },
+    "condiciones": {},
+    "dimensiones": {
+      "supplier": {
+        "obligatorio": [
+          "supplier.id"
+        ],
+        "predeterminado": [
+          "supplier.business_name"
+        ],
+        "predeterminado_recomendado": [
+          "supplier.ruc"
+        ],
+        "opcional": []
+      }
+    },
+    "politicas": {
+      "P-ORD-1": {
+        "estado": "APROBADA",
+        "aplicacion": "edición mínima; 128 ítems",
+        "excepciones": {
+          "estado": "PROPUESTA_TECNICA",
+          "casos": [
+            "LB-GOLD-0068 (+variantes): declarar order_by del ranking",
+            "LB-GOLD-0092 (+variantes): declarar orden cronológico"
+          ],
+          "registros": 7
+        }
+      },
+      "P-ORD-2b": {
+        "estado": "PROPUESTA_TECNICA",
+        "naturaleza": "SEMANTICA (cambia filas en empates)",
+        "registros": 33,
+        "evidencia": "33/33 candidatos deterministas al invertir el orden de inserción; difieren del original solo en filas empatadas"
+      },
+      "P-NULL": {
+        "estado": "PROPUESTA_TECNICA",
+        "regla": "COALESCE(SUM(x),0) admitido solo si x es NOT NULL en el esquema (0 = sin movimientos, nunca oculta un desconocido)",
+        "registros_conformes": 27
+      },
+      "P-COMP": {
+        "estado": "PROPUESTA_TECNICA",
+        "vocabulario": "comparison_by_subject del catálogo; no de la validación",
+        "registros": 30
+      }
+    }
+  },
+  "descripcion_funcional": {
+    "evidencia": "Invoiced purchases are purchase_invoice.total_amount dated by issued_at; supplier payments are purchase_payment.amount dated by paid_at and attributed to the supplier of the paid invoice. Each amount uses its own date column within the period, and suppliers with activity on only one side return 0 for the other side.",
+    "lectura_del_contrato": "Intención: comparison sobre «supplier_invoicing_vs_payments» (dominio purchases). Medidas solicitadas: purchase_invoiced_total, purchase_payments_total. Una fila por: supplier; mostrar la identidad de supplier. Período: desde 2027-01-01 (incluido) hasta 2027-04-01 (excluido), concepto date. Comparación grouped_side_by_side_comparison entre purchase_invoiced_total, purchase_payments_total."
+  },
+  "criterios_aceptacion_negocio": [
+    "El resultado contiene exactamente las columnas de identidad de cada dimensión y las medidas pedidas",
+    "Las filas cumplen todas las condiciones, filtros y el período semiabierto",
+    "Sin orden solicitado, el orden no forma parte de la respuesta; con límite, el desempate es determinista",
+    "NULL no se trata como cero salvo regla explícita; un total sin movimientos vale 0 solo si la evidencia lo dice",
+    "La respuesta no depende de datos concretos: debe ser correcta para cualquier contenido de la base"
+  ],
+  "instrucciones": [
+    "No consulte el SQL Gold ni los fixtures ni los resultados del autor.",
+    "Proponga su SQL PostgreSQL de solo lectura.",
+    "Diseñe al menos 2 escenarios propios (datos sintéticos, FK coherentes) con sus resultados esperados calculados a mano o con código independiente de SQL; al menos uno debe producir filas.",
+    "Incluya casos límite: bordes del período, empates, NULL, umbrales de filtros (igual / por encima / por debajo).",
+    "Registre ambigüedades del contrato y su interpretación."
+  ],
+  "plantilla_respuesta": {
+    "id": "BDEV2-0006",
+    "revisor": "",
+    "revisor_humano_independiente": true,
+    "declaracion_independencia": "No he visto el SQL Gold, fixtures ni resultados del autor",
+    "sql": "",
+    "escenarios": [
+      {
+        "nombre": "",
+        "proposito": "",
+        "datos": {},
+        "esperado": {
+          "columnas": [],
+          "filas": []
+        },
+        "ordenado": false
+      }
+    ],
+    "casos_limite": [],
+    "interpretacion": "",
+    "ambiguedades_contrato": []
+  }
+}

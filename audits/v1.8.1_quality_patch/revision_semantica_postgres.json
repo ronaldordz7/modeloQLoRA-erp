@@ -1,0 +1,402 @@
+{
+  "status": "RESULTADOS_TRANSFORMACION_NO_CERTIFICACION_GOLD",
+  "total": 60,
+  "conteos": {
+    "PASS": 30,
+    "FALLO": 30
+  },
+  "datos_no_vacios": 0,
+  "detalle": {
+    "LB-GOLD-0002-SEM-having_threshold_purchase_invoiced_total-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0005-SEM-having_threshold_journal_entry_count-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0009-SEM-having_threshold_dish_units_sold-10": {
+      "status": "FALLO",
+      "tipo": "HAVING",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0032-SEM-having_threshold_supply_count-10": {
+      "status": "FALLO",
+      "tipo": "HAVING",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0041-SEM-having_threshold_total_credit-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0011-SEM-having_threshold_dish_sales_amount-10": {
+      "status": "FALLO",
+      "tipo": "HAVING",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0024-SEM-having_threshold_purchase_payments_total-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0034-SEM-having_threshold_inventory_movement_count-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0042-SEM-having_threshold_total_credit-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0049-SEM-having_threshold_journal_entry_count-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0012-SEM-having_threshold_invoiced_sales_total-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0064-SEM-having_threshold_average_purchase_unit_price-10": {
+      "status": "FALLO",
+      "tipo": "HAVING",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0083-SEM-having_threshold_inventory_movement_count-10": {
+      "status": "FALLO",
+      "tipo": "HAVING",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0090-SEM-having_threshold_total_credit-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0013-SEM-having_threshold_invoiced_sales_total-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0065-SEM-having_threshold_ordered_quantity-10": {
+      "status": "FALLO",
+      "tipo": "HAVING",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0086-SEM-having_threshold_inventory_movement_count-10": {
+      "status": "FALLO",
+      "tipo": "HAVING",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0091-SEM-having_threshold_journal_entry_count-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0014-SEM-having_threshold_sales_payments_total-10": {
+      "status": "PASS",
+      "tipo": "HAVING",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0067-SEM-having_threshold_average_purchase_unit_price-10": {
+      "status": "FALLO",
+      "tipo": "HAVING",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0029-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0040-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0010-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0023-SEM-bounded_rank-03": {
+      "status": "PASS",
+      "tipo": "LIMIT_3",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0031-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0044-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0016-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0025-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0036-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0045-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0017-SEM-bounded_rank-03": {
+      "status": "PASS",
+      "tipo": "LIMIT_3",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0028-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0082-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0018-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0019-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0050-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0051-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0052-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0053-SEM-bounded_rank-03": {
+      "status": "FALLO",
+      "tipo": "LIMIT_3",
+      "causa": "ValueError",
+      "sqlstate": null
+    },
+    "LB-GOLD-0054-SEM-bounded_rank-03": {
+      "status": "PASS",
+      "tipo": "LIMIT_3",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0055-SEM-reverse_rank-00": {
+      "status": "FALLO",
+      "tipo": "REVERSE_ORDER",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0056-SEM-reverse_rank-00": {
+      "status": "FALLO",
+      "tipo": "REVERSE_ORDER",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0058-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0059-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0060-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0063-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0005-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0049-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0040-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0002-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0029-SEM-reverse_rank-00": {
+      "status": "FALLO",
+      "tipo": "REVERSE_ORDER",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0041-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0024-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0031-SEM-reverse_rank-00": {
+      "status": "FALLO",
+      "tipo": "REVERSE_ORDER",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0042-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0028-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0032-SEM-reverse_rank-00": {
+      "status": "FALLO",
+      "tipo": "REVERSE_ORDER",
+      "causa": "UndefinedTable",
+      "sqlstate": "42P01"
+    },
+    "LB-GOLD-0044-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0034-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    },
+    "LB-GOLD-0045-SEM-reverse_rank-00": {
+      "status": "PASS",
+      "tipo": "REVERSE_ORDER",
+      "filas_base": 0,
+      "filas_variante": 0,
+      "evidencia_con_datos": false
+    }
+  },
+  "disclaimer": "Confirma equivalencia estructural y de transformacion respecto a Gold original, no certeza contable del Gold original, ni EM/EX del modelo."
+}

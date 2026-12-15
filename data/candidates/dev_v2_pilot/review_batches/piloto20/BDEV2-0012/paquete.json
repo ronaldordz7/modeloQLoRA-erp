@@ -1,0 +1,147 @@
+{
+  "id": "BDEV2-0012",
+  "family_id": "FAM-INV-PURCHASE-MOVCOST",
+  "contrato": {
+    "comparison": null,
+    "conditions": [
+      "purchase_movement",
+      "unit_cost_recorded"
+    ],
+    "dimensions": [
+      "supply"
+    ],
+    "domain": "inventory",
+    "filters": [],
+    "group_by": [
+      "supply"
+    ],
+    "intent": "aggregate",
+    "limit": null,
+    "metrics": [
+      "average_movement_unit_cost",
+      "inventory_movement_count"
+    ],
+    "order_by": [],
+    "subject": "inventory_movement",
+    "time": {
+      "concept": "inventory_movement_date",
+      "start": "2027-01-01",
+      "end_exclusive": "2027-04-01",
+      "grain": null
+    }
+  },
+  "esquema_mschema": "〖DB_ID〗 los_betos\n〖Schema〗\n# Table: inventory_movement\n[\n(id:INTEGER, Primary Key),\n(supply_id:INTEGER),\n(movement_type:inventory_movement_type),\n(quantity:DECIMAL(10,2)),\n(unit_cost:DECIMAL(10,2), Nullable),\n(reason:VARCHAR(100), Nullable),\n(moved_at:TIMESTAMP)\n]\n# Table: supply\n[\n(id:INTEGER, Primary Key),\n(name:VARCHAR(50)),\n(type:supply_type),\n(affectation_igv:affectation_igv),\n(unit_of_measure:VARCHAR(10)),\n(current_stock:DECIMAL(10,2)),\n(minimum_stock:DECIMAL(10,2)),\n(last_cost:DECIMAL(10,2)),\n(average_cost:DECIMAL(10,2)),\n(active:BOOLEAN)\n]\n〖Foreign keys〗\ninventory_movement.supply_id=supply.id",
+  "catalogos": {
+    "metricas": {
+      "average_movement_unit_cost": {
+        "id": "average_movement_unit_cost",
+        "domain": "inventory",
+        "definition": "Costo unitario promedio de movimientos con unit_cost registrado.",
+        "source": "inventory_movement.unit_cost",
+        "aggregation": "AVG",
+        "status": "enabled",
+        "introduced_in": "0.3"
+      },
+      "inventory_movement_count": {
+        "id": "inventory_movement_count",
+        "domain": "inventory",
+        "definition": "Cantidad de movimientos de inventario registrados.",
+        "source": "inventory_movement.id",
+        "aggregation": "COUNT",
+        "status": "enabled"
+      }
+    },
+    "condiciones": {
+      "purchase_movement": "inventory_movement.movement_type = 'Purchase'. Conservar quantity exactamente como está almacenada; no deducir sentido o signo.",
+      "unit_cost_recorded": "inventory_movement.unit_cost IS NOT NULL. Calcular el promedio únicamente sobre costos unitarios registrados."
+    },
+    "dimensiones": {
+      "supply": {
+        "obligatorio": [
+          "supply.id"
+        ],
+        "predeterminado": [
+          "supply.name",
+          "supply.unit_of_measure"
+        ],
+        "opcional": [
+          "supply.type",
+          "supply.current_stock",
+          "supply.minimum_stock",
+          "supply.average_cost",
+          "supply.last_cost"
+        ]
+      }
+    },
+    "politicas": {
+      "P-ORD-1": {
+        "estado": "APROBADA",
+        "aplicacion": "edición mínima; 128 ítems",
+        "excepciones": {
+          "estado": "PROPUESTA_TECNICA",
+          "casos": [
+            "LB-GOLD-0068 (+variantes): declarar order_by del ranking",
+            "LB-GOLD-0092 (+variantes): declarar orden cronológico"
+          ],
+          "registros": 7
+        }
+      },
+      "P-ORD-2b": {
+        "estado": "PROPUESTA_TECNICA",
+        "naturaleza": "SEMANTICA (cambia filas en empates)",
+        "registros": 33,
+        "evidencia": "33/33 candidatos deterministas al invertir el orden de inserción; difieren del original solo en filas empatadas"
+      },
+      "P-NULL": {
+        "estado": "PROPUESTA_TECNICA",
+        "regla": "COALESCE(SUM(x),0) admitido solo si x es NOT NULL en el esquema (0 = sin movimientos, nunca oculta un desconocido)",
+        "registros_conformes": 27
+      },
+      "P-COMP": {
+        "estado": "PROPUESTA_TECNICA",
+        "vocabulario": "comparison_by_subject del catálogo; no de la validación",
+        "registros": 30
+      }
+    }
+  },
+  "descripcion_funcional": {
+    "evidencia": "Inventory movements are rows of inventory_movement with movement_type, unit_cost and moved_at. Purchase movements have movement type Purchase; only movements with a recorded unit cost are considered.",
+    "lectura_del_contrato": "Intención: aggregate sobre «inventory_movement» (dominio inventory). Medidas solicitadas: average_movement_unit_cost, inventory_movement_count. Una fila por: supply; mostrar la identidad de supply. Condiciones de negocio: purchase_movement, unit_cost_recorded. Período: desde 2027-01-01 (incluido) hasta 2027-04-01 (excluido), concepto inventory_movement_date."
+  },
+  "criterios_aceptacion_negocio": [
+    "El resultado contiene exactamente las columnas de identidad de cada dimensión y las medidas pedidas",
+    "Las filas cumplen todas las condiciones, filtros y el período semiabierto",
+    "Sin orden solicitado, el orden no forma parte de la respuesta; con límite, el desempate es determinista",
+    "NULL no se trata como cero salvo regla explícita; un total sin movimientos vale 0 solo si la evidencia lo dice",
+    "La respuesta no depende de datos concretos: debe ser correcta para cualquier contenido de la base"
+  ],
+  "instrucciones": [
+    "No consulte el SQL Gold ni los fixtures ni los resultados del autor.",
+    "Proponga su SQL PostgreSQL de solo lectura.",
+    "Diseñe al menos 2 escenarios propios (datos sintéticos, FK coherentes) con sus resultados esperados calculados a mano o con código independiente de SQL; al menos uno debe producir filas.",
+    "Incluya casos límite: bordes del período, empates, NULL, umbrales de filtros (igual / por encima / por debajo).",
+    "Registre ambigüedades del contrato y su interpretación."
+  ],
+  "plantilla_respuesta": {
+    "id": "BDEV2-0012",
+    "revisor": "",
+    "revisor_humano_independiente": true,
+    "declaracion_independencia": "No he visto el SQL Gold, fixtures ni resultados del autor",
+    "sql": "",
+    "escenarios": [
+      {
+        "nombre": "",
+        "proposito": "",
+        "datos": {},
+        "esperado": {
+          "columnas": [],
+          "filas": []
+        },
+        "ordenado": false
+      }
+    ],
+    "casos_limite": [],
+    "interpretacion": "",
+    "ambiguedades_contrato": []
+  }
+}

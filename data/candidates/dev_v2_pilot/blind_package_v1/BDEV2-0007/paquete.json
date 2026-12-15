@@ -1,0 +1,140 @@
+{
+  "id": "BDEV2-0007",
+  "family_id": "FAM-PUR-PENDING-RECEPTION",
+  "contrato": {
+    "comparison": null,
+    "conditions": [
+      "quantity_received_not_recorded"
+    ],
+    "dimensions": [
+      "supply"
+    ],
+    "domain": "purchases",
+    "filters": [],
+    "group_by": [
+      "supply"
+    ],
+    "intent": "list",
+    "limit": null,
+    "metrics": [
+      "ordered_quantity",
+      "average_purchase_unit_price"
+    ],
+    "order_by": [],
+    "subject": "purchase_order_item",
+    "time": null
+  },
+  "esquema_mschema": "〖DB_ID〗 los_betos\n〖Schema〗\n# Table: purchase_order_item\n[\n(id:INTEGER, Primary Key),\n(purchase_order_id:INTEGER),\n(supply_id:INTEGER),\n(quantity_ordered:DECIMAL(10,2)),\n(quantity_received:DECIMAL(10,2), Nullable),\n(unit_price:DECIMAL(10,2))\n]\n# Table: supply\n[\n(id:INTEGER, Primary Key),\n(name:VARCHAR(50)),\n(type:supply_type),\n(affectation_igv:affectation_igv),\n(unit_of_measure:VARCHAR(10)),\n(current_stock:DECIMAL(10,2)),\n(minimum_stock:DECIMAL(10,2)),\n(last_cost:DECIMAL(10,2)),\n(average_cost:DECIMAL(10,2)),\n(active:BOOLEAN)\n]\n〖Foreign keys〗\npurchase_order_item.supply_id=supply.id",
+  "catalogos": {
+    "metricas": {
+      "ordered_quantity": {
+        "id": "ordered_quantity",
+        "domain": "purchases",
+        "definition": "Cantidad solicitada en órdenes de compra.",
+        "source": "purchase_order_item.quantity_ordered",
+        "aggregation": "SUM",
+        "status": "enabled"
+      },
+      "average_purchase_unit_price": {
+        "id": "average_purchase_unit_price",
+        "domain": "purchases",
+        "definition": "Precio unitario promedio registrado en purchase_order_item.",
+        "source": "purchase_order_item.unit_price",
+        "aggregation": "AVG",
+        "status": "enabled",
+        "introduced_in": "0.3"
+      }
+    },
+    "condiciones": {
+      "quantity_received_not_recorded": "purchase_order_item.quantity_received IS NULL. El valor nulo significa que no hay cantidad recibida registrada; no equivale a cantidad cero."
+    },
+    "dimensiones": {
+      "supply": {
+        "obligatorio": [
+          "supply.id"
+        ],
+        "predeterminado": [
+          "supply.name",
+          "supply.unit_of_measure"
+        ],
+        "opcional": [
+          "supply.type",
+          "supply.current_stock",
+          "supply.minimum_stock",
+          "supply.average_cost",
+          "supply.last_cost"
+        ]
+      }
+    },
+    "politicas": {
+      "P-ORD-1": {
+        "estado": "APROBADA",
+        "aplicacion": "edición mínima; 128 ítems",
+        "excepciones": {
+          "estado": "PROPUESTA_TECNICA",
+          "casos": [
+            "LB-GOLD-0068 (+variantes): declarar order_by del ranking",
+            "LB-GOLD-0092 (+variantes): declarar orden cronológico"
+          ],
+          "registros": 7
+        }
+      },
+      "P-ORD-2b": {
+        "estado": "PROPUESTA_TECNICA",
+        "naturaleza": "SEMANTICA (cambia filas en empates)",
+        "registros": 33,
+        "evidencia": "33/33 candidatos deterministas al invertir el orden de inserción; difieren del original solo en filas empatadas"
+      },
+      "P-NULL": {
+        "estado": "PROPUESTA_TECNICA",
+        "regla": "COALESCE(SUM(x),0) admitido solo si x es NOT NULL en el esquema (0 = sin movimientos, nunca oculta un desconocido)",
+        "registros_conformes": 27
+      },
+      "P-COMP": {
+        "estado": "PROPUESTA_TECNICA",
+        "vocabulario": "comparison_by_subject del catálogo; no de la validación",
+        "registros": 30
+      }
+    }
+  },
+  "descripcion_funcional": {
+    "evidencia": "Purchase order lines are rows of purchase_order_item; quantity_ordered is the requested quantity, unit_price the agreed price, and quantity_received stays NULL until a reception is recorded. A NULL received quantity is not zero.",
+    "lectura_del_contrato": "Intención: list sobre «purchase_order_item» (dominio purchases). Medidas solicitadas: ordered_quantity, average_purchase_unit_price. Una fila por: supply; mostrar la identidad de supply. Condiciones de negocio: quantity_received_not_recorded."
+  },
+  "criterios_aceptacion_negocio": [
+    "El resultado contiene exactamente las columnas de identidad de cada dimensión y las medidas pedidas",
+    "Las filas cumplen todas las condiciones, filtros y el período semiabierto",
+    "Sin orden solicitado, el orden no forma parte de la respuesta; con límite, el desempate es determinista",
+    "NULL no se trata como cero salvo regla explícita; un total sin movimientos vale 0 solo si la evidencia lo dice",
+    "La respuesta no depende de datos concretos: debe ser correcta para cualquier contenido de la base"
+  ],
+  "instrucciones": [
+    "No consulte el SQL Gold ni los fixtures ni los resultados del autor.",
+    "Proponga su SQL PostgreSQL de solo lectura.",
+    "Diseñe al menos 2 escenarios propios (datos sintéticos, FK coherentes) con sus resultados esperados calculados a mano o con código independiente de SQL; al menos uno debe producir filas.",
+    "Incluya casos límite: bordes del período, empates, NULL, umbrales de filtros (igual / por encima / por debajo).",
+    "Registre ambigüedades del contrato y su interpretación."
+  ],
+  "plantilla_respuesta": {
+    "id": "BDEV2-0007",
+    "revisor": "",
+    "revisor_humano_independiente": true,
+    "declaracion_independencia": "No he visto el SQL Gold, fixtures ni resultados del autor",
+    "sql": "",
+    "escenarios": [
+      {
+        "nombre": "",
+        "proposito": "",
+        "datos": {},
+        "esperado": {
+          "columnas": [],
+          "filas": []
+        },
+        "ordenado": false
+      }
+    ],
+    "casos_limite": [],
+    "interpretacion": "",
+    "ambiguedades_contrato": []
+  }
+}

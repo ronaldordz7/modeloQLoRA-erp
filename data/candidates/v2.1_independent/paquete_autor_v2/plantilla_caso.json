@@ -1,0 +1,60 @@
+{
+ "_formato": "Una línea JSON por caso; la última línea es la declaración (ver instrucciones).",
+ "id": "IND60-01  (IND60-01 … IND60-60, únicos)",
+ "categoria": "BASICA | INTERMEDIA | AVANZADA",
+ "pregunta": "Pregunta de negocio en español",
+ "request": {
+  "comparison": "…",
+  "conditions": "…",
+  "dimensions": "…",
+  "domain": "…",
+  "filters": "…",
+  "group_by": "…",
+  "intent": "…",
+  "limit": "…",
+  "metrics": "…",
+  "order_by": "…",
+  "subject": "…",
+  "time": "…"
+ },
+ "evidence": "Definiciones de negocio en inglés (sin SQL y sin la lista de columnas de salida)",
+ "sql_gold": "Una sola sentencia SELECT de PostgreSQL",
+ "salida": [
+  "columna_1",
+  "columna_2",
+  "…"
+ ],
+ "tablas_esperadas": [
+  "tabla_1",
+  "tabla_2"
+ ],
+ "escenarios": [
+  {
+   "nombre": "texto breve",
+   "tipos": [
+    "LIMITE_FECHAS"
+   ],
+   "datos": {
+    "tabla": [
+     {
+      "columna": "valor"
+     }
+    ]
+   },
+   "esperado": [
+    [
+     "valor col 1",
+     "valor col 2"
+    ]
+   ]
+  }
+ ],
+ "errores_habituales": [
+  {
+   "tipo": "uno de LIMITE_FECHAS | ERROR_JOIN | DUPLICACION_IMPORTES | ENTIDAD_SIN_ACTIVIDAD | VALORES_NULOS | UMBRAL_FILTRO",
+   "descripcion": "qué hace mal",
+   "sql": "SELECT incorrecto pero plausible"
+  }
+ ],
+ "notas": "opcional: ambigüedades o decisiones de interpretación"
+}

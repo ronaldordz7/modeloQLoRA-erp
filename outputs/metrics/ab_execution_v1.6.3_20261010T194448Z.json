@@ -1,0 +1,328 @@
+{
+  "experimento_origen": "ab_base_v1.6.3_20261010T194448Z.json",
+  "descripcion": "Igualdad de resultados sobre una sola instantánea; no demuestra equivalencia universal",
+  "configuracion": {
+    "solo_lectura": true,
+    "aislamiento": "REPEATABLE READ",
+    "statement_timeout_ms": 5000,
+    "lock_timeout_ms": 2000,
+    "max_filas_comparables": 2000,
+    "sin_datos_contables_en_reporte": true
+  },
+  "casos": [
+    {
+      "id": "LB-GOLD-0008",
+      "modalidades": {
+        "A": {
+          "estado": "ok",
+          "filas": 1,
+          "columnas": [
+            "total_orders"
+          ],
+          "excede_limite": false,
+          "segundos": 0.807,
+          "evaluacion": "coincide",
+          "motivo": "Mismos valores en la instantánea evaluada",
+          "alias_columnas_iguales": false
+        },
+        "B": {
+          "estado": "ok",
+          "filas": 1,
+          "columnas": [
+            "sales_order_count"
+          ],
+          "excede_limite": false,
+          "segundos": 0.852,
+          "evaluacion": "coincide",
+          "motivo": "Mismos valores en la instantánea evaluada",
+          "alias_columnas_iguales": true
+        }
+      },
+      "gold": {
+        "estado": "ok",
+        "filas": 1,
+        "columnas": [
+          "sales_order_count"
+        ],
+        "excede_limite": false,
+        "segundos": 0.842
+      }
+    },
+    {
+      "id": "LB-GOLD-0039",
+      "modalidades": {
+        "A": {
+          "estado": "ok",
+          "filas": 1,
+          "columnas": [
+            "total_journal_entries"
+          ],
+          "excede_limite": false,
+          "segundos": 0.789,
+          "evaluacion": "coincide",
+          "motivo": "Mismos valores en la instantánea evaluada",
+          "alias_columnas_iguales": false
+        },
+        "B": {
+          "estado": "ok",
+          "filas": 1,
+          "columnas": [
+            "journal_entry_count"
+          ],
+          "excede_limite": false,
+          "segundos": 0.861,
+          "evaluacion": "coincide",
+          "motivo": "Mismos valores en la instantánea evaluada",
+          "alias_columnas_iguales": true
+        }
+      },
+      "gold": {
+        "estado": "ok",
+        "filas": 1,
+        "columnas": [
+          "journal_entry_count"
+        ],
+        "excede_limite": false,
+        "segundos": 0.803
+      }
+    },
+    {
+      "id": "LB-GOLD-0026",
+      "modalidades": {
+        "A": {
+          "estado": "ok",
+          "filas": 6,
+          "columnas": [
+            "supply_id",
+            "supply_name",
+            "unit_of_measure",
+            "total_received_quantity"
+          ],
+          "excede_limite": false,
+          "segundos": 0.846,
+          "evaluacion": "incorrecto",
+          "motivo": "Cantidad de filas distinta",
+          "alias_columnas_iguales": false
+        },
+        "B": {
+          "estado": "ok",
+          "filas": 3,
+          "columnas": [
+            "supply_id",
+            "supply_name",
+            "received_quantity"
+          ],
+          "excede_limite": false,
+          "segundos": 0.816,
+          "evaluacion": "incorrecto",
+          "motivo": "Cantidad de columnas distinta",
+          "alias_columnas_iguales": false
+        }
+      },
+      "gold": {
+        "estado": "ok",
+        "filas": 3,
+        "columnas": [
+          "supply_id",
+          "name",
+          "unit_of_measure",
+          "received_quantity"
+        ],
+        "excede_limite": false,
+        "segundos": 0.854
+      }
+    },
+    {
+      "id": "LB-GOLD-0027",
+      "modalidades": {
+        "A": {
+          "estado": "ok",
+          "filas": 9,
+          "columnas": [
+            "item_id",
+            "supply_id",
+            "supply_name",
+            "ordered_quantity",
+            "received_quantity",
+            "difference"
+          ],
+          "excede_limite": false,
+          "segundos": 0.921,
+          "evaluacion": "incorrecto",
+          "motivo": "Cantidad de filas distinta",
+          "alias_columnas_iguales": false
+        },
+        "B": {
+          "estado": "ok",
+          "filas": 9,
+          "columnas": [
+            "supply_id",
+            "ordered_quantity",
+            "received_quantity",
+            "quantity_difference"
+          ],
+          "excede_limite": false,
+          "segundos": 0.95,
+          "evaluacion": "incorrecto",
+          "motivo": "Cantidad de columnas distinta",
+          "alias_columnas_iguales": false
+        }
+      },
+      "gold": {
+        "estado": "ok",
+        "filas": 0,
+        "columnas": [
+          "purchase_order_item_id",
+          "supply_id",
+          "name",
+          "ordered_quantity",
+          "received_quantity",
+          "quantity_difference"
+        ],
+        "excede_limite": false,
+        "segundos": 0.804
+      }
+    },
+    {
+      "id": "LB-GOLD-0046",
+      "modalidades": {
+        "A": {
+          "estado": "ok",
+          "filas": 1,
+          "columnas": [
+            "total_facturado_septiembre_2026",
+            "total_cobrado_septiembre_2026"
+          ],
+          "excede_limite": false,
+          "segundos": 0.803,
+          "evaluacion": "coincide",
+          "motivo": "Mismos valores en la instantánea evaluada",
+          "alias_columnas_iguales": false
+        },
+        "B": {
+          "estado": "ok",
+          "filas": 1,
+          "columnas": [
+            "invoiced_sales_total",
+            "sales_payments_total"
+          ],
+          "excede_limite": false,
+          "segundos": 0.837,
+          "evaluacion": "coincide",
+          "motivo": "Mismos valores en la instantánea evaluada",
+          "alias_columnas_iguales": true
+        }
+      },
+      "gold": {
+        "estado": "ok",
+        "filas": 1,
+        "columnas": [
+          "invoiced_sales_total",
+          "sales_payments_total"
+        ],
+        "excede_limite": false,
+        "segundos": 0.82
+      }
+    },
+    {
+      "id": "LB-GOLD-0047",
+      "modalidades": {
+        "A": {
+          "estado": "ok",
+          "filas": 1,
+          "columnas": [
+            "total_invoiced_sept_2026",
+            "total_paid_sept_2026"
+          ],
+          "excede_limite": false,
+          "segundos": 0.874,
+          "evaluacion": "coincide",
+          "motivo": "Mismos valores en la instantánea evaluada",
+          "alias_columnas_iguales": false
+        },
+        "B": {
+          "estado": "ok",
+          "filas": 1,
+          "columnas": [
+            "purchase_invoiced_total",
+            "purchase_payments_total"
+          ],
+          "excede_limite": false,
+          "segundos": 0.84,
+          "evaluacion": "incorrecto",
+          "motivo": "Valores distintos",
+          "alias_columnas_iguales": true
+        }
+      },
+      "gold": {
+        "estado": "ok",
+        "filas": 1,
+        "columnas": [
+          "purchase_invoiced_total",
+          "purchase_payments_total"
+        ],
+        "excede_limite": false,
+        "segundos": 1.05
+      }
+    },
+    {
+      "id": "LB-GOLD-0003",
+      "modalidades": {
+        "A": {
+          "estado": "ok",
+          "filas": 3,
+          "columnas": [
+            "id",
+            "name",
+            "unit_of_measure",
+            "current_stock",
+            "minimum_stock"
+          ],
+          "excede_limite": false,
+          "segundos": 0.766,
+          "evaluacion": "coincide",
+          "motivo": "Mismos valores en la instantánea evaluada",
+          "alias_columnas_iguales": true
+        },
+        "B": {
+          "estado": "ok",
+          "filas": 3,
+          "columnas": [
+            "id",
+            "name",
+            "current_stock",
+            "minimum_stock"
+          ],
+          "excede_limite": false,
+          "segundos": 0.856,
+          "evaluacion": "incorrecto",
+          "motivo": "Cantidad de columnas distinta",
+          "alias_columnas_iguales": false
+        }
+      },
+      "gold": {
+        "estado": "ok",
+        "filas": 3,
+        "columnas": [
+          "id",
+          "name",
+          "unit_of_measure",
+          "current_stock",
+          "minimum_stock"
+        ],
+        "excede_limite": false,
+        "segundos": 1.229
+      }
+    }
+  ],
+  "resumen": {
+    "A": {
+      "coincide": 5,
+      "incorrecto": 2
+    },
+    "B": {
+      "coincide": 3,
+      "incorrecto": 4
+    }
+  }
+}

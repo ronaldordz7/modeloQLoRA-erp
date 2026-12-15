@@ -1,0 +1,93 @@
+{
+  "version": "2.0-phase3",
+  "supersedes_for_decisions": "configs/canonical_policies_v2.0.json (se conserva sin cambios por trazabilidad)",
+  "evidence": {
+    "equivalence": "audits/v2.0_phase3/equivalence_results_20261107T151935Z.json (PostgreSQL 16 aislado, 8 escenarios sintéticos)",
+    "p_dim_usage": "audits/v2.0_phase3/p_dim_usage.json",
+    "p_ord_inventory": "audits/v2.0_phase3/p_ord_inventory.json",
+    "p_metric_review": "audits/v2.0_phase3/p_metric_review.json",
+    "p_comp_validation": "audits/v2.0_phase3/p_comp_validation.json"
+  },
+  "policies": {
+    "P-ORD-1": {
+      "decision": "APROBADA (objetivo de diseño) — aplicada solo con edición mínima y EX no vacía",
+      "evidence": "52 registros con transformación equivalente en filas, esquema y tipos; LB-GOLD-0068 (LIMIT) cambia filas al quitar ORDER BY; LB-GOLD-0092 (serie temporal) solo cambia la presentación.",
+      "requires_approval": [
+        "LB-GOLD-0068: declarar order_by en el contrato (ranking con LIMIT y order_by=[])",
+        "LB-GOLD-0092: ¿una serie temporal debe declarar el orden cronológico en order_by? Recomendado: sí."
+      ]
+    },
+    "P-ORD-2": {
+      "decision": "APROBADA sin LIMIT. Con LIMIT: RECOMENDADO desempate obligatorio por PK de la entidad (P-ORD-2b).",
+      "evidence": "Ninguno de los 9 rankings con LIMIT del Gold es determinista por PK. Con datos densos, sustituir/añadir PK cambia filas en LB-GOLD-0023, 0054 y 0082. El Gold actual devuelve resultados dependientes del plan en empates.",
+      "change_type_with_limit": "SEMANTICA (cambia filas en empates) — no automático",
+      "requires_approval": ["Aprobar P-ORD-2b y reescribir los 9 rankings con desempate por PK (0010, 0016, 0017, 0023, 0025, 0054, 0057, 0068, 0082)"]
+    },
+    "P-ORD-3": {"decision": "PROPUESTA — NULLS sin efecto demostrable (LB-GOLD-0064)", "requires_approval": ["Aprobar P-ORD-3"]},
+    "P-ORD-4": {
+      "decision": "PENDIENTE — orden por dimensión de entidad",
+      "recommendation": "Ordenar por el campo descriptivo predeterminado (name; code en cuentas). Afecta LB-GOLD-0029, 0036, 0041.",
+      "requires_approval": ["Columna canónica de orden por dimensión"]
+    },
+    "P-DIM": {
+      "decision": "CATÁLOGO EN TRES NIVELES — no se elimina ninguna columna por ausencia del catálogo provisional",
+      "tiers": {
+        "supply": {"obligatorio": ["supply.id"], "predeterminado": ["supply.name", "supply.unit_of_measure"], "opcional": ["supply.type", "supply.current_stock", "supply.minimum_stock", "supply.average_cost", "supply.last_cost"]},
+        "dish": {"obligatorio": ["dish.id"], "predeterminado": ["dish.name"], "opcional": []},
+        "payment_type": {"obligatorio": ["payment_type.id"], "predeterminado": ["payment_type.name"], "opcional": []},
+        "customer": {"obligatorio": ["customer.id"], "predeterminado": ["customer.first_name", "customer.last_name"], "predeterminado_recomendado": ["customer.document_number"], "opcional": []},
+        "supplier": {"obligatorio": ["supplier.id"], "predeterminado": ["supplier.business_name"], "predeterminado_recomendado": ["supplier.ruc"], "opcional": []},
+        "sales_invoice": {"obligatorio": ["sales_invoice.id"], "predeterminado": ["sales_invoice.series", "sales_invoice.number"], "predeterminado_recomendado": ["sales_invoice.voucher_type"], "opcional": ["sales_invoice.issued_at", "sales_invoice.subtotal", "sales_invoice.igv"]},
+        "purchase_invoice": {"obligatorio": ["purchase_invoice.id"], "predeterminado": ["purchase_invoice.series", "purchase_invoice.number"], "predeterminado_recomendado": ["purchase_invoice.voucher_type"], "opcional": ["purchase_invoice.issued_at"]},
+        "journal_entry": {"obligatorio": ["journal_entry.id"], "predeterminado": ["journal_entry.entry_date"], "predeterminado_recomendado": ["journal_entry.code"], "opcional": []},
+        "accounting_account": {"obligatorio": ["accounting_account.id"], "predeterminado": ["accounting_account.code", "accounting_account.name"], "opcional": ["accounting_account.type"]},
+        "sales_order": {"obligatorio": ["sales_order.id"], "predeterminado": ["sales_order.code"], "opcional": []}
+      },
+      "tier_rules": {
+        "obligatorio": "Siempre en la salida cuando la dimensión es explícita (PK; permite agrupar sin ambigüedad).",
+        "predeterminado": "Incluido por defecto; su ausencia es una revisión técnica (LB-GOLD-0076, 0077, 0102, 0103, 0112, 0113).",
+        "predeterminado_recomendado": "Identificador de negocio observado de forma sistemática en el Gold (voucher_type 14 casos, document_number 6/6, ruc 6/9, código de asiento 7/7). Requiere aprobación de negocio; mientras tanto se conserva.",
+        "opcional": "Solo si el contrato lo pide o una evidencia lo justifica. NO se elimina automáticamente: se marca para decisión."
+      },
+      "evidence": "De las 51 eliminaciones propuestas en la Fase 2, 40 eran identificadores de negocio (predeterminado_recomendado). Aplicar el catálogo provisional habría quitado información legítima.",
+      "exception": "saldo_cuenta: salida contractual exacta account_code, account_type, total_debit, total_credit (P-DIM-EXC).",
+      "requires_approval": ["Promover los cuatro identificadores recomendados", "Política para atributos opcionales: proyección mínima o conservación"]
+    },
+    "P-METRIC": {
+      "decision": "RECOMENDADO: métricas por fila nuevas; total_debit/total_credit conservan su significado (SUM)",
+      "proposed_metrics": {
+        "line_debit": {"source": "journal_entry_detail.debit", "aggregation": null, "grain": "journal_entry_detail", "aggregate_counterpart": "total_debit"},
+        "line_credit": {"source": "journal_entry_detail.credit", "aggregation": null, "grain": "journal_entry_detail", "aggregate_counterpart": "total_credit"}
+      },
+      "cases": {
+        "LB-GOLD-0040": "Listado por línea coherente (sin agregación, joins N:1 desde la línea). Sujeto 'accounting_account' no coincide con el grano: revisar sujeto.",
+        "LB-GOLD-0089": "Igual que 0040; la evidencia enumera debe/haber por línea.",
+        "LB-GOLD-0093": "Coherente: sujeto journal_entry_detail.",
+        "LB-GOLD-0094": "Coherente; el filtro usa el campo físico 'debit' -> recomendar 'line_debit'.",
+        "LB-GOLD-0095": "Coherente; el filtro usa 'credit' -> recomendar 'line_credit'."
+      },
+      "sql_change": "Renombrar alias de salida a line_debit/line_credit (ESQUEMA_SALIDA, sin cambio de filas ni valores).",
+      "requires_approval": ["Catalogar line_debit/line_credit", "Corregir sujeto de 0040/0089"]
+    },
+    "P-NULL": {
+      "decision": "MATRIZ POR FUNCIÓN Y CONTEXTO (ver docs/datasets/v2.0_fase3_cierre.md §3)",
+      "evidence": "Quitar COALESCE en los 9 casos produce diferencias EXCLUSIVAMENTE NULL frente a 0 (escenarios skew/empty_children/dense): la decisión es semántica.",
+      "recommendation": "Sumas de importes por entidad sobre relación opcional (pagos o asientos de una factura/cliente/proveedor existente) = 0, acompañadas de un conteo que distinga 'sin registros' (como ya exige la evidencia de 0005/0049). Respaldo: condition_catalog.payment_difference_nonzero define COALESCE(SUM(pago),0).",
+      "cases": ["LB-GOLD-0005", "0018", "0049", "0100", "0101", "0102", "0103", "0112", "0113"],
+      "requires_approval": ["null_by_metric = zero_when_no_related_rows para sumas de importes por entidad existente"]
+    },
+    "P-COMP": {
+      "decision": "ESPECIFICACIÓN DEFINIDA; 7/7 borradores la cumplen",
+      "spec": {
+        "shape": "comparison = null | {\"metrics\": [m1, m2, ...], \"type\": T}",
+        "type": "Uno de request_contract_v1.1_policies_draft.comparison_by_subject (side_by_side_metric_comparison, grouped_side_by_side_comparison, per_invoice_metric_difference, per_group_quantity_comparison)",
+        "metrics": "≥2 métricas distintas, todas en request.metrics, habilitadas en el catálogo y con su fuente presente en el esquema del caso",
+        "difference_types": "Requieren en request.metrics una métrica 'computed' del catálogo cuya expresión relacione los operandos con '-'. No se introducen operadores ni claves nuevas.",
+        "grouped": "grouped_side_by_side_comparison requiere group_by no vacío"
+      },
+      "source_constraint": "Diseñada desde el catálogo; no se usaron los casos de validación histórica.",
+      "requires_approval": ["Vocabulario 'type' y forma del objeto", "Aplicar a los 7 casos (cambia la entrada del modelo)"]
+    },
+    "P-STY": {"decision": "PROPUESTA — no aplicada a ningún registro; el grupo 2 usa edición mínima del texto original"}
+  }
+}

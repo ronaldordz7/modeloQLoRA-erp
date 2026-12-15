@@ -1,0 +1,36 @@
+{
+  "scope": "Prueba funcional preliminar de 4 cuentas de octubre 2026; NO EX oficial ni TS/VES",
+  "period": "2026-10",
+  "cases": 4,
+  "generated_under": "prompt compacto; inferencia greedy",
+  "policy": "P-4 aplicada a Gold y prediccion; validacion estricta read-only",
+  "results": {
+    "v19": {
+      "pass": 4,
+      "blocked": 0,
+      "fail": 0,
+      "cases": [
+        {
+          "id": "OCT-2026-01",
+          "status": "PASS",
+          "reason": "coincide"
+        },
+        {
+          "id": "OCT-2026-02",
+          "status": "PASS",
+          "reason": "coincide"
+        },
+        {
+          "id": "OCT-2026-03",
+          "status": "PASS",
+          "reason": "coincide"
+        },
+        {
+          "id": "OCT-2026-04",
+          "status": "PASS",
+          "reason": "coincide"
+        }
+      ]
+    }
+  }
+}

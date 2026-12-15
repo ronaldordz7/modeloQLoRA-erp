@@ -1,0 +1,68 @@
+{
+ "total_casos": {
+  "min": 60,
+  "max": 60
+ },
+ "categorias": {
+  "BASICA": {
+   "min": 20,
+   "max": 20
+  },
+  "INTERMEDIA": {
+   "min": 20,
+   "max": 20
+  },
+  "AVANZADA": {
+   "min": 20,
+   "max": 20
+  }
+ },
+ "tipos_escenario": [
+  "LIMITE_FECHAS",
+  "ERROR_JOIN",
+  "DUPLICACION_IMPORTES",
+  "ENTIDAD_SIN_ACTIVIDAD",
+  "VALORES_NULOS",
+  "UMBRAL_FILTRO"
+ ],
+ "minimo_casos_por_tipo": {
+  "LIMITE_FECHAS": 12,
+  "ERROR_JOIN": 15,
+  "DUPLICACION_IMPORTES": 6,
+  "ENTIDAD_SIN_ACTIVIDAD": 6,
+  "VALORES_NULOS": 6,
+  "UMBRAL_FILTRO": 10
+ },
+ "por_caso": {
+  "escenarios_min": 2,
+  "errores_habituales_min": 2,
+  "escenario_con_filas_min": 1
+ },
+ "criterios_dificultad": {
+  "BASICA": "sin agregaciones, GROUP BY, HAVING, CTE, subconsultas, EXISTS ni autouniones; como máximo 2 tablas",
+  "INTERMEDIA": "con agregación o GROUP BY; sin CTE, EXISTS ni autouniones; como máximo 3 tablas",
+  "AVANZADA": "con CTE, EXISTS/NOT EXISTS, jerarquía (autounión) o al menos 3 tablas relacionadas"
+ },
+ "minimo_estructuras_por_dificultad": {
+  "BASICA": {
+   "WHERE": 12,
+   "JOIN": 6
+  },
+  "INTERMEDIA": {
+   "GROUP_BY": 12,
+   "FECHAS": 6,
+   "HAVING": 2
+  },
+  "AVANZADA": {
+   "CTE": 4,
+   "EXISTS": 4,
+   "JERARQUIA": 3,
+   "MULTIPLES_RELACIONES": 4
+  }
+ },
+ "diversidad": {
+  "tablas_distintas_total": 12,
+  "tablas_distintas_por_dificultad": 6,
+  "max_casos_por_tabla": 24
+ }
+}

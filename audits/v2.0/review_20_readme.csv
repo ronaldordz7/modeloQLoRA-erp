@@ -1,0 +1,21 @@
+id,tipo,intencion,resumen_revision,estado,probado_sintetico
+LB-V20-NEW-001,CTE,aggregate,CTE filtra líneas del período y luego agrupa por cuenta,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-002,CTE,aggregate,CTE suma primero por asiento y luego por libro,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-003,CTE,ranking,Ranking de tres cuentas por débitos con desempate,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-004,CTE,list,CTE anti-join: cuentas sin movimiento en período,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-005,CTE,aggregate,CTE agrupación en dos niveles,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-006,CTE,comparison,CTE compara dos períodos mediante SUM CASE,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-007,CTE,aggregate,CTE cuenta asientos sin duplicarlos por detalle,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-008,CTE,list,CTE detecta asientos cuyo debe y haber difieren; revisar soporte del contrato,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-009,CTE,timeseries,CTE agrupa serie temporal por día y tipo,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-010,CTE,list,CTE filtro agregado después de CTE,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-011,CTE,list,CTE compara dos agregados por cuenta,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-012,CTE,aggregate,CTE DISTINCT y cuenta cuentas únicas por libro,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-013,JOIN,list,"3 tablas, proyección mínima y desempate estable",PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-014,JOIN,aggregate,JOIN 3 tablas con GROUP BY doble,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-015,JOIN,list,LEFT JOIN y anti-join a nivel de toda la vida,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-016,JOIN,list,Self-join parent-child,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-017,SELECT_ORDER,aggregate,Sin columnas ni ORDER BY extra,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-018,SELECT_ORDER,aggregate,Proyección de saldo sin cálculo del saldo; NO es ruta saldo_cuenta,PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-019,SELECT_ORDER,ranking,"ORDER BY explícito, LIMIT 2 y desempate",PENDIENTE_REVISION_NEGOCIO,PENDIENTE
+LB-V20-NEW-020,SELECT_ORDER,list,Proyección limitada sin ORDER BY,PENDIENTE_REVISION_NEGOCIO,PENDIENTE

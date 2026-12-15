@@ -1,0 +1,7 @@
+{
+  "mode": "smoke",
+  "optimizer_steps": 2,
+  "train_loss_mean": 0.5494212917983532,
+  "peak_vram_gib": 8.717508316040039,
+  "validation_loss": null
+}

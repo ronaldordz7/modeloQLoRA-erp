@@ -1,0 +1,133 @@
+{
+  "id": "BDEV2-0003",
+  "family_id": "FAM-SAL-PAYDAY-COUNT",
+  "contrato": {
+    "comparison": null,
+    "conditions": [],
+    "dimensions": [
+      "payment_day"
+    ],
+    "domain": "sales",
+    "filters": [],
+    "group_by": [
+      "payment_day"
+    ],
+    "intent": "timeseries",
+    "limit": null,
+    "metrics": [
+      "sales_payment_count"
+    ],
+    "order_by": [
+      {
+        "direction": "asc",
+        "field": "payment_day"
+      }
+    ],
+    "subject": "sales_payment",
+    "time": {
+      "concept": "sales_payment_date",
+      "start": "2027-02-01",
+      "end_exclusive": "2027-02-08",
+      "grain": "day"
+    }
+  },
+  "esquema_mschema": "〖DB_ID〗 los_betos\n〖Schema〗\n# Table: sales_payment\n[\n(id:INTEGER, Primary Key),\n(sales_invoice_id:INTEGER),\n(payment_type_id:INTEGER),\n(amount:DECIMAL(7,2)),\n(paid_at:TIMESTAMP)\n]",
+  "catalogos": {
+    "metricas": {
+      "sales_payment_count": {
+        "id": "sales_payment_count",
+        "domain": "sales",
+        "definition": "Cantidad de registros de cobro/pago de ventas.",
+        "source": "sales_payment.id",
+        "aggregation": "COUNT",
+        "status": "enabled",
+        "introduced_in": "0.3"
+      }
+    },
+    "condiciones": {},
+    "dimensiones": {
+      "payment_day": {
+        "kind": "date_bucket",
+        "output_fields": [
+          "payment_day"
+        ],
+        "semantics": {
+          "definition": "Día calendario derivado de sales_payment.paid_at; agrupar y ordenar por día.",
+          "source_column": "sales_payment.paid_at",
+          "date_grain": "day",
+          "expression": "CAST(sales_payment.paid_at AS DATE)"
+        }
+      }
+    },
+    "politicas": {
+      "P-ORD-1": {
+        "estado": "APROBADA",
+        "aplicacion": "edición mínima; 128 ítems",
+        "excepciones": {
+          "estado": "PROPUESTA_TECNICA",
+          "casos": [
+            "LB-GOLD-0068 (+variantes): declarar order_by del ranking",
+            "LB-GOLD-0092 (+variantes): declarar orden cronológico"
+          ],
+          "registros": 7
+        }
+      },
+      "P-ORD-2b": {
+        "estado": "PROPUESTA_TECNICA",
+        "naturaleza": "SEMANTICA (cambia filas en empates)",
+        "registros": 33,
+        "evidencia": "33/33 candidatos deterministas al invertir el orden de inserción; difieren del original solo en filas empatadas"
+      },
+      "P-NULL": {
+        "estado": "PROPUESTA_TECNICA",
+        "regla": "COALESCE(SUM(x),0) admitido solo si x es NOT NULL en el esquema (0 = sin movimientos, nunca oculta un desconocido)",
+        "registros_conformes": 27
+      },
+      "P-COMP": {
+        "estado": "PROPUESTA_TECNICA",
+        "vocabulario": "comparison_by_subject del catálogo; no de la validación",
+        "registros": 30
+      }
+    }
+  },
+  "descripcion_funcional": {
+    "evidencia": "A sales payment is a row of sales_payment; its calendar day is the date part of sales_payment.paid_at. Days without payments are not listed.",
+    "lectura_del_contrato": "Intención: timeseries sobre «sales_payment» (dominio sales). Medidas solicitadas: sales_payment_count. Una fila por: payment_day; mostrar la identidad de payment_day. Período: desde 2027-02-01 (incluido) hasta 2027-02-08 (excluido), concepto sales_payment_date, grano day. Resultado ordenado por: payment_day (asc)."
+  },
+  "criterios_aceptacion_negocio": [
+    "El resultado contiene exactamente las columnas de identidad de cada dimensión y las medidas pedidas",
+    "Las filas cumplen todas las condiciones, filtros y el período semiabierto",
+    "Sin orden solicitado, el orden no forma parte de la respuesta; con límite, el desempate es determinista",
+    "NULL no se trata como cero salvo regla explícita; un total sin movimientos vale 0 solo si la evidencia lo dice",
+    "La respuesta no depende de datos concretos: debe ser correcta para cualquier contenido de la base"
+  ],
+  "instrucciones": [
+    "No consulte el SQL Gold ni los fixtures ni los resultados del autor.",
+    "Proponga su SQL PostgreSQL de solo lectura.",
+    "Diseñe al menos 2 escenarios propios (datos sintéticos, FK coherentes) con sus resultados esperados calculados a mano o con código independiente de SQL; al menos uno debe producir filas.",
+    "Incluya casos límite: bordes del período, empates, NULL, umbrales de filtros (igual / por encima / por debajo).",
+    "Registre ambigüedades del contrato y su interpretación."
+  ],
+  "plantilla_respuesta": {
+    "id": "BDEV2-0003",
+    "revisor": "",
+    "revisor_humano_independiente": true,
+    "declaracion_independencia": "No he visto el SQL Gold, fixtures ni resultados del autor",
+    "sql": "",
+    "escenarios": [
+      {
+        "nombre": "",
+        "proposito": "",
+        "datos": {},
+        "esperado": {
+          "columnas": [],
+          "filas": []
+        },
+        "ordenado": false
+      }
+    ],
+    "casos_limite": [],
+    "interpretacion": "",
+    "ambiguedades_contrato": []
+  }
+}

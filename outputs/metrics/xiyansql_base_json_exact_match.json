@@ -1,0 +1,147 @@
+{
+  "evaluation": "Text-to-SQL Exact Match (validation, JSON request 1.0)",
+  "model": "xiyansql_base_json",
+  "validation": "data/raw/xiyansql_v1.6.3/splits/validation_7_frozen.jsonl",
+  "validation_sha256": "1522afad2f8d462413672f33c81ff7d47e9f2abf0c66c8550ba4a646e3cd2f56",
+  "base_prediction_source": "outputs/metrics/ab_base_v1.6.3_20261010T194448Z.json",
+  "cases_count": 7,
+  "metrics": {
+    "exact_match_textual": {
+      "correct": 0,
+      "total": 7,
+      "percent": 0.0
+    },
+    "exact_match_normalized": {
+      "correct": 0,
+      "total": 7,
+      "percent": 0.0
+    },
+    "normalized_not_evaluable_count": 0,
+    "execution_accuracy_historical": {
+      "correct": 3,
+      "total": 7,
+      "percent": 42.86
+    }
+  },
+  "existing_execution_report": "xiyansql_v171_json_v10_semantic_qlora_execution.json",
+  "cases": [
+    {
+      "id": "LB-GOLD-0008",
+      "gold_sql": "SELECT COUNT(so.id) AS sales_order_count FROM sales_order AS so WHERE so.ordered_at >= TIMESTAMP '2026-09-01 00:00:00' AND so.ordered_at < TIMESTAMP '2026-10-01 00:00:00';",
+      "predicted_sql": "SELECT COUNT(*) AS sales_order_count FROM sales_order WHERE ordered_at >= '2026-09-01' AND ordered_at < '2026-10-01';",
+      "exact_match_textual": false,
+      "exact_match_normalized": false,
+      "first_token_difference": {
+        "token_index_zero_based": 3,
+        "gold": "so",
+        "predicted": "*"
+      },
+      "normalization_error": null,
+      "execution_status_existing_report": "coincide",
+      "generation_seconds": null
+    },
+    {
+      "id": "LB-GOLD-0039",
+      "gold_sql": "SELECT COUNT(je.id) AS journal_entry_count FROM journal_entry AS je WHERE je.entry_date >= DATE '2026-09-01' AND je.entry_date < DATE '2026-10-01';",
+      "predicted_sql": "SELECT COUNT(*) AS journal_entry_count FROM journal_entry WHERE entry_date >= '2026-09-01' AND entry_date < '2026-10-01';",
+      "exact_match_textual": false,
+      "exact_match_normalized": false,
+      "first_token_difference": {
+        "token_index_zero_based": 3,
+        "gold": "je",
+        "predicted": "*"
+      },
+      "normalization_error": null,
+      "execution_status_existing_report": "coincide",
+      "generation_seconds": null
+    },
+    {
+      "id": "LB-GOLD-0026",
+      "gold_sql": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, SUM(poi.quantity_received) AS received_quantity FROM purchase_order_item AS poi JOIN supply AS s ON s.id = poi.supply_id GROUP BY s.id, s.name, s.unit_of_measure ORDER BY received_quantity DESC NULLS LAST;",
+      "predicted_sql": "SELECT s.id AS supply_id, s.name AS supply_name, SUM(poi.quantity_received) AS received_quantity FROM supply s JOIN purchase_order_item poi ON s.id = poi.supply_id GROUP BY s.id, s.name ORDER BY received_quantity DESC;",
+      "exact_match_textual": false,
+      "exact_match_normalized": false,
+      "first_token_difference": {
+        "token_index_zero_based": 10,
+        "gold": ",",
+        "predicted": "as"
+      },
+      "normalization_error": null,
+      "execution_status_existing_report": "incorrecto",
+      "generation_seconds": null
+    },
+    {
+      "id": "LB-GOLD-0027",
+      "gold_sql": "SELECT poi.id AS purchase_order_item_id, s.id AS supply_id, s.name, poi.quantity_ordered AS ordered_quantity, poi.quantity_received AS received_quantity, poi.quantity_ordered - poi.quantity_received AS quantity_difference FROM purchase_order_item AS poi JOIN supply AS s ON s.id = poi.supply_id WHERE poi.quantity_received IS NOT NULL AND poi.quantity_ordered <> poi.quantity_received ORDER BY quantity_difference DESC;",
+      "predicted_sql": "SELECT p.supply_id AS supply_id, p.quantity_ordered AS ordered_quantity, p.quantity_received AS received_quantity, (p.quantity_ordered - p.quantity_received) AS quantity_difference FROM purchase_order_item p WHERE p.quantity_received IS NOT NULL ORDER BY quantity_difference DESC;",
+      "exact_match_textual": false,
+      "exact_match_normalized": false,
+      "first_token_difference": {
+        "token_index_zero_based": 1,
+        "gold": "poi",
+        "predicted": "p"
+      },
+      "normalization_error": null,
+      "execution_status_existing_report": "incorrecto",
+      "generation_seconds": null
+    },
+    {
+      "id": "LB-GOLD-0046",
+      "gold_sql": "WITH invoiced AS (     SELECT SUM(si.total_amount) AS invoiced_sales_total     FROM sales_invoice AS si     WHERE si.issued_at >= DATE '2026-09-01'       AND si.issued_at < DATE '2026-10-01' ), paid AS (     SELECT SUM(sp.amount) AS sales_payments_total     FROM sales_payment AS sp     WHERE sp.paid_at >= TIMESTAMP '2026-09-01 00:00:00'       AND sp.paid_at < TIMESTAMP '2026-10-01 00:00:00' ) SELECT     COALESCE(i.invoiced_sales_total, 0) AS invoiced_sales_total,     COALESCE(p.sales_payments_total, 0) AS sales_payments_total FROM invoiced AS i CROSS JOIN paid AS p;",
+      "predicted_sql": "WITH invoiced_sales AS ( SELECT SUM(total_amount) AS invoiced_sales_total FROM sales_invoice WHERE issued_at >= '2026-09-01' AND issued_at < '2026-10-01' ), sales_payments AS ( SELECT SUM(amount) AS sales_payments_total FROM sales_payment WHERE paid_at >= '2026-09-01' AND paid_at < '2026-10-01' ) SELECT (SELECT invoiced_sales_total FROM invoiced_sales) AS invoiced_sales_total, (SELECT sales_payments_total FROM sales_payments) AS sales_payments_total;",
+      "exact_match_textual": false,
+      "exact_match_normalized": false,
+      "first_token_difference": {
+        "token_index_zero_based": 1,
+        "gold": "invoiced",
+        "predicted": "invoiced_sales"
+      },
+      "normalization_error": null,
+      "execution_status_existing_report": "coincide",
+      "generation_seconds": null
+    },
+    {
+      "id": "LB-GOLD-0047",
+      "gold_sql": "WITH invoiced AS (     SELECT SUM(pi.total_amount) AS purchase_invoiced_total     FROM purchase_invoice AS pi     WHERE pi.issued_at >= DATE '2026-09-01'       AND pi.issued_at < DATE '2026-10-01' ), paid AS (     SELECT SUM(pp.amount) AS purchase_payments_total     FROM purchase_payment AS pp     WHERE pp.paid_at >= TIMESTAMP '2026-09-01 00:00:00'       AND pp.paid_at < TIMESTAMP '2026-10-01 00:00:00' ) SELECT     COALESCE(i.purchase_invoiced_total, 0) AS purchase_invoiced_total,     COALESCE(p.purchase_payments_total, 0) AS purchase_payments_total FROM invoiced AS i CROSS JOIN paid AS p;",
+      "predicted_sql": "WITH invoiced_purchases AS ( SELECT SUM(total_amount) AS purchase_invoiced_total FROM purchase_invoice WHERE issued_at >= '2026-09-01' AND issued_at < '2026-10-01' ), payments AS ( SELECT SUM(amount) AS purchase_payments_total FROM purchase_payment WHERE paid_at >= '2026-09-01' AND paid_at < '2026-10-01' ) SELECT (SELECT purchase_invoiced_total FROM invoiced_purchases) AS purchase_invoiced_total, (SELECT purchase_payments_total FROM payments) AS purchase_payments_total;",
+      "exact_match_textual": false,
+      "exact_match_normalized": false,
+      "first_token_difference": {
+        "token_index_zero_based": 1,
+        "gold": "invoiced",
+        "predicted": "invoiced_purchases"
+      },
+      "normalization_error": null,
+      "execution_status_existing_report": "incorrecto",
+      "generation_seconds": null
+    },
+    {
+      "id": "LB-GOLD-0003",
+      "gold_sql": "SELECT s.id, s.name, s.unit_of_measure, s.current_stock, s.minimum_stock FROM supply AS s WHERE s.current_stock <= s.minimum_stock ORDER BY s.current_stock ASC;",
+      "predicted_sql": "SELECT id, name, current_stock, minimum_stock FROM supply WHERE current_stock <= minimum_stock ORDER BY current_stock ASC;",
+      "exact_match_textual": false,
+      "exact_match_normalized": false,
+      "first_token_difference": {
+        "token_index_zero_based": 1,
+        "gold": "s",
+        "predicted": "id"
+      },
+      "normalization_error": null,
+      "execution_status_existing_report": "incorrecto",
+      "generation_seconds": null
+    }
+  ],
+  "metric_definitions": {
+    "exact_match_textual": "Coincidencia del SQL completo tras eliminar solo espacios al inicio y al final.",
+    "exact_match_normalized": "Coincidencia de tokens: ignora espacios, mayúsculas de identificadores no citados y punto y coma final; preserva expresiones, alias, literales y orden.",
+    "execution_accuracy_historical": "Resultado de ejecución en reporte preexistente; NO se volvió a consultar PostgreSQL."
+  },
+  "limitations": [
+    "EM textual/normalizado es estricto: SQL distintos pero equivalentes pueden obtener 0.",
+    "EM normalizado léxico NO es Exact Set Match estructural de Spider ni equivalencia semántica.",
+    "Solo 7 casos de validación empleados anteriormente para desarrollar modelos; no es test final.",
+    "No se evalúa la conversión previa de lenguaje natural a request JSON."
+  ],
+  "no_database_queries_executed": true,
+  "test_split_used": false
+}

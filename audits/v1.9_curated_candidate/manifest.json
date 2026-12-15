@@ -1,0 +1,34 @@
+{
+  "status": "EXPERIMENTAL_CANDIDATE__STRUCTURAL_60_PENDING_SEMANTIC_REVIEW",
+  "experiment_id": "xiyansql_v19_curated_candidate",
+  "size": 400,
+  "partition": {
+    "original_gold": 100,
+    "temporal_verified_derivations": 216,
+    "saldo_contract_synthetic": 24,
+    "structural_semantic_review_pending": 60
+  },
+  "components": {
+    "cte_examples": 43,
+    "cte_original_parent_families": 13,
+    "candidate_structural_types": {
+      "HAVING": 20,
+      "LIMIT3": 20,
+      "REVERSE_ORDER": 20
+    }
+  },
+  "selection": "All original Gold; all 30 existing temporal CTE; additional 186 temporals balanced round-robin by family; all 24 saldo contract; 60 structural from quality patch.",
+  "source_sha256": {
+    "base400": "081394f7ff24b07e7ddc445ebf900f6daaba265bd94d237467ef3bf9a3cb19c9",
+    "patch400": "68141fe2ad2e2d2b34a2e8bb24d1ede4714b59ff08f5ddf666fe2590e59c7557",
+    "saldo424": "7dfa47d9d23bbccce676b08f0c389acced1d9808d29b067e38d0d1c74c1899d1",
+    "validation7": "163d89ff116c219d843c9ab4e91430c2a2d472fad6004bc58738d37c740f0e43"
+  },
+  "train_sha256": "1dfd7d52efa5880b3cf2f6186b95b07207c5c1f35fa0360a65ff75d1749cbd7e",
+  "evaluation": "Seven historical validation records untouched, not included. Frozen test not included, not read. Independent Gold benchmark still needed.",
+  "semantic_limits": "60 structural variants match prior mechanical transformations but remain unverified against complete business semantics, missing dish/supply in shared PostgreSQL. 24 saldo are one family with synthetic dates/codes, not independently varied Gold.",
+  "no_erp_changes": true,
+  "no_db_changes": true,
+  "model_start": "New LoRA trained from XiYanSQL base (no adapter warm-start). Keep v1.8.3 adapter as separate comparator and possible later warm-start experiment.",
+  "notes": "This candidate is for a controlled experiment, not a certified Gold benchmark. No accuracy improvements are claimed."
+}

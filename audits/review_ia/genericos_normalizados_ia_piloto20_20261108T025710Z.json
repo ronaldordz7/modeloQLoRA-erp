@@ -1,0 +1,1878 @@
+{
+  "base": "comparacion_ia_piloto20_20261108T025634Z.json",
+  "metodo": "Gold proyectado a columnas emparejadas por valor/nombre; SQL IA renombrado a nombres Gold; escenarios genéricos de pg_equivalence",
+  "casos": {
+    "BDEV2-0001": {
+      "estado_normalizado": "INCONCLUSO_SIN_FILAS",
+      "columnas_gold_omitidas": [
+        "document_number"
+      ],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "INCONCLUSO_SIN_FILAS",
+        "escenarios_con_filas": [],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0002": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "boundaries",
+          "skew",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0003": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "EQUIVALENTE_EN_ESCENARIOS",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "nulls",
+          "boundaries",
+          "skew",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0004": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "empty_period",
+          "boundaries",
+          "skew",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 6,
+            "n_propuesto": 6,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 8,
+            "n_propuesto": 8,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 8,
+            "n_propuesto": 8,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 7,
+            "n_propuesto": 7,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 80,
+            "n_propuesto": 80,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0005": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [
+        "voucher_type",
+        "ruc"
+      ],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "ties",
+          "boundaries",
+          "skew",
+          "empty_children",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 6,
+            "n_propuesto": 6,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0006": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [
+        "ruc"
+      ],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "boundaries",
+          "skew",
+          "empty_children",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 13,
+            "n_propuesto": 13,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 13,
+            "n_propuesto": 13,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 15,
+            "n_propuesto": 15,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 14,
+            "n_propuesto": 14,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 10,
+            "n_propuesto": 10,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 9,
+            "n_propuesto": 9,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 108,
+            "n_propuesto": 108,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0007": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "empty_period",
+          "boundaries",
+          "skew",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 10,
+            "n_propuesto": 10,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 17,
+            "n_propuesto": 17,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0008": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [
+        "ruc"
+      ],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "boundaries",
+          "skew",
+          "empty_children",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0009": {
+      "estado_normalizado": "INCONCLUSO_SIN_FILAS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "INCONCLUSO_SIN_FILAS",
+        "escenarios_con_filas": [],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0010": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "empty_period",
+          "boundaries",
+          "skew",
+          "empty_children",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 15,
+            "n_propuesto": 15,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 11,
+            "n_propuesto": 11,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 9,
+            "n_propuesto": 9,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 14,
+            "n_propuesto": 14,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 11,
+            "n_propuesto": 11,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 13,
+            "n_propuesto": 13,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 14,
+            "n_propuesto": 14,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 98,
+            "n_propuesto": 98,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0011": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "empty_period",
+          "boundaries",
+          "skew",
+          "empty_children",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 5,
+            "n_propuesto": 5,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 11,
+            "n_propuesto": 11,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 31,
+            "n_propuesto": 31,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0012": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "boundaries",
+          "skew",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 5,
+            "n_propuesto": 5,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 6,
+            "n_propuesto": 6,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 40,
+            "n_propuesto": 40,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0013": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "boundaries",
+          "skew",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 5,
+            "n_propuesto": 5,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 4,
+            "n_propuesto": 4,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 6,
+            "n_propuesto": 6,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 35,
+            "n_propuesto": 35,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0014": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "boundaries",
+          "skew",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0015": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "EQUIVALENTE_EN_ESCENARIOS",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "boundaries",
+          "skew",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 7,
+            "n_propuesto": 7,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0016": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "empty_period",
+          "boundaries",
+          "skew",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 4,
+            "n_propuesto": 4,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 12,
+            "n_propuesto": 12,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 12,
+            "n_propuesto": 12,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 4,
+            "n_propuesto": 4,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 4,
+            "n_propuesto": 4,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 78,
+            "n_propuesto": 78,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0017": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [],
+      "estado_estricto": "EQUIVALENTE_EN_ESCENARIOS",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "empty_period",
+          "boundaries",
+          "skew",
+          "empty_children",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0018": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [
+        "ruc"
+      ],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "boundaries",
+          "skew",
+          "empty_children",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 7,
+            "n_propuesto": 7,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 5,
+            "n_propuesto": 5,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 7,
+            "n_propuesto": 7,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 5,
+            "n_propuesto": 5,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 6,
+            "n_propuesto": 6,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 39,
+            "n_propuesto": 39,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0019": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [
+        "voucher_type"
+      ],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "boundaries",
+          "skew",
+          "empty_children",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 5,
+            "n_propuesto": 5,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 4,
+            "n_propuesto": 4,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 8,
+            "n_propuesto": 8,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 10,
+            "n_propuesto": 10,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 4,
+            "n_propuesto": 4,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 10,
+            "n_propuesto": 10,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 67,
+            "n_propuesto": 67,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    },
+    "BDEV2-0020": {
+      "estado_normalizado": "EQUIVALENTE_EN_ESCENARIOS",
+      "columnas_gold_omitidas": [
+        "voucher_type",
+        "document_number"
+      ],
+      "estado_estricto": "NO_EQUIVALENTE",
+      "detalle": {
+        "tipo_cambio": "NINGUNO",
+        "estado": "EQUIVALENTE_EN_ESCENARIOS",
+        "escenarios_con_filas": [
+          "base",
+          "nulls",
+          "ties",
+          "boundaries",
+          "skew",
+          "empty_children",
+          "dense"
+        ],
+        "escenarios_con_diferencias": [],
+        "errores": {},
+        "detalle": {
+          "base": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "nulls": {
+            "esquema": "IDENTICO",
+            "n_original": 2,
+            "n_propuesto": 2,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "ties": {
+            "esquema": "IDENTICO",
+            "n_original": 4,
+            "n_propuesto": 4,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_period": {
+            "esquema": "IDENTICO",
+            "n_original": 0,
+            "n_propuesto": 0,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "boundaries": {
+            "esquema": "IDENTICO",
+            "n_original": 4,
+            "n_propuesto": 4,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "skew": {
+            "esquema": "IDENTICO",
+            "n_original": 1,
+            "n_propuesto": 1,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "empty_children": {
+            "esquema": "IDENTICO",
+            "n_original": 3,
+            "n_propuesto": 3,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          },
+          "dense": {
+            "esquema": "IDENTICO",
+            "n_original": 17,
+            "n_propuesto": 17,
+            "tipos": "IGUALES",
+            "filas": "IGUALES",
+            "orden": "SECUENCIA_IDENTICA",
+            "orden_solicitado": "NO_APLICA"
+          }
+        }
+      }
+    }
+  }
+}

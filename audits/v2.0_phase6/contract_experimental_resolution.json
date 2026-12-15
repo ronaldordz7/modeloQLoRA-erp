@@ -1,0 +1,818 @@
+{
+  "registros": [
+    {
+      "id": "LB-GOLD-0044",
+      "columnas_pendientes": [
+        "total_amount"
+      ],
+      "clases": {
+        "metrica": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0045",
+      "columnas_pendientes": [
+        "total_amount"
+      ],
+      "clases": {
+        "metrica": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0040",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0050",
+      "columnas_pendientes": [
+        "subtotal",
+        "igv"
+      ],
+      "clases": {
+        "solicitable": 2
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0066",
+      "columnas_pendientes": [
+        "received_quantity",
+        "unit_price"
+      ],
+      "clases": {
+        "metrica": 1,
+        "solicitable": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [
+        "P-METRIC"
+      ],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0078",
+      "columnas_pendientes": [
+        "type"
+      ],
+      "clases": {
+        "solicitable": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0079",
+      "columnas_pendientes": [
+        "type"
+      ],
+      "clases": {
+        "solicitable": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0080",
+      "columnas_pendientes": [
+        "type"
+      ],
+      "clases": {
+        "solicitable": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0081",
+      "columnas_pendientes": [
+        "type"
+      ],
+      "clases": {
+        "solicitable": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0082",
+      "columnas_pendientes": [
+        "type"
+      ],
+      "clases": {
+        "solicitable": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0084",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0085",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0089",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0093",
+      "columnas_pendientes": [
+        "description",
+        "account_id"
+      ],
+      "clases": {
+        "narrativo": 1,
+        "identidad_fk_sin_dimension": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0094",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0095",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0096",
+      "columnas_pendientes": [
+        "type"
+      ],
+      "clases": {
+        "solicitable": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0040-TMP-202505",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0044-TMP-202512",
+      "columnas_pendientes": [
+        "total_amount"
+      ],
+      "clases": {
+        "metrica": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0045-TMP-202506",
+      "columnas_pendientes": [
+        "total_amount"
+      ],
+      "clases": {
+        "metrica": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202501",
+      "columnas_pendientes": [
+        "subtotal",
+        "igv"
+      ],
+      "clases": {
+        "solicitable": 2
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0084-TMP-202501",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0085-TMP-202505",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0089-TMP-202503",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0094-TMP-202501",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0095-TMP-202503",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0040-TMP-202508",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0044-TMP-202604",
+      "columnas_pendientes": [
+        "total_amount"
+      ],
+      "clases": {
+        "metrica": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0045-TMP-202605",
+      "columnas_pendientes": [
+        "total_amount"
+      ],
+      "clases": {
+        "metrica": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202503",
+      "columnas_pendientes": [
+        "subtotal",
+        "igv"
+      ],
+      "clases": {
+        "solicitable": 2
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0084-TMP-202503",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0085-TMP-202509",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0089-TMP-202504",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0094-TMP-202504",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0095-TMP-202504",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0040-TMP-202512",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0044-TMP-202607",
+      "columnas_pendientes": [
+        "total_amount"
+      ],
+      "clases": {
+        "metrica": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0045-TMP-202608",
+      "columnas_pendientes": [
+        "total_amount"
+      ],
+      "clases": {
+        "metrica": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202505",
+      "columnas_pendientes": [
+        "subtotal",
+        "igv"
+      ],
+      "clases": {
+        "solicitable": 2
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0084-TMP-202510",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0085-TMP-202510",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0089-TMP-202508",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0094-TMP-202601",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0095-TMP-202508",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0040-TMP-202603",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202509",
+      "columnas_pendientes": [
+        "subtotal",
+        "igv"
+      ],
+      "clases": {
+        "solicitable": 2
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0084-TMP-202601",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0085-TMP-202512",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0089-TMP-202511",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0094-TMP-202603",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0095-TMP-202601",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0040-TMP-202610",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202510",
+      "columnas_pendientes": [
+        "subtotal",
+        "igv"
+      ],
+      "clases": {
+        "solicitable": 2
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0084-TMP-202602",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0085-TMP-202603",
+      "columnas_pendientes": [
+        "unit_cost",
+        "reason"
+      ],
+      "clases": {
+        "solicitable": 1,
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0089-TMP-202606",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0094-TMP-202607",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0095-TMP-202605",
+      "columnas_pendientes": [
+        "description"
+      ],
+      "clases": {
+        "narrativo": 1
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    },
+    {
+      "id": "LB-GOLD-0050-TMP-202603",
+      "columnas_pendientes": [
+        "subtotal",
+        "igv"
+      ],
+      "clases": {
+        "solicitable": 2
+      },
+      "alternativa_A": "VIABLE (requiere output_spec en producción)",
+      "alternativa_B": "VIABLE",
+      "otros_bloqueos": [],
+      "estado": "APROBACION_NEGOCIO_PENDIENTE"
+    }
+  ],
+  "resumen": {
+    "registros_con_decision_pendiente": 59,
+    "por_clase": {
+      "metrica": 9,
+      "narrativo": 37,
+      "solicitable": 26,
+      "identidad_fk_sin_dimension": 1
+    },
+    "alternativa_B_viable": 59
+  }
+}

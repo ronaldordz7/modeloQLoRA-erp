@@ -1,0 +1,22 @@
+{
+  "version": "s56-v1",
+  "congelado": true,
+  "sustituye_a": "criterios S5/S6 del blueprint (solo escenarios genéricos); el validador y resultados previos se conservan",
+  "reglas": {
+    "R1_derivacion_semantica": "Los fixtures dirigidos derivan de la solicitud: si hay período, el fixture contiene valores exactamente en start (incluido) y en end_exclusive (excluido) sobre columnas temporales de las tablas usadas.",
+    "R2_esperados_independientes": "Los resultados esperados se calculan fuera de SQL (Python sobre el fixture) y el SQL Gold debe reproducirlos en cada fixture dirigido.",
+    "R3_discriminacion_no_vacia": "Filas no vacías en al menos min_escenarios_no_vacios escenarios (genéricos + dirigidos), con al menos min_dirigidos_no_vacios dirigidos.",
+    "R4_bordes": "Todos los mutantes de borde (>=/>, </<=) deben distinguirse.",
+    "R5_mutantes_distintos": "Todos los mutantes de predicado deben distinguirse; tasa global de mutantes no equivalentes >= tasa_global_min.",
+    "R6_equivalentes_por_restriccion": "Solo se excluyen mutantes con prueba de equivalencia de tipo admitido; los no probados cuentan como fallos.",
+    "R7_sin_ajustes_por_caso": "Umbrales globales; el validador no acepta excepciones por caso."
+  },
+  "umbrales": {
+    "min_escenarios_no_vacios": 3,
+    "min_dirigidos_no_vacios": 1,
+    "tasa_borde_min": 1.0,
+    "tasa_predicado_min": 1.0,
+    "tasa_global_min": 0.9
+  },
+  "equivalencias_admitidas": ["FK_NOT_NULL_JOIN"]
+}

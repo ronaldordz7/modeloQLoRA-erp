@@ -1,0 +1,76 @@
+{
+  "T.serializacion_json": {
+    "estado": "PASA",
+    "detalle": "400/400 solicitudes compactas, ordenadas y duplicadas idénticas"
+  },
+  "T.delimitadores": {
+    "estado": "PASA",
+    "detalle": "todos usan 〖〗 (la plantilla oficial de XiYan usa 【】: verificar contra producción)"
+  },
+  "T.orden_secciones": {
+    "estado": "PASA",
+    "detalle": "1 secuencia(s) de secciones distinta(s) en 400 prompts; todos terminan en ```sql: True"
+  },
+  "T.m_schema": {
+    "estado": "PASA",
+    "detalle": "400/400 bloques con formato M-Schema válido"
+  },
+  "T.proyeccion_saldo": {
+    "estado": "PASA",
+    "detalle": "24 registros saldo con 4 columnas exactas"
+  },
+  "T.filtros_obligatorios": {
+    "estado": "PASA",
+    "detalle": "sin journal_entry.status (P-4 lo añade producción según documentación); filtro de cuenta en saldo"
+  },
+  "I.plantillas_inferencia": {
+    "estado": "PASA",
+    "detalle": {
+      "src/evaluation/evaluate_exact_match_xiyansql.py": "100/100 prompts idénticos byte a byte",
+      "src/evaluation/evaluate_qlora_v163.py": "100/100 prompts idénticos byte a byte",
+      "src/evaluation/compare_input_modes.py": "100/100 prompts idénticos byte a byte"
+    }
+  },
+  "I.chat_template": {
+    "estado": "PASA",
+    "detalle": {
+      "llamadas_revisadas": 10,
+      "con_diferencias": {},
+      "jinja_adaptadores_sha256_unicos": [
+        "cd8e9439f057"
+      ]
+    }
+  },
+  "I.evidence": {
+    "estado": "FALLA",
+    "detalle": "evaluar_ex_saldo_oct2026.py sustituye la evidencia de saldo por la versión compacta (A/B v1.8.4): su inferencia no usa la evidencia de entrenamiento"
+  },
+  "P.serializacion_json": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real de producción"
+  },
+  "P.chat_template": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real de producción"
+  },
+  "P.delimitadores": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real de producción"
+  },
+  "P.m_schema": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real de producción"
+  },
+  "P.evidence": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real de producción"
+  },
+  "P.proyeccion": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real de producción"
+  },
+  "P.filtros": {
+    "estado": "NO_VERIFICADO",
+    "detalle": "sin ejemplo real de producción"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": "v1.7.1",
+  "original_balanced_sft": 400,
+  "new_structural_candidates": 564,
+  "total_train": 964,
+  "semantic_status": "synthetic transforms backed by source Gold; execution checked, not certified independent business Gold",
+  "source_hash": "42c2adc0d924471097995ca660410f1c1abbdbc1b548bfb437102e7c8ded55df",
+  "postgres_checked_hash": "42c2adc0d924471097995ca660410f1c1abbdbc1b548bfb437102e7c8ded55df",
+  "validation_and_test_not_modified": true
+}

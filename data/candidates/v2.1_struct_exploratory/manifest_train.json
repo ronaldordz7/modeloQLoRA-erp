@@ -1,0 +1,42 @@
+{
+  "fecha_utc": "2026-11-08T16:21:42+00:00",
+  "certificacion": "NO_CERTIFICADA",
+  "archivo": "data/candidates/v2.1_struct_exploratory/train_v20x_635_mas_149.jsonl",
+  "sha256": "f947d106e8dac26387aeb14f6b60d130e60e1580ce03bc90cfb9d5c89bf5d62c",
+  "registros": 784,
+  "originales": 400,
+  "base_v20x": 635,
+  "nuevos": 149,
+  "originales_intactos_sha256": "081394f7ff24b07e7ddc445ebf900f6daaba265bd94d237467ef3bf9a3cb19c9",
+  "primeras_400_lineas_identicas": true,
+  "base_v20x_sha256": "4025ee720d255431f22b857119337bcb4127b78d3fda148667d42e2777a82785",
+  "primeras_635_lineas_identicas": true,
+  "ids_unicos": true,
+  "aprobados_validacion": 156,
+  "rechazados_por_longitud": {
+    "LB-XS21-CTEDOS-025": "Ejemplo LB-XS21-CTEDOS-025 supera 1024 tokens: 1029",
+    "LB-XS21-CTEDOS-026": "Ejemplo LB-XS21-CTEDOS-026 supera 1024 tokens: 1029",
+    "LB-XS21-CTEDOS-027": "Ejemplo LB-XS21-CTEDOS-027 supera 1024 tokens: 1029",
+    "LB-XS21-CTEDOS-028": "Ejemplo LB-XS21-CTEDOS-028 supera 1024 tokens: 1029",
+    "LB-XS21-CTEDOS-061": "Ejemplo LB-XS21-CTEDOS-061 supera 1024 tokens: 1030",
+    "LB-XS21-CTEDOS-062": "Ejemplo LB-XS21-CTEDOS-062 supera 1024 tokens: 1030",
+    "LB-XS21-CTEDOS-063": "Ejemplo LB-XS21-CTEDOS-063 supera 1024 tokens: 1030"
+  },
+  "por_categoria": {
+    "JERARQUIA_PADRE": 40,
+    "CTE_DOS_RUTAS": 33,
+    "TEMPORAL_DERIVADA": 16,
+    "EXISTS_METRICA": 30,
+    "CTE_ESCALAR_COALESCE": 20,
+    "PROYECCION_ORDENADA": 10
+  },
+  "tokens": {
+    "max": 946,
+    "media": 641.8,
+    "max_nuevos": 946,
+    "etiquetados_max": 311
+  },
+  "evaluacion_v21_manifest_sha256": "6445ca122573e5bb251b51c2ad27e4c96f21ce15b634ba9119c1d8dba34be604",
+  "aprobados_sha256": "ab945bbc3ae9aca115e24e3bd190226497e408512c57e14a27d0d73ac4f6eed7",
+  "validacion_sha256": "b8b1db7cd97ea43abf332d11a4696e5d5cb797b85b23eff8b38722635f937fe9"
+}
