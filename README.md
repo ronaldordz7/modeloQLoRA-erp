@@ -6,6 +6,10 @@ El ERP (`los_betos`) y todos sus datos son **sintéticos**.
 
 **Adapters entrenados:** https://huggingface.co/ronaldordz7/xiyansql-qlora-adapters
 
+**En resumen:**
+- **Modelo aislado (offline):** QLoRA v2.1 alcanza **66.7 % de EX** en EVAL30, frente a 46.7 % del modelo base.
+- **Integrado en el ERP (Modelo R):** QLoRA v1.7 más un intérprete con RAG y un planificador determinista llega a **81.9 % ± 1.0 de EX** en 7 corridas sobre 350 preguntas (desde 45.7 %). Detalle en [Integración en el ERP](#integración-en-el-erp-modelo-r).
+
 ---
 
 ## Resultados principales
@@ -90,6 +94,95 @@ Con solo 7 casos ninguna versión superaba con claridad a v1.7. Eso motivó el b
 
 ---
 
+## Integración en el ERP: Modelo R
+
+El adapter **QLoRA v1.7** se integró en el `ai-service` del ERP ([repositorio del ERP](https://github.com/Cesar-Sanchez-sof/Polleria)) como **Modelo R**: un chatbot que responde preguntas de negocio en lenguaje natural con datos reales de la base. Todas las mejoras posteriores se hicieron **por ingeniería del sistema, sin reentrenar**: los pesos de v1.7 son los mismos en todas las corridas. Informes completos en [`docs/erp_modelo_r/`](docs/erp_modelo_r/).
+
+### Arquitectura
+
+1. **Prefiltro** de seguridad.
+2. **Intérprete (OpenAI)** con conocimiento recuperado por RAG (corpus v2.1, E5 + léxico): decide entre una familia entrenada, una consulta libre o un plan compuesto.
+3. **Planificador determinista:** períodos, referencias PCGE, catálogo contable, proyección de columnas y consultas compuestas.
+4. **XiYanSQL + QLoRA v1.7** genera el SQL.
+5. **Reparaciones deterministas** (`COALESCE`, filtros sin efecto, fan-out) y **validador SQL** con permisos por módulo.
+6. **Ejecución** en PostgreSQL (Neon) con usuario de **solo lectura**, cálculo en `Decimal` y **explicación** con cifras verificadas.
+
+Cada componente se activa con banderas (`AI_METRICS_CATALOG`, `AI_RAG_INTERPRETER`, `AI_INTEGRAL`, `AI_COMPOSITE`, `AI_ROBUST`…) y es reversible. Configuración final: [`DEFINICIONES_Y_CONFIGURACION_FINAL.md`](docs/erp_modelo_r/DEFINICIONES_Y_CONFIGURACION_FINAL.md).
+
+### Evolución en el benchmark congelado de 350 casos
+
+350 preguntas balanceadas: 5 módulos (ventas, compras, caja, inventario y contabilidad) × 70, con 90 fáciles, 190 medias y 70 difíciles.
+
+| Corrida | Cambio | EX | VES | TS |
+|---|---|---:|---:|---:|
+| 16-11 | v1.7 inicial | 45.71 % | — | — |
+| 17-11 | v1.7 con EX/VES/TS | 48.00 % | 49.28 | 23.71 % |
+| 25-11 | Optimización de la inferencia | 44.57 % | 45.64 | 20.86 % |
+| 25-11 | Mejora contable (catálogo, año, reparación, explicación) | 47.43 % | 48.20 | 32.00 % |
+| 26-11 | Estrategia D: RAG v2.1 en el intérprete | 63.71 % | 64.95 | 40.57 % |
+| **26-11** | **Configuración consolidada** | **83.14 %** (291/350) | **83.80** | **50.29 %** |
+
+Frente a la corrida inicial: **135 casos mejoran y 4 empeoran** (McNemar exacto, p = 4·10⁻³⁵).
+
+EX consolidado por módulo: Ventas 68/70 · Caja 66/70 · Inventario 56/70 · Contabilidad 52/70 · Compras 49/70.
+Por dificultad: Fácil 88/90 · Media 162/190 · Difícil 41/70.
+
+### Estabilidad: 7 corridas independientes
+
+Como el intérprete de OpenAI no es determinista, se repitió el benchmark de 350 siete veces con la configuración final ([`ESTABILIDAD_7_CORRIDAS.md`](docs/erp_modelo_r/ESTABILIDAD_7_CORRIDAS.md)).
+
+| Corrida | EX oficial | EX réplica | VES | R-VES | TS | p50 (ms)* | p95 (ms)* | Rechazos |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 82.00 | 84.00 | 81.58 | 77.37 | 66.29 | 8 924 | 14 005 | 17 |
+| 2 | 81.43 | 83.43 | 81.12 | 76.91 | 66.29 | 8 491 | 14 609 | 19 |
+| 3 | 80.29 | 82.29 | 79.87 | 75.39 | 66.57 | 8 104 | 12 484 | 12 |
+| 4 | 82.57 | 84.57 | 82.36 | 78.40 | 68.00 | 8 077 | 14 201 | 14 |
+| 5 | 81.14 | 83.14 | 80.77 | 76.40 | 65.71 | 8 123 | 14 520 | 15 |
+| 6 | 83.14 | 85.14 | 82.84 | 78.78 | 67.43 | 7 943 | 12 827 | 13 |
+| 7 | 82.57 | 84.57 | 82.13 | 77.94 | 67.14 | 8 165 | 13 626 | 15 |
+| **Media ± DE** | **81.88 ± 0.99** | **83.88 ± 0.99** | **81.52 ± 1.02** | **77.31 ± 1.19** | **66.78 ± 0.79** | 8 261 | 13 753 | 15 |
+
+\* Latencia del servidor sin la explicación generativa. En producción hay que sumar unos 1.6 s (p50) y 2.8 s (p95).
+
+- **Por pregunta:** en EX sobre la réplica, 253 casos (72.3 %) aciertan siempre, 32 (9.1 %) fallan siempre y 65 (18.6 %) varían entre corridas.
+- **Control** (interpretaciones de la corrida 1 reproducidas, sin OpenAI): mismos resultados y mismo SQL en 350/350. La variabilidad viene del intérprete, no de XiYanSQL.
+- **Costo:** ≈ US$ 0.25 por corrida de 350 preguntas, US$ 1.78 en total.
+
+### Evaluaciones especializadas en reservados sellados
+
+Conjuntos nuevos, sellados con SHA-256 y controlados por contaminación; cada uno se usó una sola vez por configuración. Son la evidencia de **generalización**, porque el benchmark de 350 ya se usó para analizar errores.
+
+| Etapa | Conjunto reservado | Antes → después |
+|---|---|---|
+| Mejora contable | Especializado, 50 casos | 26 → **42** (p = 3·10⁻⁵); contabilidad 3/16 → **15/16** |
+| RAG v2 inyectado en XiYanSQL | RAG v2, 26 | 16 → 15: sin ganancia, **descartado** |
+| Estrategia D (RAG en el intérprete) | RAG v2 + sin entrenamiento, 45 | 25 → **27**; columnas 27 → 33 |
+| Proyección y cuentas | Integral, 34 | 16 → **17**, sin regresiones |
+| Consultas compuestas v1 | Compuestas, 21 | cifras 5 → **16**/20; cálculos 3 → **12**/18 |
+| Consultas compuestas v2 | Compuestas v2, 17 | cifras 6 → **12**/16; cálculos 1 → **5**/8 |
+
+Preguntas contables del docente y sus variantes: **2/9 → 9/9**.
+
+### ¿Por qué v1.7 y no v2.1 en el ERP?
+
+Aunque v2.1 es mejor en la evaluación offline (EVAL30), dentro del sistema completo rindió peor ([`COMPARACION_V17_V21_60.md`](docs/erp_modelo_r/COMPARACION_V17_V21_60.md)):
+
+| Modelo en Modelo R | EX (60 casos del benchmark) |
+|---|---:|
+| **QLoRA v1.7** | **53.3 %** (32/60) |
+| QLoRA v2.1 | 45.0 % (27/60) |
+
+Hubo 6 casos que empeoraron y 1 que mejoró, sobre todo por columnas y orden distintos a lo que espera el ERP. Por eso producción mantiene v1.7, y las mejoras se buscaron en el sistema y no en el reentrenamiento.
+
+### Lectura crítica
+
+- **El 83 % del benchmark de 350 es optimista:** ese benchmark se usó para diagnosticar categorías de error. Mide regresión y estabilidad, no generalización. Los reservados muestran ganancias reales, pero menores.
+- **Brecha EX → TS:** 115 casos aciertan con los datos actuales pero no son equivalentes al Gold en otros estados de la base (filtros de estado implícitos, JOIN interno frente a externo, orden). Es el principal margen pendiente.
+- **TS y VES** son adaptaciones locales a PostgreSQL, no las cifras oficiales de Spider ni de BIRD.
+- **Recursos:** VRAM pico de 5.4–5.5 GiB en inferencia; ≤ 768 tokens de entrada; 760 tests de pytest en verde en el `ai-service`.
+
+---
+
 ## Estructura
 
 | Carpeta | Contenido |
@@ -107,6 +200,7 @@ Con solo 7 casos ninguna versión superaba con claridad a v1.7. Eso motivó el b
 | `outputs/exploratory_v20/` | Resultados v2.0x/v2.1: predicciones, métricas DEV20/EVAL30, TS/VES, informe OE2 y análisis |
 | `tests/` | Pruebas con `pytest` |
 | `docs/` | Protocolos de benchmark, decisiones de datasets y notas por versión (`docs/historial/`) |
+| `docs/erp_modelo_r/` | Informes de la integración en el ERP: benchmark 350, 7 corridas de estabilidad, reservados, v1.7 vs v2.1, definiciones y mejora de noviembre |
 
 ## Configuración de entrenamiento
 
