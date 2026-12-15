@@ -1,0 +1,1107 @@
+{
+ "metrica": "TS local adaptada a PostgreSQL (no es la TS oficial de Spider)",
+ "certificacion": "NO_CERTIFICADA",
+ "manifest_sha256": "fe8092ce5eef78b26f414881ca05da24ee23689cc2f4f8cb9754a0395ec5f043",
+ "conjuntos": {
+  "DEV20": {
+   "casos": 20,
+   "modelos": {
+    "base": {
+     "TS": 3,
+     "n": 20,
+     "predicciones_sha256": "f091a5b8a34823b2e75f21906656fe7b1be8786d8f377e6d914f37ef3eaaa74b",
+     "por_caso": {
+      "BDEV2-0001": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0002": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0003": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0004": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0005": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0006": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "BDEV2-0007": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0008": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0009": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 1
+      },
+      "BDEV2-0010": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0011": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0012": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0013": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0014": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0015": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0016": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "BDEV2-0017": {
+       "ts": false,
+       "fallo": "error 42601 en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "BDEV2-0018": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0019": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0020": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      }
+     }
+    },
+    "v17": {
+     "TS": 7,
+     "n": 20,
+     "predicciones_sha256": "bd1c51f2fe981f0e5f61811fd8da5667292f525626b04ef4ed430324deda02e4",
+     "por_caso": {
+      "BDEV2-0001": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0002": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "BDEV2-0003": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0004": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0005": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0006": {
+       "ts": false,
+       "fallo": "error 42702 en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "BDEV2-0007": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0008": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0009": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 1
+      },
+      "BDEV2-0010": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0011": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0012": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0013": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0014": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "BDEV2-0015": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0016": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "BDEV2-0017": {
+       "ts": false,
+       "fallo": "error 42601 en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "BDEV2-0018": {
+       "ts": false,
+       "fallo": "error 42P01 en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0019": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0020": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      }
+     }
+    },
+    "struct": {
+     "TS": 8,
+     "n": 20,
+     "predicciones_sha256": "95204c67396d3f9eeed3d0b95f095976816355f3ef7abcb6afe73e36b58be1db",
+     "por_caso": {
+      "BDEV2-0001": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0002": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "BDEV2-0003": {
+       "ts": false,
+       "fallo": "error 42703 en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0004": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0005": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0006": {
+       "ts": false,
+       "fallo": "error 42P01 en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "BDEV2-0007": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0008": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0009": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 1
+      },
+      "BDEV2-0010": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0011": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0012": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0013": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0014": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "BDEV2-0015": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0016": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "BDEV2-0017": {
+       "ts": false,
+       "fallo": "error 42601 en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "BDEV2-0018": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0019": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0020": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      }
+     }
+    },
+    "v21": {
+     "TS": 10,
+     "n": 20,
+     "predicciones_sha256": "5d2dd1357c562d6411ee8b1a85500bf60c195473afee89ba92d79f749bc21e8b",
+     "por_caso": {
+      "BDEV2-0001": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0002": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "BDEV2-0003": {
+       "ts": false,
+       "fallo": "error 42703 en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0004": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0005": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 3
+      },
+      "BDEV2-0006": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "BDEV2-0007": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0008": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0009": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 1
+      },
+      "BDEV2-0010": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0011": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0012": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0013": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0014": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "BDEV2-0015": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "BDEV2-0016": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "BDEV2-0017": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 1 (original)",
+       "escenarios": 5
+      },
+      "BDEV2-0018": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0019": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "BDEV2-0020": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      }
+     }
+    }
+   },
+   "cobertura": {
+    "escenarios_totales": 70,
+    "escenarios_originales": 21,
+    "escenarios_sinteticos": 49,
+    "mutantes": 130,
+    "mutantes_distinguidos": 130,
+    "bases_invalidas_gold_falla": 0,
+    "bases_orden_ambiguo": 0,
+    "escenarios_originales_invalidos": 0,
+    "casos_discriminacion_insuficiente": [],
+    "no_distinguidos_por_categoria": {}
+   }
+  },
+  "EVAL30": {
+   "casos": 30,
+   "modelos": {
+    "base": {
+     "TS": 13,
+     "n": 30,
+     "predicciones_sha256": "7e3ea3a52ed19712e3115f62db1c676aa53fd1b1e0b286a36dc25a405a50d4ba",
+     "por_caso": {
+      "EV21-JER-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-JER-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "EV21-JER-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-JER-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-JER-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 7
+      },
+      "EV21-CTE2-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-CTE2-02": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-CTE2-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-CTE2-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-CTE2-05": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 1 (sintetico)",
+       "escenarios": 6
+      },
+      "EV21-TMP-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-03": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-TMP-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-EXI-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 5
+      },
+      "EV21-EXI-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-EXI-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-05": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-ESC-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-ESC-02": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 6
+      },
+      "EV21-ESC-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 6
+      },
+      "EV21-ESC-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 7
+      },
+      "EV21-ESC-05": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 8
+      },
+      "EV21-PRO-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-03": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      }
+     }
+    },
+    "v17": {
+     "TS": 11,
+     "n": 30,
+     "predicciones_sha256": "86548f68f2622f2185d5aa48a6a3e7d18a414fa5dc2460e45236157d3028647b",
+     "por_caso": {
+      "EV21-JER-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-JER-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "EV21-JER-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-JER-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-JER-05": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 7
+      },
+      "EV21-CTE2-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-CTE2-02": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-CTE2-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-CTE2-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-CTE2-05": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 6
+      },
+      "EV21-TMP-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-02": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-TMP-03": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-TMP-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-EXI-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 5
+      },
+      "EV21-EXI-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-EXI-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-05": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-ESC-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-ESC-02": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 6
+      },
+      "EV21-ESC-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 6
+      },
+      "EV21-ESC-04": {
+       "ts": false,
+       "fallo": "error 42804 en escenario 0 (original)",
+       "escenarios": 7
+      },
+      "EV21-ESC-05": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 8
+      },
+      "EV21-PRO-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-03": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      }
+     }
+    },
+    "struct": {
+     "TS": 16,
+     "n": 30,
+     "predicciones_sha256": "7106c210bc81ced2a87ac5f242e344ab73de49014a3858cb67df293ec6e6be8f",
+     "por_caso": {
+      "EV21-JER-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-JER-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "EV21-JER-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-JER-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-JER-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 7
+      },
+      "EV21-CTE2-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-CTE2-02": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-CTE2-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-CTE2-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-CTE2-05": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 6
+      },
+      "EV21-TMP-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-03": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 5
+      },
+      "EV21-EXI-03": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-05": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-ESC-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-ESC-02": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 6
+      },
+      "EV21-ESC-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 6
+      },
+      "EV21-ESC-04": {
+       "ts": false,
+       "fallo": "SQL inválido o bloqueado",
+       "escenarios": 7
+      },
+      "EV21-ESC-05": {
+       "ts": false,
+       "fallo": "error 42P01 en escenario 0 (original)",
+       "escenarios": 8
+      },
+      "EV21-PRO-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-03": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      }
+     }
+    },
+    "v21": {
+     "TS": 20,
+     "n": 30,
+     "predicciones_sha256": "fe70fde88567b471acc4acae5251875c8b0325e2dafb59d344a09604fb6d978b",
+     "por_caso": {
+      "EV21-JER-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-JER-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 3
+      },
+      "EV21-JER-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-JER-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-JER-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 7
+      },
+      "EV21-CTE2-01": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-CTE2-02": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-CTE2-03": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 5
+      },
+      "EV21-CTE2-04": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 4
+      },
+      "EV21-CTE2-05": {
+       "ts": false,
+       "fallo": "error 42P01 en escenario 0 (original)",
+       "escenarios": 6
+      },
+      "EV21-TMP-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-03": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-TMP-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 5
+      },
+      "EV21-EXI-03": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-EXI-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-ESC-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 5
+      },
+      "EV21-ESC-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 6
+      },
+      "EV21-ESC-03": {
+       "ts": false,
+       "fallo": "error 42P01 en escenario 0 (original)",
+       "escenarios": 6
+      },
+      "EV21-ESC-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 7
+      },
+      "EV21-ESC-05": {
+       "ts": false,
+       "fallo": "resultado distinto en escenario 0 (original)",
+       "escenarios": 8
+      },
+      "EV21-PRO-01": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-02": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-03": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-04": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      },
+      "EV21-PRO-05": {
+       "ts": true,
+       "fallo": null,
+       "escenarios": 4
+      }
+     }
+    }
+   },
+   "cobertura": {
+    "escenarios_totales": 140,
+    "escenarios_originales": 35,
+    "escenarios_sinteticos": 105,
+    "mutantes": 278,
+    "mutantes_distinguidos": 269,
+    "bases_invalidas_gold_falla": 0,
+    "bases_orden_ambiguo": 0,
+    "escenarios_originales_invalidos": 0,
+    "casos_discriminacion_insuficiente": [
+     "EV21-CTE2-03",
+     "EV21-CTE2-04",
+     "EV21-CTE2-05",
+     "EV21-JER-01",
+     "EV21-JER-02"
+    ],
+    "no_distinguidos_por_categoria": {
+     "BORDE": 1,
+     "JOIN": 5,
+     "AGREGADO": 3
+    }
+   }
+  }
+ }
+}

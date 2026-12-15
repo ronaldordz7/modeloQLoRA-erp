@@ -247,7 +247,7 @@ def run() -> dict:
         "las plantillas base reproducen la evidencia de entrenamiento byte a byte (ver I.plantillas_inferencia)")
     for d in DELIBERATE:
         src = (ROOT / d["script"]).read_text(encoding="utf-8") if (ROOT / d["script"]).exists() else ""
-        doc = ROOT / d["documento"] if d["documento"] else None
+        doc = ROOT / "docs/historial" / d["documento"] if d["documento"] else None
         documented = bool(doc and doc.exists() and Path(d["script"]).stem in doc.read_text(encoding="utf-8"))
         if d["marca"] not in src:
             estado = "PASA"  # ya no aplica la modificación

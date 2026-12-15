@@ -1,0 +1,898 @@
+{
+  "certificacion": "NO_CERTIFICADA",
+  "huella_casos": "b3168a85997041537b00634edb310f2b5e9e94607e52779e9d6f37d59b13b12c",
+  "orden": [
+    "eval30_base",
+    "eval30_struct",
+    "eval30_v21"
+  ],
+  "postproceso_permitido": false,
+  "por_sistema": {
+    "eval30_base": {
+      "TOTAL": {
+        "casos": 30,
+        "discriminantes": 30,
+        "EX": {
+          "aciertos": 14,
+          "tasa": 0.4666666666666667,
+          "ic95_wilson": [
+            0.30232388795369436,
+            0.6385770050304025
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 12,
+          "tasa": 0.4,
+          "ic95_wilson": [
+            0.24590628016444746,
+            0.576796398787843
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.48059701492537316,
+        "recall_normalizado": 0.5127388535031847,
+        "F1_normalizado": 0.49614791987673346,
+        "precision_estricto": 0.23880597014925373,
+        "recall_estricto": 0.25477707006369427,
+        "F1_estricto": 0.2465331278890601
+      },
+      "CTE_DOS_RUTAS": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 1,
+          "tasa": 0.2,
+          "ic95_wilson": [
+            0.03622410822563066,
+            0.6244653729700049
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 1,
+          "tasa": 0.2,
+          "ic95_wilson": [
+            0.03622410822563066,
+            0.6244653729700049
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.3050847457627119,
+        "recall_normalizado": 0.33962264150943394,
+        "F1_normalizado": 0.32142857142857145,
+        "precision_estricto": 0.3050847457627119,
+        "recall_estricto": 0.33962264150943394,
+        "F1_estricto": 0.32142857142857145
+      },
+      "CTE_ESCALAR_COALESCE": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 0,
+          "tasa": 0.0,
+          "ic95_wilson": [
+            0.0,
+            0.43448246865939283
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 0,
+          "tasa": 0.0,
+          "ic95_wilson": [
+            0.0,
+            0.43448246865939283
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.0,
+        "recall_normalizado": 0.0,
+        "F1_normalizado": 0.0,
+        "precision_estricto": 0.0,
+        "recall_estricto": 0.0,
+        "F1_estricto": 0.0
+      },
+      "EXISTS_METRICA": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 2,
+          "tasa": 0.4,
+          "ic95_wilson": [
+            0.11762077314099711,
+            0.7692757205908813
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 2,
+          "tasa": 0.4,
+          "ic95_wilson": [
+            0.11762077314099711,
+            0.7692757205908813
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.5,
+        "recall_normalizado": 0.5471698113207547,
+        "F1_normalizado": 0.5225225225225225,
+        "precision_estricto": 0.46551724137931033,
+        "recall_estricto": 0.5094339622641509,
+        "F1_estricto": 0.4864864864864865
+      },
+      "JERARQUIA_PADRE": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 2,
+          "tasa": 0.4,
+          "ic95_wilson": [
+            0.11762077314099711,
+            0.7692757205908813
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 2,
+          "tasa": 0.4,
+          "ic95_wilson": [
+            0.11762077314099711,
+            0.7692757205908813
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.7121212121212122,
+        "recall_normalizado": 0.7230769230769231,
+        "F1_normalizado": 0.7175572519083969,
+        "precision_estricto": 0.0,
+        "recall_estricto": 0.0,
+        "F1_estricto": 0.0
+      },
+      "PROYECCION_ORDENADA": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 4,
+          "tasa": 0.8,
+          "ic95_wilson": [
+            0.375534627029995,
+            0.9637758917743693
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.7164179104477612,
+        "recall_normalizado": 0.7164179104477612,
+        "F1_normalizado": 0.7164179104477612,
+        "precision_estricto": 0.4925373134328358,
+        "recall_estricto": 0.4925373134328358,
+        "F1_estricto": 0.4925373134328358
+      },
+      "TEMPORAL_DERIVADA": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 4,
+          "tasa": 0.8,
+          "ic95_wilson": [
+            0.375534627029995,
+            0.9637758917743693
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 3,
+          "tasa": 0.6,
+          "ic95_wilson": [
+            0.23072427940911855,
+            0.8823792268590028
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.4222222222222222,
+        "recall_normalizado": 0.4418604651162791,
+        "F1_normalizado": 0.4318181818181818,
+        "precision_estricto": 0.044444444444444446,
+        "recall_estricto": 0.046511627906976744,
+        "F1_estricto": 0.045454545454545456
+      }
+    },
+    "eval30_struct": {
+      "TOTAL": {
+        "casos": 30,
+        "discriminantes": 30,
+        "EX": {
+          "aciertos": 16,
+          "tasa": 0.5333333333333333,
+          "ic95_wilson": [
+            0.3614229949695976,
+            0.6976761120463056
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 16,
+          "tasa": 0.5333333333333333,
+          "ic95_wilson": [
+            0.3614229949695976,
+            0.6976761120463056
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 3,
+          "tasa": 0.1
+        },
+        "precision_normalizado": 0.6522988505747126,
+        "recall_normalizado": 0.7229299363057324,
+        "F1_normalizado": 0.6858006042296072,
+        "precision_estricto": 0.382183908045977,
+        "recall_estricto": 0.42356687898089174,
+        "F1_estricto": 0.40181268882175225
+      },
+      "CTE_DOS_RUTAS": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 0,
+          "tasa": 0.0,
+          "ic95_wilson": [
+            0.0,
+            0.43448246865939283
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 0,
+          "tasa": 0.0,
+          "ic95_wilson": [
+            0.0,
+            0.43448246865939283
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.18571428571428572,
+        "recall_normalizado": 0.24528301886792453,
+        "F1_normalizado": 0.21138211382113822,
+        "precision_estricto": 0.18571428571428572,
+        "recall_estricto": 0.24528301886792453,
+        "F1_estricto": 0.21138211382113822
+      },
+      "CTE_ESCALAR_COALESCE": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 0,
+          "tasa": 0.0,
+          "ic95_wilson": [
+            0.0,
+            0.43448246865939283
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 0,
+          "tasa": 0.0,
+          "ic95_wilson": [
+            0.0,
+            0.43448246865939283
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.0,
+        "recall_normalizado": 0.0,
+        "F1_normalizado": 0.0,
+        "precision_estricto": 0.0,
+        "recall_estricto": 0.0,
+        "F1_estricto": 0.0
+      },
+      "EXISTS_METRICA": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 4,
+          "tasa": 0.8,
+          "ic95_wilson": [
+            0.375534627029995,
+            0.9637758917743693
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 4,
+          "tasa": 0.8,
+          "ic95_wilson": [
+            0.375534627029995,
+            0.9637758917743693
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 1,
+          "tasa": 0.2
+        },
+        "precision_normalizado": 0.9454545454545454,
+        "recall_normalizado": 0.9811320754716981,
+        "F1_normalizado": 0.9629629629629629,
+        "precision_estricto": 0.8909090909090909,
+        "recall_estricto": 0.9245283018867925,
+        "F1_estricto": 0.9074074074074074
+      },
+      "JERARQUIA_PADRE": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 2,
+          "tasa": 0.4,
+          "ic95_wilson": [
+            0.11762077314099711,
+            0.7692757205908813
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 2,
+          "tasa": 0.4,
+          "ic95_wilson": [
+            0.11762077314099711,
+            0.7692757205908813
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.8714285714285714,
+        "recall_normalizado": 0.9384615384615385,
+        "F1_normalizado": 0.9037037037037037,
+        "precision_estricto": 0.0,
+        "recall_estricto": 0.0,
+        "F1_estricto": 0.0
+      },
+      "PROYECCION_ORDENADA": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.8024691358024691,
+        "recall_normalizado": 0.9701492537313433,
+        "F1_normalizado": 0.8783783783783784,
+        "precision_estricto": 0.5679012345679012,
+        "recall_estricto": 0.6865671641791045,
+        "F1_estricto": 0.6216216216216216
+      },
+      "TEMPORAL_DERIVADA": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 2,
+          "tasa": 0.4
+        },
+        "precision_normalizado": 0.8,
+        "recall_normalizado": 0.8372093023255814,
+        "F1_normalizado": 0.8181818181818182,
+        "precision_estricto": 0.5555555555555556,
+        "recall_estricto": 0.5813953488372093,
+        "F1_estricto": 0.5681818181818182
+      }
+    },
+    "eval30_v21": {
+      "TOTAL": {
+        "casos": 30,
+        "discriminantes": 30,
+        "EX": {
+          "aciertos": 20,
+          "tasa": 0.6666666666666666,
+          "ic95_wilson": [
+            0.4878005150467802,
+            0.8076950200327357
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 20,
+          "tasa": 0.6666666666666666,
+          "ic95_wilson": [
+            0.4878005150467802,
+            0.8076950200327357
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 5,
+          "tasa": 0.16666666666666666
+        },
+        "precision_normalizado": 0.7919254658385093,
+        "recall_normalizado": 0.8121019108280255,
+        "F1_normalizado": 0.8018867924528302,
+        "precision_estricto": 0.40372670807453415,
+        "recall_estricto": 0.4140127388535032,
+        "F1_estricto": 0.4088050314465409
+      },
+      "CTE_DOS_RUTAS": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 0,
+          "tasa": 0.0,
+          "ic95_wilson": [
+            0.0,
+            0.43448246865939283
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 0,
+          "tasa": 0.0,
+          "ic95_wilson": [
+            0.0,
+            0.43448246865939283
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.20967741935483872,
+        "recall_normalizado": 0.24528301886792453,
+        "F1_normalizado": 0.22608695652173913,
+        "precision_estricto": 0.20967741935483872,
+        "recall_estricto": 0.24528301886792453,
+        "F1_estricto": 0.22608695652173913
+      },
+      "CTE_ESCALAR_COALESCE": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 3,
+          "tasa": 0.6,
+          "ic95_wilson": [
+            0.23072427940911855,
+            0.8823792268590028
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 3,
+          "tasa": 0.6,
+          "ic95_wilson": [
+            0.23072427940911855,
+            0.8823792268590028
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.71875,
+        "recall_normalizado": 0.696969696969697,
+        "F1_normalizado": 0.7076923076923077,
+        "precision_estricto": 0.0,
+        "recall_estricto": 0.0,
+        "F1_estricto": 0.0
+      },
+      "EXISTS_METRICA": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 1,
+          "tasa": 0.2
+        },
+        "precision_normalizado": 1.0,
+        "recall_normalizado": 1.0,
+        "F1_normalizado": 1.0,
+        "precision_estricto": 0.8301886792452831,
+        "recall_estricto": 0.8301886792452831,
+        "F1_estricto": 0.8301886792452831
+      },
+      "JERARQUIA_PADRE": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 2,
+          "tasa": 0.4,
+          "ic95_wilson": [
+            0.11762077314099711,
+            0.7692757205908813
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 2,
+          "tasa": 0.4,
+          "ic95_wilson": [
+            0.11762077314099711,
+            0.7692757205908813
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 0,
+          "tasa": 0.0
+        },
+        "precision_normalizado": 0.9682539682539683,
+        "recall_normalizado": 0.9384615384615385,
+        "F1_normalizado": 0.953125,
+        "precision_estricto": 0.0,
+        "recall_estricto": 0.0,
+        "F1_estricto": 0.0
+      },
+      "PROYECCION_ORDENADA": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 2,
+          "tasa": 0.4
+        },
+        "precision_normalizado": 0.9701492537313433,
+        "recall_normalizado": 0.9701492537313433,
+        "F1_normalizado": 0.9701492537313433,
+        "precision_estricto": 0.6865671641791045,
+        "recall_estricto": 0.6865671641791045,
+        "F1_estricto": 0.6865671641791045
+      },
+      "TEMPORAL_DERIVADA": {
+        "casos": 5,
+        "discriminantes": 5,
+        "EX": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EX_contrato": {
+          "aciertos": 5,
+          "tasa": 1.0,
+          "ic95_wilson": [
+            0.5655175313406071,
+            1.0
+          ]
+        },
+        "EM_estructural": {
+          "aciertos": 2,
+          "tasa": 0.4
+        },
+        "precision_normalizado": 0.8888888888888888,
+        "recall_normalizado": 0.9302325581395349,
+        "F1_normalizado": 0.9090909090909091,
+        "precision_estricto": 0.6,
+        "recall_estricto": 0.627906976744186,
+        "F1_estricto": 0.6136363636363636
+      }
+    }
+  },
+  "pareadas": {
+    "eval30_struct vs eval30_base": {
+      "TOTAL": {
+        "casos": 30,
+        "delta_EX": 0.06666666666666667,
+        "ic95_bootstrap": [
+          -0.06666666666666667,
+          0.2
+        ],
+        "solo_B_acierta": 3,
+        "solo_A_acierta": 1,
+        "mcnemar_p_exacto": 0.625
+      },
+      "CTE_DOS_RUTAS": {
+        "casos": 5,
+        "delta_EX": -0.2,
+        "ic95_bootstrap": [
+          -0.6,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 1,
+        "mcnemar_p_exacto": 1.0
+      },
+      "CTE_ESCALAR_COALESCE": {
+        "casos": 5,
+        "delta_EX": 0.0,
+        "ic95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      },
+      "EXISTS_METRICA": {
+        "casos": 5,
+        "delta_EX": 0.4,
+        "ic95_bootstrap": [
+          0.0,
+          0.8
+        ],
+        "solo_B_acierta": 2,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 0.5
+      },
+      "JERARQUIA_PADRE": {
+        "casos": 5,
+        "delta_EX": 0.0,
+        "ic95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      },
+      "PROYECCION_ORDENADA": {
+        "casos": 5,
+        "delta_EX": 0.0,
+        "ic95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      },
+      "TEMPORAL_DERIVADA": {
+        "casos": 5,
+        "delta_EX": 0.2,
+        "ic95_bootstrap": [
+          0.0,
+          0.6
+        ],
+        "solo_B_acierta": 1,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      }
+    },
+    "eval30_v21 vs eval30_base": {
+      "TOTAL": {
+        "casos": 30,
+        "delta_EX": 0.2,
+        "ic95_bootstrap": [
+          0.03333333333333333,
+          0.36666666666666664
+        ],
+        "solo_B_acierta": 7,
+        "solo_A_acierta": 1,
+        "mcnemar_p_exacto": 0.0703125
+      },
+      "CTE_DOS_RUTAS": {
+        "casos": 5,
+        "delta_EX": -0.2,
+        "ic95_bootstrap": [
+          -0.6,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 1,
+        "mcnemar_p_exacto": 1.0
+      },
+      "CTE_ESCALAR_COALESCE": {
+        "casos": 5,
+        "delta_EX": 0.6,
+        "ic95_bootstrap": [
+          0.2,
+          1.0
+        ],
+        "solo_B_acierta": 3,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 0.25
+      },
+      "EXISTS_METRICA": {
+        "casos": 5,
+        "delta_EX": 0.6,
+        "ic95_bootstrap": [
+          0.2,
+          1.0
+        ],
+        "solo_B_acierta": 3,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 0.25
+      },
+      "JERARQUIA_PADRE": {
+        "casos": 5,
+        "delta_EX": 0.0,
+        "ic95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      },
+      "PROYECCION_ORDENADA": {
+        "casos": 5,
+        "delta_EX": 0.0,
+        "ic95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      },
+      "TEMPORAL_DERIVADA": {
+        "casos": 5,
+        "delta_EX": 0.2,
+        "ic95_bootstrap": [
+          0.0,
+          0.6
+        ],
+        "solo_B_acierta": 1,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      }
+    },
+    "eval30_v21 vs eval30_struct": {
+      "TOTAL": {
+        "casos": 30,
+        "delta_EX": 0.13333333333333333,
+        "ic95_bootstrap": [
+          0.03333333333333333,
+          0.26666666666666666
+        ],
+        "solo_B_acierta": 4,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 0.125
+      },
+      "CTE_DOS_RUTAS": {
+        "casos": 5,
+        "delta_EX": 0.0,
+        "ic95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      },
+      "CTE_ESCALAR_COALESCE": {
+        "casos": 5,
+        "delta_EX": 0.6,
+        "ic95_bootstrap": [
+          0.2,
+          1.0
+        ],
+        "solo_B_acierta": 3,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 0.25
+      },
+      "EXISTS_METRICA": {
+        "casos": 5,
+        "delta_EX": 0.2,
+        "ic95_bootstrap": [
+          0.0,
+          0.6
+        ],
+        "solo_B_acierta": 1,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      },
+      "JERARQUIA_PADRE": {
+        "casos": 5,
+        "delta_EX": 0.0,
+        "ic95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      },
+      "PROYECCION_ORDENADA": {
+        "casos": 5,
+        "delta_EX": 0.0,
+        "ic95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      },
+      "TEMPORAL_DERIVADA": {
+        "casos": 5,
+        "delta_EX": 0.0,
+        "ic95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "solo_B_acierta": 0,
+        "solo_A_acierta": 0,
+        "mcnemar_p_exacto": 1.0
+      }
+    }
+  },
+  "informes": [
+    "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_base_20261108T210940Z.json",
+    "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_struct_20261108T210946Z.json",
+    "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_v21_20261108T210949Z.json"
+  ],
+  "predicciones": [
+    "outputs/exploratory_v20/eval_v21_extra/predictions/dev_v2_exploratorio_eval30_base.jsonl",
+    "outputs/exploratory_v20/eval_v21_extra/predictions/dev_v2_exploratorio_eval30_struct.jsonl",
+    "outputs/exploratory_v20/eval_v21_extra/predictions/dev_v2_exploratorio_eval30_v21.jsonl"
+  ],
+  "preregistro": "data/candidates/v2.1_independent/preregistro_comparacion_v2.json"
+}

@@ -1,0 +1,25 @@
+{
+  "metrica": "TS local adaptada a PostgreSQL (no es la TS oficial de Spider)",
+  "certificacion": "NO_CERTIFICADA",
+  "fecha_utc": "2026-11-08T23:06:04+00:00",
+  "parametros": {
+    "bases_aleatorias_por_caso": 60,
+    "max_sinteticas_seleccionadas": 10,
+    "extra_gold_no_vacio": 2,
+    "semilla": "ts_local_v21"
+  },
+  "predicciones_leidas_al_construir": false,
+  "archivos": {
+    "suite_DEV20.json": "3baa16d5ce80a5f317c28e9193bf50f2e22e1a77ba616dfac294eb4243b76834",
+    "suite_EVAL30.json": "9d7dc673ebf4d85dadd8f12397a52f4c77ff408df5d75c99cbc3093f8b51e05b"
+  },
+  "generador_sha256": "2666f7a5075586817eac824addafee419a46b7ecb0c681fa35298e5465fcc5dc",
+  "registros": {
+    "DEV20": "c83b5350930d2a1811904a9a701e83fb361eba8bfc5e672e1d8e9e5094b6e197",
+    "EVAL30": "70f6fedb4a3c9091f1505e6a9e5cdbd9a86595943f6c3e0da68e458087c62ebe"
+  },
+  "fixtures": {
+    "DEV20": "ea9f90041a713006c5d1c1f4742863ac8b8615adbd12de3fd4b2774989f99343",
+    "EVAL30": "3cbb452dd484a11db7ef379d00e516e29190a890369b82e5b7d281f4e1597b9b"
+  }
+}

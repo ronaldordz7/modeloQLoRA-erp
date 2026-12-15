@@ -1,0 +1,7 @@
+Archivo: C:\Users\ronal\Documents\Respaldos_XiYanSQL\xiyansql_respaldo_final_20261108.tar.gz  (276 MiB, 288.569.740 bytes)
+SHA-256: cc365744d3e77eee73280ce86ee19ce9d1fcef6ac5b1bdc0ca32d1efffca5a6c
+Contenido: 678 archivos del proyecto + MANIFIESTO_ARCHIVOS.sha256 + INFO_RESPALDO.md (680 entradas)
+Verificación 2026-11-09 02:08 UTC: gzip -t OK; 680/680 entradas; extracción completa con sha256sum -c 678/678 OK
+Excluidos: entornos virtuales, base PostgreSQL local, cachés, .env (credenciales: respaldo privado aparte)
+y 6 splits congelados no abiertos; modelo base de 14,2 GiB fuera del proyecto (revisión 681ba8b3…)
+Este archivo se creó después del respaldo, así que no está dentro del .tar.gz.

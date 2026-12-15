@@ -1,0 +1,4832 @@
+{
+ "certificacion": "NO_CERTIFICADA",
+ "resultados": {
+  "DEV20": {
+   "titulo": "DEV exploratorio (20 casos)",
+   "n": 20,
+   "grupos": {
+    "TOTAL": 20,
+    "dificultad:BASICA": 2,
+    "dificultad:INTERMEDIA": 12,
+    "dificultad:AVANZADA": 6
+   },
+   "modelos": {
+    "base": {
+     "nombre": "Base",
+     "informe": "outputs/exploratory_v20/comparacion_v21_dev/metrics/dev_v2_exploratorio_eval_dev_base_20261108T210939Z.json",
+     "predicciones": "outputs/exploratory_v20/predictions/dev_v2_exploratorio_base.jsonl",
+     "bloques": {
+      "TOTAL": {
+       "casos": 20,
+       "discriminantes": 20,
+       "EX": {
+        "aciertos": 3,
+        "tasa": 0.15,
+        "ic95_wilson": [
+         0.05236874548672649,
+         0.36041886664286427
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 2,
+        "tasa": 0.1,
+        "ic95_wilson": [
+         0.02786648096169142,
+         0.3010336471864123
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.6195652173913043,
+       "recall_normalizado": 0.5022026431718062,
+       "F1_normalizado": 0.5547445255474452,
+       "precision_estricto": 0.42391304347826086,
+       "recall_estricto": 0.3436123348017621,
+       "F1_estricto": 0.3795620437956204
+      },
+      "dificultad:BASICA": {
+       "casos": 2,
+       "discriminantes": 2,
+       "EX": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.6576197760453506
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.6576197760453506
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.9285714285714286,
+       "recall_normalizado": 0.8125,
+       "F1_normalizado": 0.8666666666666667,
+       "precision_estricto": 0.7857142857142857,
+       "recall_estricto": 0.6875,
+       "F1_estricto": 0.7333333333333333
+      },
+      "dificultad:INTERMEDIA": {
+       "casos": 12,
+       "discriminantes": 12,
+       "EX": {
+        "aciertos": 3,
+        "tasa": 0.25,
+        "ic95_wilson": [
+         0.08894166769488562,
+         0.5323053370816633
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 2,
+        "tasa": 0.16666666666666666,
+        "ic95_wilson": [
+         0.04696514175692082,
+         0.4480308646118111
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.6818181818181818,
+       "recall_normalizado": 0.528169014084507,
+       "F1_normalizado": 0.5952380952380952,
+       "precision_estricto": 0.4727272727272727,
+       "recall_estricto": 0.36619718309859156,
+       "F1_estricto": 0.4126984126984127
+      },
+      "dificultad:AVANZADA": {
+       "casos": 6,
+       "discriminantes": 6,
+       "EX": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.39033429165637346
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.39033429165637346
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.43333333333333335,
+       "recall_normalizado": 0.37681159420289856,
+       "F1_normalizado": 0.40310077519379844,
+       "precision_estricto": 0.25,
+       "recall_estricto": 0.21739130434782608,
+       "F1_estricto": 0.23255813953488372
+      }
+     },
+     "em_texto": 0,
+     "macro_PR": {
+      "normalizado": [
+       0.6147655122655122,
+       0.5062934981684981
+      ],
+      "estricto": [
+       0.41616883116883113,
+       0.3363401182151182
+      ]
+     },
+     "macro_F1": {
+      "normalizado": 0.5515358111848218,
+      "estricto": 0.3700806847390506
+     },
+     "componentes": [
+      {
+       "modo": "normalizado",
+       "clausula": "SELECT",
+       "TP": 52,
+       "FP": 10,
+       "FN": 39,
+       "componentes_gold": 91,
+       "componentes_pred": 62,
+       "precision": 0.8387096774193549,
+       "recall": 0.5714285714285714,
+       "f1_micro": 0.6797385620915033,
+       "f1_macro": 0.6472366522366523,
+       "casos_activos": 20
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "FROM",
+       "TP": 14,
+       "FP": 6,
+       "FN": 6,
+       "componentes_gold": 20,
+       "componentes_pred": 20,
+       "precision": 0.7,
+       "recall": 0.7,
+       "f1_micro": 0.7,
+       "f1_macro": 0.7,
+       "casos_activos": 20
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "JOIN",
+       "TP": 12,
+       "FP": 13,
+       "FN": 11,
+       "componentes_gold": 23,
+       "componentes_pred": 25,
+       "precision": 0.48,
+       "recall": 0.5217391304347826,
+       "f1_micro": 0.5,
+       "f1_macro": 0.5208333333333334,
+       "casos_activos": 16
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "WHERE",
+       "TP": 10,
+       "FP": 29,
+       "FN": 30,
+       "componentes_gold": 40,
+       "componentes_pred": 39,
+       "precision": 0.2564102564102564,
+       "recall": 0.25,
+       "f1_micro": 0.25316455696202533,
+       "f1_macro": 0.32456140350877194,
+       "casos_activos": 19
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "GROUP BY",
+       "TP": 19,
+       "FP": 4,
+       "FN": 19,
+       "componentes_gold": 38,
+       "componentes_pred": 23,
+       "precision": 0.8260869565217391,
+       "recall": 0.5,
+       "f1_micro": 0.6229508196721312,
+       "f1_macro": 0.5291666666666667,
+       "casos_activos": 16
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "HAVING",
+       "TP": 2,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 2,
+       "componentes_pred": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1_micro": 1.0,
+       "f1_macro": 1.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "ORDER BY",
+       "TP": 5,
+       "FP": 4,
+       "FN": 4,
+       "componentes_gold": 9,
+       "componentes_pred": 9,
+       "precision": 0.5555555555555556,
+       "recall": 0.5555555555555556,
+       "f1_micro": 0.5555555555555556,
+       "f1_macro": 0.4444444444444444,
+       "casos_activos": 9
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 4,
+       "FN": 4,
+       "componentes_gold": 4,
+       "componentes_pred": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "TOTAL",
+       "TP": 114,
+       "FP": 70,
+       "FN": 113,
+       "componentes_gold": 227,
+       "componentes_pred": 184,
+       "precision": 0.6195652173913043,
+       "recall": 0.5022026431718062,
+       "f1_micro": 0.5547445255474452,
+       "f1_macro": 0.5515358111848218,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "SELECT",
+       "TP": 34,
+       "FP": 28,
+       "FN": 57,
+       "componentes_gold": 91,
+       "componentes_pred": 62,
+       "precision": 0.5483870967741935,
+       "recall": 0.37362637362637363,
+       "f1_micro": 0.4444444444444444,
+       "f1_macro": 0.40044733044733044,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "FROM",
+       "TP": 11,
+       "FP": 9,
+       "FN": 9,
+       "componentes_gold": 20,
+       "componentes_pred": 20,
+       "precision": 0.55,
+       "recall": 0.55,
+       "f1_micro": 0.55,
+       "f1_macro": 0.55,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "JOIN",
+       "TP": 0,
+       "FP": 25,
+       "FN": 23,
+       "componentes_gold": 23,
+       "componentes_pred": 25,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 16
+      },
+      {
+       "modo": "estricto",
+       "clausula": "WHERE",
+       "TP": 9,
+       "FP": 30,
+       "FN": 31,
+       "componentes_gold": 40,
+       "componentes_pred": 39,
+       "precision": 0.23076923076923078,
+       "recall": 0.225,
+       "f1_micro": 0.22784810126582278,
+       "f1_macro": 0.30701754385964913,
+       "casos_activos": 19
+      },
+      {
+       "modo": "estricto",
+       "clausula": "GROUP BY",
+       "TP": 17,
+       "FP": 6,
+       "FN": 21,
+       "componentes_gold": 38,
+       "componentes_pred": 23,
+       "precision": 0.7391304347826086,
+       "recall": 0.4473684210526316,
+       "f1_micro": 0.5573770491803278,
+       "f1_macro": 0.4354166666666667,
+       "casos_activos": 16
+      },
+      {
+       "modo": "estricto",
+       "clausula": "HAVING",
+       "TP": 2,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 2,
+       "componentes_pred": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1_micro": 1.0,
+       "f1_macro": 1.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "estricto",
+       "clausula": "ORDER BY",
+       "TP": 5,
+       "FP": 4,
+       "FN": 4,
+       "componentes_gold": 9,
+       "componentes_pred": 9,
+       "precision": 0.5555555555555556,
+       "recall": 0.5555555555555556,
+       "f1_micro": 0.5555555555555556,
+       "f1_macro": 0.4444444444444444,
+       "casos_activos": 9
+      },
+      {
+       "modo": "estricto",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 4,
+       "FN": 4,
+       "componentes_gold": 4,
+       "componentes_pred": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "estricto",
+       "clausula": "TOTAL",
+       "TP": 78,
+       "FP": 106,
+       "FN": 149,
+       "componentes_gold": 227,
+       "componentes_pred": 184,
+       "precision": 0.42391304347826086,
+       "recall": 0.3436123348017621,
+       "f1_micro": 0.3795620437956204,
+       "f1_macro": 0.3700806847390506,
+       "casos_activos": 20
+      }
+     ],
+     "validez": {
+      "casos": 20,
+      "sql_valido_sqlglot": 20,
+      "ejecutables": 19,
+      "errores": {
+       "SINTACTICO": 1
+      },
+      "errores_sintacticos": 1,
+      "errores_semanticos": 0
+     },
+     "longitud_media_sql_caracteres": 328.8
+    },
+    "v17": {
+     "nombre": "QLoRA v1.7",
+     "informe": "outputs/exploratory_v20/comparacion_v21_dev/metrics/dev_v2_exploratorio_eval_dev_v17_20261108T210942Z.json",
+     "predicciones": "outputs/exploratory_v20/predictions/dev_v2_exploratorio_v17.jsonl",
+     "bloques": {
+      "TOTAL": {
+       "casos": 20,
+       "discriminantes": 20,
+       "EX": {
+        "aciertos": 7,
+        "tasa": 0.35,
+        "ic95_wilson": [
+         0.18119182312398308,
+         0.5671457249315559
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 2,
+        "tasa": 0.1,
+        "ic95_wilson": [
+         0.02786648096169142,
+         0.3010336471864123
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.6995884773662552,
+       "recall_normalizado": 0.748898678414097,
+       "F1_normalizado": 0.723404255319149,
+       "precision_estricto": 0.654320987654321,
+       "recall_estricto": 0.7004405286343612,
+       "F1_estricto": 0.676595744680851
+      },
+      "dificultad:BASICA": {
+       "casos": 2,
+       "discriminantes": 2,
+       "EX": {
+        "aciertos": 2,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.3423802239546494,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.6576197760453506
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.8823529411764706,
+       "recall_normalizado": 0.9375,
+       "F1_normalizado": 0.9090909090909091,
+       "precision_estricto": 0.7647058823529411,
+       "recall_estricto": 0.8125,
+       "F1_estricto": 0.7878787878787878
+      },
+      "dificultad:INTERMEDIA": {
+       "casos": 12,
+       "discriminantes": 12,
+       "EX": {
+        "aciertos": 5,
+        "tasa": 0.4166666666666667,
+        "ic95_wilson": [
+         0.1932603124346072,
+         0.6804886891575758
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 2,
+        "tasa": 0.16666666666666666,
+        "ic95_wilson": [
+         0.04696514175692082,
+         0.4480308646118111
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.8079470198675497,
+       "recall_normalizado": 0.8591549295774648,
+       "F1_normalizado": 0.8327645051194539,
+       "precision_estricto": 0.7682119205298014,
+       "recall_estricto": 0.8169014084507042,
+       "F1_estricto": 0.7918088737201365
+      },
+      "dificultad:AVANZADA": {
+       "casos": 6,
+       "discriminantes": 6,
+       "EX": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.39033429165637346
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.39033429165637346
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.44,
+       "recall_normalizado": 0.4782608695652174,
+       "F1_normalizado": 0.4583333333333333,
+       "precision_estricto": 0.4,
+       "recall_estricto": 0.43478260869565216,
+       "F1_estricto": 0.4166666666666667
+      }
+     },
+     "em_texto": 0,
+     "macro_PR": {
+      "normalizado": [
+       0.6896793973999856,
+       0.7313773726273726
+      ],
+      "estricto": [
+       0.6367807682513564,
+       0.6729195804195804
+      ]
+     },
+     "macro_F1": {
+      "normalizado": 0.7079469039900075,
+      "estricto": 0.6527443750374785
+     },
+     "componentes": [
+      {
+       "modo": "normalizado",
+       "clausula": "SELECT",
+       "TP": 70,
+       "FP": 24,
+       "FN": 21,
+       "componentes_gold": 91,
+       "componentes_pred": 94,
+       "precision": 0.7446808510638298,
+       "recall": 0.7692307692307693,
+       "f1_micro": 0.7567567567567568,
+       "f1_macro": 0.7374314574314574,
+       "casos_activos": 20
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "FROM",
+       "TP": 17,
+       "FP": 3,
+       "FN": 3,
+       "componentes_gold": 20,
+       "componentes_pred": 20,
+       "precision": 0.85,
+       "recall": 0.85,
+       "f1_micro": 0.85,
+       "f1_macro": 0.85,
+       "casos_activos": 20
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "JOIN",
+       "TP": 15,
+       "FP": 7,
+       "FN": 8,
+       "componentes_gold": 23,
+       "componentes_pred": 22,
+       "precision": 0.6818181818181818,
+       "recall": 0.6521739130434783,
+       "f1_micro": 0.6666666666666666,
+       "f1_macro": 0.65625,
+       "casos_activos": 16
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "WHERE",
+       "TP": 34,
+       "FP": 1,
+       "FN": 6,
+       "componentes_gold": 40,
+       "componentes_pred": 35,
+       "precision": 0.9714285714285714,
+       "recall": 0.85,
+       "f1_micro": 0.9066666666666666,
+       "f1_macro": 0.856140350877193,
+       "casos_activos": 19
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "GROUP BY",
+       "TP": 25,
+       "FP": 8,
+       "FN": 13,
+       "componentes_gold": 38,
+       "componentes_pred": 33,
+       "precision": 0.7575757575757576,
+       "recall": 0.6578947368421053,
+       "f1_micro": 0.704225352112676,
+       "f1_macro": 0.5966666666666666,
+       "casos_activos": 15
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "HAVING",
+       "TP": 2,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 2,
+       "componentes_pred": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1_micro": 1.0,
+       "f1_macro": 1.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "ORDER BY",
+       "TP": 7,
+       "FP": 24,
+       "FN": 2,
+       "componentes_gold": 9,
+       "componentes_pred": 31,
+       "precision": 0.22580645161290322,
+       "recall": 0.7777777777777778,
+       "f1_micro": 0.35,
+       "f1_macro": 0.23333333333333334,
+       "casos_activos": 20
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 6,
+       "FN": 4,
+       "componentes_gold": 4,
+       "componentes_pred": 6,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 3
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "TOTAL",
+       "TP": 170,
+       "FP": 73,
+       "FN": 57,
+       "componentes_gold": 227,
+       "componentes_pred": 243,
+       "precision": 0.6995884773662552,
+       "recall": 0.748898678414097,
+       "f1_micro": 0.723404255319149,
+       "f1_macro": 0.7079469039900075,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "SELECT",
+       "TP": 61,
+       "FP": 33,
+       "FN": 30,
+       "componentes_gold": 91,
+       "componentes_pred": 94,
+       "precision": 0.648936170212766,
+       "recall": 0.6703296703296703,
+       "f1_micro": 0.6594594594594595,
+       "f1_macro": 0.6249314574314575,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "FROM",
+       "TP": 16,
+       "FP": 4,
+       "FN": 4,
+       "componentes_gold": 20,
+       "componentes_pred": 20,
+       "precision": 0.8,
+       "recall": 0.8,
+       "f1_micro": 0.8,
+       "f1_macro": 0.8,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "JOIN",
+       "TP": 15,
+       "FP": 7,
+       "FN": 8,
+       "componentes_gold": 23,
+       "componentes_pred": 22,
+       "precision": 0.6818181818181818,
+       "recall": 0.6521739130434783,
+       "f1_micro": 0.6666666666666666,
+       "f1_macro": 0.65625,
+       "casos_activos": 16
+      },
+      {
+       "modo": "estricto",
+       "clausula": "WHERE",
+       "TP": 34,
+       "FP": 1,
+       "FN": 6,
+       "componentes_gold": 40,
+       "componentes_pred": 35,
+       "precision": 0.9714285714285714,
+       "recall": 0.85,
+       "f1_micro": 0.9066666666666666,
+       "f1_macro": 0.856140350877193,
+       "casos_activos": 19
+      },
+      {
+       "modo": "estricto",
+       "clausula": "GROUP BY",
+       "TP": 25,
+       "FP": 8,
+       "FN": 13,
+       "componentes_gold": 38,
+       "componentes_pred": 33,
+       "precision": 0.7575757575757576,
+       "recall": 0.6578947368421053,
+       "f1_micro": 0.704225352112676,
+       "f1_macro": 0.5966666666666666,
+       "casos_activos": 15
+      },
+      {
+       "modo": "estricto",
+       "clausula": "HAVING",
+       "TP": 2,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 2,
+       "componentes_pred": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1_micro": 1.0,
+       "f1_macro": 1.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "estricto",
+       "clausula": "ORDER BY",
+       "TP": 6,
+       "FP": 25,
+       "FN": 3,
+       "componentes_gold": 9,
+       "componentes_pred": 31,
+       "precision": 0.1935483870967742,
+       "recall": 0.6666666666666666,
+       "f1_micro": 0.3,
+       "f1_macro": 0.20833333333333334,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 6,
+       "FN": 4,
+       "componentes_gold": 4,
+       "componentes_pred": 6,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 3
+      },
+      {
+       "modo": "estricto",
+       "clausula": "TOTAL",
+       "TP": 159,
+       "FP": 84,
+       "FN": 68,
+       "componentes_gold": 227,
+       "componentes_pred": 243,
+       "precision": 0.654320987654321,
+       "recall": 0.7004405286343612,
+       "f1_micro": 0.676595744680851,
+       "f1_macro": 0.6527443750374785,
+       "casos_activos": 20
+      }
+     ],
+     "validez": {
+      "casos": 20,
+      "sql_valido_sqlglot": 20,
+      "ejecutables": 17,
+      "errores": {
+       "SEMANTICO": 2,
+       "SINTACTICO": 1
+      },
+      "errores_sintacticos": 1,
+      "errores_semanticos": 2
+     },
+     "longitud_media_sql_caracteres": 409.75
+    },
+    "struct": {
+     "nombre": "QLoRA v2.0x",
+     "informe": "outputs/exploratory_v20/comparacion_v21_dev/metrics/dev_v2_exploratorio_eval_dev_struct_20261108T210945Z.json",
+     "predicciones": "outputs/exploratory_v20/predictions/dev_v2_exploratorio_struct.jsonl",
+     "bloques": {
+      "TOTAL": {
+       "casos": 20,
+       "discriminantes": 20,
+       "EX": {
+        "aciertos": 8,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.21880653127178018,
+         0.6134185007652458
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 5,
+        "tasa": 0.25,
+        "ic95_wilson": [
+         0.11186170069997625,
+         0.46870087939258864
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 1,
+        "tasa": 0.05
+       },
+       "precision_normalizado": 0.8636363636363636,
+       "recall_normalizado": 0.920704845814978,
+       "F1_normalizado": 0.8912579957356077,
+       "precision_estricto": 0.756198347107438,
+       "recall_estricto": 0.8061674008810573,
+       "F1_estricto": 0.7803837953091685
+      },
+      "dificultad:BASICA": {
+       "casos": 2,
+       "discriminantes": 2,
+       "EX": {
+        "aciertos": 1,
+        "tasa": 0.5,
+        "ic95_wilson": [
+         0.09453120463920084,
+         0.9054687953607992
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.6576197760453506
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.8421052631578947,
+       "recall_normalizado": 1.0,
+       "F1_normalizado": 0.9142857142857143,
+       "precision_estricto": 0.7368421052631579,
+       "recall_estricto": 0.875,
+       "F1_estricto": 0.8
+      },
+      "dificultad:INTERMEDIA": {
+       "casos": 12,
+       "discriminantes": 12,
+       "EX": {
+        "aciertos": 7,
+        "tasa": 0.5833333333333334,
+        "ic95_wilson": [
+         0.31951131084242423,
+         0.8067396875653928
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 5,
+        "tasa": 0.4166666666666667,
+        "ic95_wilson": [
+         0.1932603124346072,
+         0.6804886891575758
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 1,
+        "tasa": 0.08333333333333333
+       },
+       "precision_normalizado": 0.8918918918918919,
+       "recall_normalizado": 0.9295774647887324,
+       "F1_normalizado": 0.9103448275862069,
+       "precision_estricto": 0.8716216216216216,
+       "recall_estricto": 0.9084507042253521,
+       "F1_estricto": 0.8896551724137931
+      },
+      "dificultad:AVANZADA": {
+       "casos": 6,
+       "discriminantes": 6,
+       "EX": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.39033429165637346
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.39033429165637346
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.8133333333333334,
+       "recall_normalizado": 0.8840579710144928,
+       "F1_normalizado": 0.8472222222222222,
+       "precision_estricto": 0.5333333333333333,
+       "recall_estricto": 0.5797101449275363,
+       "F1_estricto": 0.5555555555555556
+      }
+     },
+     "em_texto": 1,
+     "macro_PR": {
+      "normalizado": [
+       0.8445135501753148,
+       0.900287629037629
+      ],
+      "estricto": [
+       0.7250523169640817,
+       0.7753429903429904
+      ]
+     },
+     "macro_F1": {
+      "normalizado": 0.86912218273962,
+      "estricto": 0.7472757501866657
+     },
+     "componentes": [
+      {
+       "modo": "normalizado",
+       "clausula": "SELECT",
+       "TP": 86,
+       "FP": 7,
+       "FN": 5,
+       "componentes_gold": 91,
+       "componentes_pred": 93,
+       "precision": 0.9247311827956989,
+       "recall": 0.945054945054945,
+       "f1_micro": 0.9347826086956522,
+       "f1_macro": 0.8996700083542188,
+       "casos_activos": 20
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "FROM",
+       "TP": 19,
+       "FP": 1,
+       "FN": 1,
+       "componentes_gold": 20,
+       "componentes_pred": 20,
+       "precision": 0.95,
+       "recall": 0.95,
+       "f1_micro": 0.95,
+       "f1_macro": 0.95,
+       "casos_activos": 20
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "JOIN",
+       "TP": 19,
+       "FP": 3,
+       "FN": 4,
+       "componentes_gold": 23,
+       "componentes_pred": 22,
+       "precision": 0.8636363636363636,
+       "recall": 0.8260869565217391,
+       "f1_micro": 0.8444444444444444,
+       "f1_macro": 0.8625,
+       "casos_activos": 16
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "WHERE",
+       "TP": 39,
+       "FP": 0,
+       "FN": 1,
+       "componentes_gold": 40,
+       "componentes_pred": 39,
+       "precision": 1.0,
+       "recall": 0.975,
+       "f1_micro": 0.9873417721518988,
+       "f1_macro": 0.9473684210526315,
+       "casos_activos": 19
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "GROUP BY",
+       "TP": 36,
+       "FP": 1,
+       "FN": 2,
+       "componentes_gold": 38,
+       "componentes_pred": 37,
+       "precision": 0.972972972972973,
+       "recall": 0.9473684210526315,
+       "f1_micro": 0.96,
+       "f1_macro": 0.9183673469387755,
+       "casos_activos": 14
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "HAVING",
+       "TP": 2,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 2,
+       "componentes_pred": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1_micro": 1.0,
+       "f1_macro": 1.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "ORDER BY",
+       "TP": 6,
+       "FP": 19,
+       "FN": 3,
+       "componentes_gold": 9,
+       "componentes_pred": 25,
+       "precision": 0.24,
+       "recall": 0.6666666666666666,
+       "f1_micro": 0.35294117647058826,
+       "f1_macro": 0.22916666666666666,
+       "casos_activos": 16
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "CTE",
+       "TP": 2,
+       "FP": 2,
+       "FN": 2,
+       "componentes_gold": 4,
+       "componentes_pred": 4,
+       "precision": 0.5,
+       "recall": 0.5,
+       "f1_micro": 0.5,
+       "f1_macro": 0.5,
+       "casos_activos": 2
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "TOTAL",
+       "TP": 209,
+       "FP": 33,
+       "FN": 18,
+       "componentes_gold": 227,
+       "componentes_pred": 242,
+       "precision": 0.8636363636363636,
+       "recall": 0.920704845814978,
+       "f1_micro": 0.8912579957356077,
+       "f1_macro": 0.86912218273962,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "SELECT",
+       "TP": 73,
+       "FP": 20,
+       "FN": 18,
+       "componentes_gold": 91,
+       "componentes_pred": 93,
+       "precision": 0.7849462365591398,
+       "recall": 0.8021978021978022,
+       "f1_micro": 0.7934782608695652,
+       "f1_macro": 0.7488366750208855,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "FROM",
+       "TP": 18,
+       "FP": 2,
+       "FN": 2,
+       "componentes_gold": 20,
+       "componentes_pred": 20,
+       "precision": 0.9,
+       "recall": 0.9,
+       "f1_micro": 0.9,
+       "f1_macro": 0.9,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "JOIN",
+       "TP": 15,
+       "FP": 7,
+       "FN": 8,
+       "componentes_gold": 23,
+       "componentes_pred": 22,
+       "precision": 0.6818181818181818,
+       "recall": 0.6521739130434783,
+       "f1_micro": 0.6666666666666666,
+       "f1_macro": 0.68125,
+       "casos_activos": 16
+      },
+      {
+       "modo": "estricto",
+       "clausula": "WHERE",
+       "TP": 39,
+       "FP": 0,
+       "FN": 1,
+       "componentes_gold": 40,
+       "componentes_pred": 39,
+       "precision": 1.0,
+       "recall": 0.975,
+       "f1_micro": 0.9873417721518988,
+       "f1_macro": 0.9473684210526315,
+       "casos_activos": 19
+      },
+      {
+       "modo": "estricto",
+       "clausula": "GROUP BY",
+       "TP": 30,
+       "FP": 7,
+       "FN": 8,
+       "componentes_gold": 38,
+       "componentes_pred": 37,
+       "precision": 0.8108108108108109,
+       "recall": 0.7894736842105263,
+       "f1_micro": 0.8,
+       "f1_macro": 0.7755102040816327,
+       "casos_activos": 14
+      },
+      {
+       "modo": "estricto",
+       "clausula": "HAVING",
+       "TP": 2,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 2,
+       "componentes_pred": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1_micro": 1.0,
+       "f1_macro": 1.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "estricto",
+       "clausula": "ORDER BY",
+       "TP": 6,
+       "FP": 19,
+       "FN": 3,
+       "componentes_gold": 9,
+       "componentes_pred": 25,
+       "precision": 0.24,
+       "recall": 0.6666666666666666,
+       "f1_micro": 0.35294117647058826,
+       "f1_macro": 0.22916666666666666,
+       "casos_activos": 16
+      },
+      {
+       "modo": "estricto",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 4,
+       "FN": 4,
+       "componentes_gold": 4,
+       "componentes_pred": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "estricto",
+       "clausula": "TOTAL",
+       "TP": 183,
+       "FP": 59,
+       "FN": 44,
+       "componentes_gold": 227,
+       "componentes_pred": 242,
+       "precision": 0.756198347107438,
+       "recall": 0.8061674008810573,
+       "f1_micro": 0.7803837953091685,
+       "f1_macro": 0.7472757501866657,
+       "casos_activos": 20
+      }
+     ],
+     "validez": {
+      "casos": 20,
+      "sql_valido_sqlglot": 20,
+      "ejecutables": 17,
+      "errores": {
+       "SEMANTICO": 2,
+       "SINTACTICO": 1
+      },
+      "errores_sintacticos": 1,
+      "errores_semanticos": 2
+     },
+     "longitud_media_sql_caracteres": 372.7
+    },
+    "v21": {
+     "nombre": "QLoRA v2.1",
+     "informe": "outputs/exploratory_v20/comparacion_v21_dev/metrics/dev_v2_exploratorio_eval_dev_v21_20261108T210948Z.json",
+     "predicciones": "outputs/exploratory_v20/predictions/dev_v2_exploratorio_v21.jsonl",
+     "bloques": {
+      "TOTAL": {
+       "casos": 20,
+       "discriminantes": 20,
+       "EX": {
+        "aciertos": 10,
+        "tasa": 0.5,
+        "ic95_wilson": [
+         0.2992980068701797,
+         0.7007019931298203
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 5,
+        "tasa": 0.25,
+        "ic95_wilson": [
+         0.11186170069997625,
+         0.46870087939258864
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 1,
+        "tasa": 0.05
+       },
+       "precision_normalizado": 0.8787878787878788,
+       "recall_normalizado": 0.8942731277533039,
+       "F1_normalizado": 0.8864628820960698,
+       "precision_estricto": 0.8008658008658008,
+       "recall_estricto": 0.8149779735682819,
+       "F1_estricto": 0.8078602620087336
+      },
+      "dificultad:BASICA": {
+       "casos": 2,
+       "discriminantes": 2,
+       "EX": {
+        "aciertos": 2,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.3423802239546494,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 1,
+        "tasa": 0.5,
+        "ic95_wilson": [
+         0.09453120463920084,
+         0.9054687953607992
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.9411764705882353,
+       "recall_normalizado": 1.0,
+       "F1_normalizado": 0.9696969696969697,
+       "precision_estricto": 0.8823529411764706,
+       "recall_estricto": 0.9375,
+       "F1_estricto": 0.9090909090909091
+      },
+      "dificultad:INTERMEDIA": {
+       "casos": 12,
+       "discriminantes": 12,
+       "EX": {
+        "aciertos": 7,
+        "tasa": 0.5833333333333334,
+        "ic95_wilson": [
+         0.31951131084242423,
+         0.8067396875653928
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 4,
+        "tasa": 0.3333333333333333,
+        "ic95_wilson": [
+         0.13812009012485987,
+         0.6093779130595061
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 1,
+        "tasa": 0.08333333333333333
+       },
+       "precision_normalizado": 0.9310344827586207,
+       "recall_normalizado": 0.9507042253521126,
+       "F1_normalizado": 0.9407665505226481,
+       "precision_estricto": 0.896551724137931,
+       "recall_estricto": 0.9154929577464789,
+       "F1_estricto": 0.9059233449477352
+      },
+      "dificultad:AVANZADA": {
+       "casos": 6,
+       "discriminantes": 6,
+       "EX": {
+        "aciertos": 1,
+        "tasa": 0.16666666666666666,
+        "ic95_wilson": [
+         0.030053369411815023,
+         0.5635028250257673
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.39033429165637346
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.7536231884057971,
+       "recall_normalizado": 0.7536231884057971,
+       "F1_normalizado": 0.7536231884057971,
+       "precision_estricto": 0.5797101449275363,
+       "recall_estricto": 0.5797101449275363,
+       "F1_estricto": 0.5797101449275363
+      }
+     },
+     "em_texto": 1,
+     "macro_PR": {
+      "normalizado": [
+       0.8604188948306595,
+       0.8776956376956377
+      ],
+      "estricto": [
+       0.7734924879042526,
+       0.7873593073593074
+      ]
+     },
+     "macro_F1": {
+      "normalizado": 0.8667907518433464,
+      "estricto": 0.778303498356093
+     },
+     "componentes": [
+      {
+       "modo": "normalizado",
+       "clausula": "SELECT",
+       "TP": 79,
+       "FP": 10,
+       "FN": 12,
+       "componentes_gold": 91,
+       "componentes_pred": 89,
+       "precision": 0.8876404494382022,
+       "recall": 0.8681318681318682,
+       "f1_micro": 0.8777777777777778,
+       "f1_macro": 0.8435860922703029,
+       "casos_activos": 20
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "FROM",
+       "TP": 18,
+       "FP": 2,
+       "FN": 2,
+       "componentes_gold": 20,
+       "componentes_pred": 20,
+       "precision": 0.9,
+       "recall": 0.9,
+       "f1_micro": 0.9,
+       "f1_macro": 0.9,
+       "casos_activos": 20
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "JOIN",
+       "TP": 20,
+       "FP": 1,
+       "FN": 3,
+       "componentes_gold": 23,
+       "componentes_pred": 21,
+       "precision": 0.9523809523809523,
+       "recall": 0.8695652173913043,
+       "f1_micro": 0.9090909090909091,
+       "f1_macro": 0.90625,
+       "casos_activos": 16
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "WHERE",
+       "TP": 39,
+       "FP": 0,
+       "FN": 1,
+       "componentes_gold": 40,
+       "componentes_pred": 39,
+       "precision": 1.0,
+       "recall": 0.975,
+       "f1_micro": 0.9873417721518988,
+       "f1_macro": 0.9473684210526315,
+       "casos_activos": 19
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "GROUP BY",
+       "TP": 35,
+       "FP": 2,
+       "FN": 3,
+       "componentes_gold": 38,
+       "componentes_pred": 37,
+       "precision": 0.9459459459459459,
+       "recall": 0.9210526315789473,
+       "f1_micro": 0.9333333333333333,
+       "f1_macro": 0.8920634920634921,
+       "casos_activos": 14
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "HAVING",
+       "TP": 2,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 2,
+       "componentes_pred": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1_micro": 1.0,
+       "f1_macro": 1.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "ORDER BY",
+       "TP": 8,
+       "FP": 10,
+       "FN": 1,
+       "componentes_gold": 9,
+       "componentes_pred": 18,
+       "precision": 0.4444444444444444,
+       "recall": 0.8888888888888888,
+       "f1_micro": 0.5925925925925926,
+       "f1_macro": 0.5,
+       "casos_activos": 11
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "CTE",
+       "TP": 2,
+       "FP": 3,
+       "FN": 2,
+       "componentes_gold": 4,
+       "componentes_pred": 5,
+       "precision": 0.4,
+       "recall": 0.5,
+       "f1_micro": 0.4444444444444444,
+       "f1_macro": 0.45,
+       "casos_activos": 2
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "TOTAL",
+       "TP": 203,
+       "FP": 28,
+       "FN": 24,
+       "componentes_gold": 227,
+       "componentes_pred": 231,
+       "precision": 0.8787878787878788,
+       "recall": 0.8942731277533039,
+       "f1_micro": 0.8864628820960698,
+       "f1_macro": 0.8667907518433464,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "SELECT",
+       "TP": 71,
+       "FP": 18,
+       "FN": 20,
+       "componentes_gold": 91,
+       "componentes_pred": 89,
+       "precision": 0.797752808988764,
+       "recall": 0.7802197802197802,
+       "f1_micro": 0.7888888888888889,
+       "f1_macro": 0.7485860922703027,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "FROM",
+       "TP": 17,
+       "FP": 3,
+       "FN": 3,
+       "componentes_gold": 20,
+       "componentes_pred": 20,
+       "precision": 0.85,
+       "recall": 0.85,
+       "f1_micro": 0.85,
+       "f1_macro": 0.85,
+       "casos_activos": 20
+      },
+      {
+       "modo": "estricto",
+       "clausula": "JOIN",
+       "TP": 17,
+       "FP": 4,
+       "FN": 6,
+       "componentes_gold": 23,
+       "componentes_pred": 21,
+       "precision": 0.8095238095238095,
+       "recall": 0.7391304347826086,
+       "f1_micro": 0.7727272727272727,
+       "f1_macro": 0.8020833333333334,
+       "casos_activos": 16
+      },
+      {
+       "modo": "estricto",
+       "clausula": "WHERE",
+       "TP": 39,
+       "FP": 0,
+       "FN": 1,
+       "componentes_gold": 40,
+       "componentes_pred": 39,
+       "precision": 1.0,
+       "recall": 0.975,
+       "f1_micro": 0.9873417721518988,
+       "f1_macro": 0.9473684210526315,
+       "casos_activos": 19
+      },
+      {
+       "modo": "estricto",
+       "clausula": "GROUP BY",
+       "TP": 32,
+       "FP": 5,
+       "FN": 6,
+       "componentes_gold": 38,
+       "componentes_pred": 37,
+       "precision": 0.8648648648648649,
+       "recall": 0.8421052631578947,
+       "f1_micro": 0.8533333333333334,
+       "f1_macro": 0.8206349206349206,
+       "casos_activos": 14
+      },
+      {
+       "modo": "estricto",
+       "clausula": "HAVING",
+       "TP": 2,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 2,
+       "componentes_pred": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1_micro": 1.0,
+       "f1_macro": 1.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "estricto",
+       "clausula": "ORDER BY",
+       "TP": 7,
+       "FP": 11,
+       "FN": 2,
+       "componentes_gold": 9,
+       "componentes_pred": 18,
+       "precision": 0.3888888888888889,
+       "recall": 0.7777777777777778,
+       "f1_micro": 0.5185185185185185,
+       "f1_macro": 0.4090909090909091,
+       "casos_activos": 11
+      },
+      {
+       "modo": "estricto",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 5,
+       "FN": 4,
+       "componentes_gold": 4,
+       "componentes_pred": 5,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 2
+      },
+      {
+       "modo": "estricto",
+       "clausula": "TOTAL",
+       "TP": 185,
+       "FP": 46,
+       "FN": 42,
+       "componentes_gold": 227,
+       "componentes_pred": 231,
+       "precision": 0.8008658008658008,
+       "recall": 0.8149779735682819,
+       "f1_micro": 0.8078602620087336,
+       "f1_macro": 0.778303498356093,
+       "casos_activos": 20
+      }
+     ],
+     "validez": {
+      "casos": 20,
+      "sql_valido_sqlglot": 20,
+      "ejecutables": 19,
+      "errores": {
+       "SEMANTICO": 1
+      },
+      "errores_sintacticos": 0,
+      "errores_semanticos": 1
+     },
+     "longitud_media_sql_caracteres": 382.75
+    }
+   },
+   "pareadas": {
+    "QLoRA v1.7 vs Base": {
+     "TOTAL": {
+      "casos": 20,
+      "delta_EX": 0.2,
+      "ic95_bootstrap": [
+       0.05,
+       0.4
+      ],
+      "solo_B_acierta": 4,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.125
+     },
+     "dificultad:BASICA": {
+      "casos": 2,
+      "delta_EX": 1.0,
+      "ic95_bootstrap": [
+       1.0,
+       1.0
+      ],
+      "solo_B_acierta": 2,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.5
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 12,
+      "delta_EX": 0.16666666666666666,
+      "ic95_bootstrap": [
+       0.0,
+       0.4166666666666667
+      ],
+      "solo_B_acierta": 2,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.5
+     },
+     "dificultad:AVANZADA": {
+      "casos": 6,
+      "delta_EX": 0.0,
+      "ic95_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "solo_B_acierta": 0,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     }
+    },
+    "QLoRA v2.0x vs Base": {
+     "TOTAL": {
+      "casos": 20,
+      "delta_EX": 0.25,
+      "ic95_bootstrap": [
+       0.05,
+       0.5
+      ],
+      "solo_B_acierta": 6,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 0.125
+     },
+     "dificultad:BASICA": {
+      "casos": 2,
+      "delta_EX": 0.5,
+      "ic95_bootstrap": [
+       0.0,
+       1.0
+      ],
+      "solo_B_acierta": 1,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 12,
+      "delta_EX": 0.3333333333333333,
+      "ic95_bootstrap": [
+       0.0,
+       0.6666666666666666
+      ],
+      "solo_B_acierta": 5,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 0.21875
+     },
+     "dificultad:AVANZADA": {
+      "casos": 6,
+      "delta_EX": 0.0,
+      "ic95_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "solo_B_acierta": 0,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     }
+    },
+    "QLoRA v2.1 vs Base": {
+     "TOTAL": {
+      "casos": 20,
+      "delta_EX": 0.35,
+      "ic95_bootstrap": [
+       0.1,
+       0.6
+      ],
+      "solo_B_acierta": 8,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 0.0390625
+     },
+     "dificultad:BASICA": {
+      "casos": 2,
+      "delta_EX": 1.0,
+      "ic95_bootstrap": [
+       1.0,
+       1.0
+      ],
+      "solo_B_acierta": 2,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.5
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 12,
+      "delta_EX": 0.3333333333333333,
+      "ic95_bootstrap": [
+       0.0,
+       0.6666666666666666
+      ],
+      "solo_B_acierta": 5,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 0.21875
+     },
+     "dificultad:AVANZADA": {
+      "casos": 6,
+      "delta_EX": 0.16666666666666666,
+      "ic95_bootstrap": [
+       0.0,
+       0.5
+      ],
+      "solo_B_acierta": 1,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     }
+    },
+    "QLoRA v2.0x vs QLoRA v1.7": {
+     "TOTAL": {
+      "casos": 20,
+      "delta_EX": 0.05,
+      "ic95_bootstrap": [
+       -0.15,
+       0.25
+      ],
+      "solo_B_acierta": 3,
+      "solo_A_acierta": 2,
+      "mcnemar_p_exacto": 1.0
+     },
+     "dificultad:BASICA": {
+      "casos": 2,
+      "delta_EX": -0.5,
+      "ic95_bootstrap": [
+       -1.0,
+       0.0
+      ],
+      "solo_B_acierta": 0,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 1.0
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 12,
+      "delta_EX": 0.16666666666666666,
+      "ic95_bootstrap": [
+       -0.16666666666666666,
+       0.5
+      ],
+      "solo_B_acierta": 3,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 0.625
+     },
+     "dificultad:AVANZADA": {
+      "casos": 6,
+      "delta_EX": 0.0,
+      "ic95_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "solo_B_acierta": 0,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     }
+    },
+    "QLoRA v2.1 vs QLoRA v1.7": {
+     "TOTAL": {
+      "casos": 20,
+      "delta_EX": 0.15,
+      "ic95_bootstrap": [
+       -0.05,
+       0.35
+      ],
+      "solo_B_acierta": 4,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 0.375
+     },
+     "dificultad:BASICA": {
+      "casos": 2,
+      "delta_EX": 0.0,
+      "ic95_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "solo_B_acierta": 0,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 12,
+      "delta_EX": 0.16666666666666666,
+      "ic95_bootstrap": [
+       -0.16666666666666666,
+       0.5
+      ],
+      "solo_B_acierta": 3,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 0.625
+     },
+     "dificultad:AVANZADA": {
+      "casos": 6,
+      "delta_EX": 0.16666666666666666,
+      "ic95_bootstrap": [
+       0.0,
+       0.5
+      ],
+      "solo_B_acierta": 1,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     }
+    },
+    "QLoRA v2.1 vs QLoRA v2.0x": {
+     "TOTAL": {
+      "casos": 20,
+      "delta_EX": 0.1,
+      "ic95_bootstrap": [
+       0.0,
+       0.25
+      ],
+      "solo_B_acierta": 2,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.5
+     },
+     "dificultad:BASICA": {
+      "casos": 2,
+      "delta_EX": 0.5,
+      "ic95_bootstrap": [
+       0.0,
+       1.0
+      ],
+      "solo_B_acierta": 1,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 12,
+      "delta_EX": 0.0,
+      "ic95_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "solo_B_acierta": 0,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     },
+     "dificultad:AVANZADA": {
+      "casos": 6,
+      "delta_EX": 0.16666666666666666,
+      "ic95_bootstrap": [
+       0.0,
+       0.5
+      ],
+      "solo_B_acierta": 1,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     }
+    }
+   },
+   "escenarios_por_caso": {
+    "1": 19,
+    "2": 1
+   },
+   "params": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 384,
+    "repetition_penalty": 1.0
+   }
+  },
+  "EVAL30": {
+   "titulo": "Evaluación adicional (30 casos)",
+   "n": 30,
+   "grupos": {
+    "TOTAL": 30,
+    "dificultad:INTERMEDIA": 9,
+    "dificultad:AVANZADA": 21,
+    "familia:CTE_DOS_RUTAS": 5,
+    "familia:CTE_ESCALAR_COALESCE": 5,
+    "familia:EXISTS_METRICA": 5,
+    "familia:JERARQUIA_PADRE": 5,
+    "familia:PROYECCION_ORDENADA": 5,
+    "familia:TEMPORAL_DERIVADA": 5
+   },
+   "modelos": {
+    "base": {
+     "nombre": "Base",
+     "informe": "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_base_20261108T210940Z.json",
+     "predicciones": "outputs/exploratory_v20/eval_v21_extra/predictions/dev_v2_exploratorio_eval30_base.jsonl",
+     "bloques": {
+      "TOTAL": {
+       "casos": 30,
+       "discriminantes": 30,
+       "EX": {
+        "aciertos": 14,
+        "tasa": 0.4666666666666667,
+        "ic95_wilson": [
+         0.30232388795369436,
+         0.6385770050304025
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 12,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.24590628016444746,
+         0.576796398787843
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.48059701492537316,
+       "recall_normalizado": 0.5127388535031847,
+       "F1_normalizado": 0.49614791987673346,
+       "precision_estricto": 0.23880597014925373,
+       "recall_estricto": 0.25477707006369427,
+       "F1_estricto": 0.2465331278890601
+      },
+      "dificultad:INTERMEDIA": {
+       "casos": 9,
+       "discriminantes": 9,
+       "EX": {
+        "aciertos": 8,
+        "tasa": 0.8888888888888888,
+        "ic95_wilson": [
+         0.565000291629209,
+         0.9801091125830901
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 7,
+        "tasa": 0.7777777777777778,
+        "ic95_wilson": [
+         0.4525889666922117,
+         0.9367748934594303
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.5520833333333334,
+       "recall_normalizado": 0.5638297872340425,
+       "F1_normalizado": 0.5578947368421052,
+       "precision_estricto": 0.2604166666666667,
+       "recall_estricto": 0.26595744680851063,
+       "F1_estricto": 0.2631578947368421
+      },
+      "dificultad:AVANZADA": {
+       "casos": 21,
+       "discriminantes": 21,
+       "EX": {
+        "aciertos": 6,
+        "tasa": 0.2857142857142857,
+        "ic95_wilson": [
+         0.1381386287176154,
+         0.4995638088483033
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 5,
+        "tasa": 0.23809523809523808,
+        "ic95_wilson": [
+         0.10628012955399624,
+         0.45091173858212674
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.45188284518828453,
+       "recall_normalizado": 0.4909090909090909,
+       "F1_normalizado": 0.47058823529411764,
+       "precision_estricto": 0.2301255230125523,
+       "recall_estricto": 0.25,
+       "F1_estricto": 0.23965141612200436
+      },
+      "familia:CTE_DOS_RUTAS": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 1,
+        "tasa": 0.2,
+        "ic95_wilson": [
+         0.03622410822563066,
+         0.6244653729700049
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 1,
+        "tasa": 0.2,
+        "ic95_wilson": [
+         0.03622410822563066,
+         0.6244653729700049
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.3050847457627119,
+       "recall_normalizado": 0.33962264150943394,
+       "F1_normalizado": 0.32142857142857145,
+       "precision_estricto": 0.3050847457627119,
+       "recall_estricto": 0.33962264150943394,
+       "F1_estricto": 0.32142857142857145
+      },
+      "familia:CTE_ESCALAR_COALESCE": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.0,
+       "recall_normalizado": 0.0,
+       "F1_normalizado": 0.0,
+       "precision_estricto": 0.0,
+       "recall_estricto": 0.0,
+       "F1_estricto": 0.0
+      },
+      "familia:EXISTS_METRICA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 2,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.11762077314099711,
+         0.7692757205908813
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 2,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.11762077314099711,
+         0.7692757205908813
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.5,
+       "recall_normalizado": 0.5471698113207547,
+       "F1_normalizado": 0.5225225225225225,
+       "precision_estricto": 0.46551724137931033,
+       "recall_estricto": 0.5094339622641509,
+       "F1_estricto": 0.4864864864864865
+      },
+      "familia:JERARQUIA_PADRE": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 2,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.11762077314099711,
+         0.7692757205908813
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 2,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.11762077314099711,
+         0.7692757205908813
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.7121212121212122,
+       "recall_normalizado": 0.7230769230769231,
+       "F1_normalizado": 0.7175572519083969,
+       "precision_estricto": 0.0,
+       "recall_estricto": 0.0,
+       "F1_estricto": 0.0
+      },
+      "familia:PROYECCION_ORDENADA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 4,
+        "tasa": 0.8,
+        "ic95_wilson": [
+         0.375534627029995,
+         0.9637758917743693
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.7164179104477612,
+       "recall_normalizado": 0.7164179104477612,
+       "F1_normalizado": 0.7164179104477612,
+       "precision_estricto": 0.4925373134328358,
+       "recall_estricto": 0.4925373134328358,
+       "F1_estricto": 0.4925373134328358
+      },
+      "familia:TEMPORAL_DERIVADA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 4,
+        "tasa": 0.8,
+        "ic95_wilson": [
+         0.375534627029995,
+         0.9637758917743693
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 3,
+        "tasa": 0.6,
+        "ic95_wilson": [
+         0.23072427940911855,
+         0.8823792268590028
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.4222222222222222,
+       "recall_normalizado": 0.4418604651162791,
+       "F1_normalizado": 0.4318181818181818,
+       "precision_estricto": 0.044444444444444446,
+       "recall_estricto": 0.046511627906976744,
+       "F1_estricto": 0.045454545454545456
+      }
+     },
+     "em_texto": 0,
+     "macro_PR": {
+      "normalizado": [
+       0.44312789062789065,
+       0.46129870129870126
+      ],
+      "estricto": [
+       0.21878094128094128,
+       0.2311976911976912
+      ]
+     },
+     "macro_F1": {
+      "normalizado": 0.4514062775783781,
+      "estricto": 0.2244711702020942
+     },
+     "componentes": [
+      {
+       "modo": "normalizado",
+       "clausula": "SELECT",
+       "TP": 88,
+       "FP": 26,
+       "FN": 26,
+       "componentes_gold": 114,
+       "componentes_pred": 114,
+       "precision": 0.7719298245614035,
+       "recall": 0.7719298245614035,
+       "f1_micro": 0.7719298245614035,
+       "f1_macro": 0.7016666666666667,
+       "casos_activos": 30
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "FROM",
+       "TP": 13,
+       "FP": 17,
+       "FN": 17,
+       "componentes_gold": 30,
+       "componentes_pred": 30,
+       "precision": 0.43333333333333335,
+       "recall": 0.43333333333333335,
+       "f1_micro": 0.43333333333333335,
+       "f1_macro": 0.43333333333333335,
+       "casos_activos": 30
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "JOIN",
+       "TP": 13,
+       "FP": 42,
+       "FN": 36,
+       "componentes_gold": 49,
+       "componentes_pred": 55,
+       "precision": 0.23636363636363636,
+       "recall": 0.2653061224489796,
+       "f1_micro": 0.25,
+       "f1_macro": 0.23095238095238096,
+       "casos_activos": 28
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "WHERE",
+       "TP": 3,
+       "FP": 65,
+       "FN": 48,
+       "componentes_gold": 51,
+       "componentes_pred": 68,
+       "precision": 0.04411764705882353,
+       "recall": 0.058823529411764705,
+       "f1_micro": 0.05042016806722689,
+       "f1_macro": 0.057471264367816084,
+       "casos_activos": 29
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "GROUP BY",
+       "TP": 42,
+       "FP": 16,
+       "FN": 3,
+       "componentes_gold": 45,
+       "componentes_pred": 58,
+       "precision": 0.7241379310344828,
+       "recall": 0.9333333333333333,
+       "f1_micro": 0.8155339805825242,
+       "f1_macro": 0.6944444444444445,
+       "casos_activos": 24
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "HAVING",
+       "TP": 0,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 0,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": null,
+       "f1_micro": null,
+       "f1_macro": null,
+       "casos_activos": 0
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "ORDER BY",
+       "TP": 2,
+       "FP": 8,
+       "FN": 2,
+       "componentes_gold": 4,
+       "componentes_pred": 10,
+       "precision": 0.2,
+       "recall": 0.5,
+       "f1_micro": 0.2857142857142857,
+       "f1_macro": 0.25,
+       "casos_activos": 8
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 0,
+       "FN": 21,
+       "componentes_gold": 21,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 10
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "TOTAL",
+       "TP": 161,
+       "FP": 174,
+       "FN": 153,
+       "componentes_gold": 314,
+       "componentes_pred": 335,
+       "precision": 0.48059701492537316,
+       "recall": 0.5127388535031847,
+       "f1_micro": 0.49614791987673346,
+       "f1_macro": 0.4514062775783781,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "SELECT",
+       "TP": 48,
+       "FP": 66,
+       "FN": 66,
+       "componentes_gold": 114,
+       "componentes_pred": 114,
+       "precision": 0.42105263157894735,
+       "recall": 0.42105263157894735,
+       "f1_micro": 0.42105263157894735,
+       "f1_macro": 0.3711111111111111,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "FROM",
+       "TP": 8,
+       "FP": 22,
+       "FN": 22,
+       "componentes_gold": 30,
+       "componentes_pred": 30,
+       "precision": 0.26666666666666666,
+       "recall": 0.26666666666666666,
+       "f1_micro": 0.26666666666666666,
+       "f1_macro": 0.26666666666666666,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "JOIN",
+       "TP": 0,
+       "FP": 55,
+       "FN": 49,
+       "componentes_gold": 49,
+       "componentes_pred": 55,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 28
+      },
+      {
+       "modo": "estricto",
+       "clausula": "WHERE",
+       "TP": 0,
+       "FP": 68,
+       "FN": 51,
+       "componentes_gold": 51,
+       "componentes_pred": 68,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 29
+      },
+      {
+       "modo": "estricto",
+       "clausula": "GROUP BY",
+       "TP": 22,
+       "FP": 36,
+       "FN": 23,
+       "componentes_gold": 45,
+       "componentes_pred": 58,
+       "precision": 0.3793103448275862,
+       "recall": 0.4888888888888889,
+       "f1_micro": 0.42718446601941745,
+       "f1_macro": 0.375,
+       "casos_activos": 24
+      },
+      {
+       "modo": "estricto",
+       "clausula": "HAVING",
+       "TP": 0,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 0,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": null,
+       "f1_micro": null,
+       "f1_macro": null,
+       "casos_activos": 0
+      },
+      {
+       "modo": "estricto",
+       "clausula": "ORDER BY",
+       "TP": 2,
+       "FP": 8,
+       "FN": 2,
+       "componentes_gold": 4,
+       "componentes_pred": 10,
+       "precision": 0.2,
+       "recall": 0.5,
+       "f1_micro": 0.2857142857142857,
+       "f1_macro": 0.25,
+       "casos_activos": 8
+      },
+      {
+       "modo": "estricto",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 0,
+       "FN": 21,
+       "componentes_gold": 21,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 10
+      },
+      {
+       "modo": "estricto",
+       "clausula": "TOTAL",
+       "TP": 80,
+       "FP": 255,
+       "FN": 234,
+       "componentes_gold": 314,
+       "componentes_pred": 335,
+       "precision": 0.23880597014925373,
+       "recall": 0.25477707006369427,
+       "f1_micro": 0.2465331278890601,
+       "f1_macro": 0.2244711702020942,
+       "casos_activos": 30
+      }
+     ],
+     "validez": {
+      "casos": 30,
+      "sql_valido_sqlglot": 30,
+      "ejecutables": 30,
+      "errores": {},
+      "errores_sintacticos": 0,
+      "errores_semanticos": 0
+     },
+     "longitud_media_sql_caracteres": 358.6333333333333
+    },
+    "v17": {
+     "nombre": "QLoRA v1.7",
+     "informe": "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_v17_20261108T210943Z.json",
+     "predicciones": "outputs/exploratory_v20/eval_v21_extra/predictions/dev_v2_exploratorio_eval30_v17.jsonl",
+     "bloques": {
+      "TOTAL": {
+       "casos": 30,
+       "discriminantes": 30,
+       "EX": {
+        "aciertos": 11,
+        "tasa": 0.36666666666666664,
+        "ic95_wilson": [
+         0.21873920712263448,
+         0.5448643648137528
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 11,
+        "tasa": 0.36666666666666664,
+        "ic95_wilson": [
+         0.21873920712263448,
+         0.5448643648137528
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 2,
+        "tasa": 0.06666666666666667
+       },
+       "precision_normalizado": 0.5407608695652174,
+       "recall_normalizado": 0.6337579617834395,
+       "F1_normalizado": 0.5835777126099707,
+       "precision_estricto": 0.37771739130434784,
+       "recall_estricto": 0.4426751592356688,
+       "F1_estricto": 0.40762463343108507
+      },
+      "dificultad:INTERMEDIA": {
+       "casos": 9,
+       "discriminantes": 9,
+       "EX": {
+        "aciertos": 7,
+        "tasa": 0.7777777777777778,
+        "ic95_wilson": [
+         0.4525889666922117,
+         0.9367748934594303
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 7,
+        "tasa": 0.7777777777777778,
+        "ic95_wilson": [
+         0.4525889666922117,
+         0.9367748934594303
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 2,
+        "tasa": 0.2222222222222222
+       },
+       "precision_normalizado": 0.7904761904761904,
+       "recall_normalizado": 0.8829787234042553,
+       "F1_normalizado": 0.8341708542713567,
+       "precision_estricto": 0.5619047619047619,
+       "recall_estricto": 0.6276595744680851,
+       "F1_estricto": 0.592964824120603
+      },
+      "dificultad:AVANZADA": {
+       "casos": 21,
+       "discriminantes": 21,
+       "EX": {
+        "aciertos": 4,
+        "tasa": 0.19047619047619047,
+        "ic95_wilson": [
+         0.07667564999345375,
+         0.40000564871287325
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 4,
+        "tasa": 0.19047619047619047,
+        "ic95_wilson": [
+         0.07667564999345375,
+         0.40000564871287325
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.44106463878326996,
+       "recall_normalizado": 0.5272727272727272,
+       "F1_normalizado": 0.4803312629399586,
+       "precision_estricto": 0.3041825095057034,
+       "recall_estricto": 0.36363636363636365,
+       "F1_estricto": 0.33126293995859213
+      },
+      "familia:CTE_DOS_RUTAS": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.2191780821917808,
+       "recall_normalizado": 0.3018867924528302,
+       "F1_normalizado": 0.25396825396825395,
+       "precision_estricto": 0.2191780821917808,
+       "recall_estricto": 0.3018867924528302,
+       "F1_estricto": 0.25396825396825395
+      },
+      "familia:CTE_ESCALAR_COALESCE": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.0,
+       "recall_normalizado": 0.0,
+       "F1_normalizado": 0.0,
+       "precision_estricto": 0.0,
+       "recall_estricto": 0.0,
+       "F1_estricto": 0.0
+      },
+      "familia:EXISTS_METRICA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 2,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.11762077314099711,
+         0.7692757205908813
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 2,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.11762077314099711,
+         0.7692757205908813
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.8305084745762712,
+       "recall_normalizado": 0.9245283018867925,
+       "F1_normalizado": 0.875,
+       "precision_estricto": 0.8135593220338984,
+       "recall_estricto": 0.9056603773584906,
+       "F1_estricto": 0.8571428571428571
+      },
+      "familia:JERARQUIA_PADRE": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 1,
+        "tasa": 0.2,
+        "ic95_wilson": [
+         0.03622410822563066,
+         0.6244653729700049
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 1,
+        "tasa": 0.2,
+        "ic95_wilson": [
+         0.03622410822563066,
+         0.6244653729700049
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.5555555555555556,
+       "recall_normalizado": 0.5384615384615384,
+       "F1_normalizado": 0.546875,
+       "precision_estricto": 0.0,
+       "recall_estricto": 0.0,
+       "F1_estricto": 0.0
+      },
+      "familia:PROYECCION_ORDENADA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.8333333333333334,
+       "recall_normalizado": 0.9701492537313433,
+       "F1_normalizado": 0.896551724137931,
+       "precision_estricto": 0.6538461538461539,
+       "recall_estricto": 0.7611940298507462,
+       "F1_estricto": 0.7034482758620689
+      },
+      "familia:TEMPORAL_DERIVADA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 3,
+        "tasa": 0.6,
+        "ic95_wilson": [
+         0.23072427940911855,
+         0.8823792268590028
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 3,
+        "tasa": 0.6,
+        "ic95_wilson": [
+         0.23072427940911855,
+         0.8823792268590028
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 2,
+        "tasa": 0.4
+       },
+       "precision_normalizado": 0.7555555555555555,
+       "recall_normalizado": 0.7906976744186046,
+       "F1_normalizado": 0.7727272727272727,
+       "precision_estricto": 0.5333333333333333,
+       "recall_estricto": 0.5581395348837209,
+       "F1_estricto": 0.5454545454545454
+      }
+     },
+     "em_texto": 0,
+     "macro_PR": {
+      "normalizado": [
+       0.5295821553174495,
+       0.5930982443482443
+      ],
+      "estricto": [
+       0.37047073297073296,
+       0.42184704184704186
+      ]
+     },
+     "macro_F1": {
+      "normalizado": 0.5582579750987676,
+      "estricto": 0.39353352327403535
+     },
+     "componentes": [
+      {
+       "modo": "normalizado",
+       "clausula": "SELECT",
+       "TP": 81,
+       "FP": 39,
+       "FN": 33,
+       "componentes_gold": 114,
+       "componentes_pred": 120,
+       "precision": 0.675,
+       "recall": 0.7105263157894737,
+       "f1_micro": 0.6923076923076923,
+       "f1_macro": 0.6738888888888889,
+       "casos_activos": 30
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "FROM",
+       "TP": 18,
+       "FP": 14,
+       "FN": 12,
+       "componentes_gold": 30,
+       "componentes_pred": 32,
+       "precision": 0.5625,
+       "recall": 0.6,
+       "f1_micro": 0.5806451612903226,
+       "f1_macro": 0.6,
+       "casos_activos": 30
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "JOIN",
+       "TP": 22,
+       "FP": 33,
+       "FN": 27,
+       "componentes_gold": 49,
+       "componentes_pred": 55,
+       "precision": 0.4,
+       "recall": 0.4489795918367347,
+       "f1_micro": 0.4230769230769231,
+       "f1_macro": 0.4011904761904762,
+       "casos_activos": 28
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "WHERE",
+       "TP": 38,
+       "FP": 25,
+       "FN": 13,
+       "componentes_gold": 51,
+       "componentes_pred": 63,
+       "precision": 0.6031746031746031,
+       "recall": 0.7450980392156863,
+       "f1_micro": 0.6666666666666666,
+       "f1_macro": 0.5885057471264368,
+       "casos_activos": 29
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "GROUP BY",
+       "TP": 38,
+       "FP": 14,
+       "FN": 7,
+       "componentes_gold": 45,
+       "componentes_pred": 52,
+       "precision": 0.7307692307692307,
+       "recall": 0.8444444444444444,
+       "f1_micro": 0.7835051546391752,
+       "f1_macro": 0.6944444444444445,
+       "casos_activos": 24
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "HAVING",
+       "TP": 0,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 0,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": null,
+       "f1_micro": null,
+       "f1_macro": null,
+       "casos_activos": 0
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "ORDER BY",
+       "TP": 2,
+       "FP": 37,
+       "FN": 2,
+       "componentes_gold": 4,
+       "componentes_pred": 39,
+       "precision": 0.05128205128205128,
+       "recall": 0.5,
+       "f1_micro": 0.09302325581395349,
+       "f1_macro": 0.08,
+       "casos_activos": 25
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 7,
+       "FN": 21,
+       "componentes_gold": 21,
+       "componentes_pred": 7,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 12
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "TOTAL",
+       "TP": 199,
+       "FP": 169,
+       "FN": 115,
+       "componentes_gold": 314,
+       "componentes_pred": 368,
+       "precision": 0.5407608695652174,
+       "recall": 0.6337579617834395,
+       "f1_micro": 0.5835777126099707,
+       "f1_macro": 0.5582579750987676,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "SELECT",
+       "TP": 58,
+       "FP": 62,
+       "FN": 56,
+       "componentes_gold": 114,
+       "componentes_pred": 120,
+       "precision": 0.48333333333333334,
+       "recall": 0.5087719298245614,
+       "f1_micro": 0.49572649572649574,
+       "f1_macro": 0.48500000000000004,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "FROM",
+       "TP": 14,
+       "FP": 18,
+       "FN": 16,
+       "componentes_gold": 30,
+       "componentes_pred": 32,
+       "precision": 0.4375,
+       "recall": 0.4666666666666667,
+       "f1_micro": 0.45161290322580644,
+       "f1_macro": 0.4666666666666667,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "JOIN",
+       "TP": 15,
+       "FP": 40,
+       "FN": 34,
+       "componentes_gold": 49,
+       "componentes_pred": 55,
+       "precision": 0.2727272727272727,
+       "recall": 0.30612244897959184,
+       "f1_micro": 0.28846153846153844,
+       "f1_macro": 0.2773809523809524,
+       "casos_activos": 28
+      },
+      {
+       "modo": "estricto",
+       "clausula": "WHERE",
+       "TP": 24,
+       "FP": 39,
+       "FN": 27,
+       "componentes_gold": 51,
+       "componentes_pred": 63,
+       "precision": 0.38095238095238093,
+       "recall": 0.47058823529411764,
+       "f1_micro": 0.42105263157894735,
+       "f1_macro": 0.37011494252873567,
+       "casos_activos": 29
+      },
+      {
+       "modo": "estricto",
+       "clausula": "GROUP BY",
+       "TP": 26,
+       "FP": 26,
+       "FN": 19,
+       "componentes_gold": 45,
+       "componentes_pred": 52,
+       "precision": 0.5,
+       "recall": 0.5777777777777777,
+       "f1_micro": 0.5360824742268041,
+       "f1_macro": 0.4861111111111111,
+       "casos_activos": 24
+      },
+      {
+       "modo": "estricto",
+       "clausula": "HAVING",
+       "TP": 0,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 0,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": null,
+       "f1_micro": null,
+       "f1_macro": null,
+       "casos_activos": 0
+      },
+      {
+       "modo": "estricto",
+       "clausula": "ORDER BY",
+       "TP": 2,
+       "FP": 37,
+       "FN": 2,
+       "componentes_gold": 4,
+       "componentes_pred": 39,
+       "precision": 0.05128205128205128,
+       "recall": 0.5,
+       "f1_micro": 0.09302325581395349,
+       "f1_macro": 0.08,
+       "casos_activos": 25
+      },
+      {
+       "modo": "estricto",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 7,
+       "FN": 21,
+       "componentes_gold": 21,
+       "componentes_pred": 7,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 12
+      },
+      {
+       "modo": "estricto",
+       "clausula": "TOTAL",
+       "TP": 139,
+       "FP": 229,
+       "FN": 175,
+       "componentes_gold": 314,
+       "componentes_pred": 368,
+       "precision": 0.37771739130434784,
+       "recall": 0.4426751592356688,
+       "f1_micro": 0.40762463343108507,
+       "f1_macro": 0.39353352327403535,
+       "casos_activos": 30
+      }
+     ],
+     "validez": {
+      "casos": 30,
+      "sql_valido_sqlglot": 30,
+      "ejecutables": 29,
+      "errores": {
+       "SEMANTICO": 1
+      },
+      "errores_sintacticos": 0,
+      "errores_semanticos": 1
+     },
+     "longitud_media_sql_caracteres": 467.8666666666667
+    },
+    "struct": {
+     "nombre": "QLoRA v2.0x",
+     "informe": "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_struct_20261108T210946Z.json",
+     "predicciones": "outputs/exploratory_v20/eval_v21_extra/predictions/dev_v2_exploratorio_eval30_struct.jsonl",
+     "bloques": {
+      "TOTAL": {
+       "casos": 30,
+       "discriminantes": 30,
+       "EX": {
+        "aciertos": 16,
+        "tasa": 0.5333333333333333,
+        "ic95_wilson": [
+         0.3614229949695976,
+         0.6976761120463056
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 16,
+        "tasa": 0.5333333333333333,
+        "ic95_wilson": [
+         0.3614229949695976,
+         0.6976761120463056
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 3,
+        "tasa": 0.1
+       },
+       "precision_normalizado": 0.6522988505747126,
+       "recall_normalizado": 0.7229299363057324,
+       "F1_normalizado": 0.6858006042296072,
+       "precision_estricto": 0.382183908045977,
+       "recall_estricto": 0.42356687898089174,
+       "F1_estricto": 0.40181268882175225
+      },
+      "dificultad:INTERMEDIA": {
+       "casos": 9,
+       "discriminantes": 9,
+       "EX": {
+        "aciertos": 9,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.700854948272956,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 9,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.700854948272956,
+         1.0
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 2,
+        "tasa": 0.2222222222222222
+       },
+       "precision_normalizado": 0.794392523364486,
+       "recall_normalizado": 0.9042553191489362,
+       "F1_normalizado": 0.845771144278607,
+       "precision_estricto": 0.5607476635514018,
+       "recall_estricto": 0.6382978723404256,
+       "F1_estricto": 0.5970149253731343
+      },
+      "dificultad:AVANZADA": {
+       "casos": 21,
+       "discriminantes": 21,
+       "EX": {
+        "aciertos": 7,
+        "tasa": 0.3333333333333333,
+        "ic95_wilson": [
+         0.1719475251228901,
+         0.5462654818728245
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 7,
+        "tasa": 0.3333333333333333,
+        "ic95_wilson": [
+         0.1719475251228901,
+         0.5462654818728245
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 1,
+        "tasa": 0.047619047619047616
+       },
+       "precision_normalizado": 0.5892116182572614,
+       "recall_normalizado": 0.6454545454545455,
+       "F1_normalizado": 0.6160520607375272,
+       "precision_estricto": 0.3029045643153527,
+       "recall_estricto": 0.33181818181818185,
+       "F1_estricto": 0.31670281995661603
+      },
+      "familia:CTE_DOS_RUTAS": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.18571428571428572,
+       "recall_normalizado": 0.24528301886792453,
+       "F1_normalizado": 0.21138211382113822,
+       "precision_estricto": 0.18571428571428572,
+       "recall_estricto": 0.24528301886792453,
+       "F1_estricto": 0.21138211382113822
+      },
+      "familia:CTE_ESCALAR_COALESCE": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.0,
+       "recall_normalizado": 0.0,
+       "F1_normalizado": 0.0,
+       "precision_estricto": 0.0,
+       "recall_estricto": 0.0,
+       "F1_estricto": 0.0
+      },
+      "familia:EXISTS_METRICA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 4,
+        "tasa": 0.8,
+        "ic95_wilson": [
+         0.375534627029995,
+         0.9637758917743693
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 4,
+        "tasa": 0.8,
+        "ic95_wilson": [
+         0.375534627029995,
+         0.9637758917743693
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 1,
+        "tasa": 0.2
+       },
+       "precision_normalizado": 0.9454545454545454,
+       "recall_normalizado": 0.9811320754716981,
+       "F1_normalizado": 0.9629629629629629,
+       "precision_estricto": 0.8909090909090909,
+       "recall_estricto": 0.9245283018867925,
+       "F1_estricto": 0.9074074074074074
+      },
+      "familia:JERARQUIA_PADRE": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 2,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.11762077314099711,
+         0.7692757205908813
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 2,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.11762077314099711,
+         0.7692757205908813
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.8714285714285714,
+       "recall_normalizado": 0.9384615384615385,
+       "F1_normalizado": 0.9037037037037037,
+       "precision_estricto": 0.0,
+       "recall_estricto": 0.0,
+       "F1_estricto": 0.0
+      },
+      "familia:PROYECCION_ORDENADA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.8024691358024691,
+       "recall_normalizado": 0.9701492537313433,
+       "F1_normalizado": 0.8783783783783784,
+       "precision_estricto": 0.5679012345679012,
+       "recall_estricto": 0.6865671641791045,
+       "F1_estricto": 0.6216216216216216
+      },
+      "familia:TEMPORAL_DERIVADA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 2,
+        "tasa": 0.4
+       },
+       "precision_normalizado": 0.8,
+       "recall_normalizado": 0.8372093023255814,
+       "F1_normalizado": 0.8181818181818182,
+       "precision_estricto": 0.5555555555555556,
+       "recall_estricto": 0.5813953488372093,
+       "F1_estricto": 0.5681818181818182
+      }
+     },
+     "em_texto": 1,
+     "macro_PR": {
+      "normalizado": [
+       0.6235875680254884,
+       0.6622186147186148
+      ],
+      "estricto": [
+       0.3832850553358721,
+       0.40982864357864357
+      ]
+     },
+     "macro_F1": {
+      "normalizado": 0.6298206466787982,
+      "estricto": 0.3881153851146355
+     },
+     "componentes": [
+      {
+       "modo": "normalizado",
+       "clausula": "SELECT",
+       "TP": 93,
+       "FP": 18,
+       "FN": 21,
+       "componentes_gold": 114,
+       "componentes_pred": 111,
+       "precision": 0.8378378378378378,
+       "recall": 0.8157894736842105,
+       "f1_micro": 0.8266666666666667,
+       "f1_macro": 0.76,
+       "casos_activos": 30
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "FROM",
+       "TP": 17,
+       "FP": 12,
+       "FN": 13,
+       "componentes_gold": 30,
+       "componentes_pred": 29,
+       "precision": 0.5862068965517241,
+       "recall": 0.5666666666666667,
+       "f1_micro": 0.576271186440678,
+       "f1_macro": 0.5666666666666667,
+       "casos_activos": 30
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "JOIN",
+       "TP": 27,
+       "FP": 22,
+       "FN": 22,
+       "componentes_gold": 49,
+       "componentes_pred": 49,
+       "precision": 0.5510204081632653,
+       "recall": 0.5510204081632653,
+       "f1_micro": 0.5510204081632653,
+       "f1_macro": 0.5148148148148148,
+       "casos_activos": 27
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "WHERE",
+       "TP": 44,
+       "FP": 20,
+       "FN": 7,
+       "componentes_gold": 51,
+       "componentes_pred": 64,
+       "precision": 0.6875,
+       "recall": 0.8627450980392157,
+       "f1_micro": 0.7652173913043478,
+       "f1_macro": 0.6918367346938775,
+       "casos_activos": 28
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "GROUP BY",
+       "TP": 44,
+       "FP": 14,
+       "FN": 1,
+       "componentes_gold": 45,
+       "componentes_pred": 58,
+       "precision": 0.7586206896551724,
+       "recall": 0.9777777777777777,
+       "f1_micro": 0.8543689320388349,
+       "f1_macro": 0.7777777777777778,
+       "casos_activos": 24
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "HAVING",
+       "TP": 0,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 0,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": null,
+       "f1_micro": null,
+       "f1_macro": null,
+       "casos_activos": 0
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "ORDER BY",
+       "TP": 2,
+       "FP": 35,
+       "FN": 2,
+       "componentes_gold": 4,
+       "componentes_pred": 37,
+       "precision": 0.05405405405405406,
+       "recall": 0.5,
+       "f1_micro": 0.0975609756097561,
+       "f1_macro": 0.09090909090909091,
+       "casos_activos": 22
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 0,
+       "FN": 21,
+       "componentes_gold": 21,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 10
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "TOTAL",
+       "TP": 227,
+       "FP": 121,
+       "FN": 87,
+       "componentes_gold": 314,
+       "componentes_pred": 348,
+       "precision": 0.6522988505747126,
+       "recall": 0.7229299363057324,
+       "f1_micro": 0.6858006042296072,
+       "f1_macro": 0.6298206466787982,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "SELECT",
+       "TP": 57,
+       "FP": 54,
+       "FN": 57,
+       "componentes_gold": 114,
+       "componentes_pred": 111,
+       "precision": 0.5135135135135135,
+       "recall": 0.5,
+       "f1_micro": 0.5066666666666667,
+       "f1_macro": 0.4822222222222222,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "FROM",
+       "TP": 11,
+       "FP": 18,
+       "FN": 19,
+       "componentes_gold": 30,
+       "componentes_pred": 29,
+       "precision": 0.3793103448275862,
+       "recall": 0.36666666666666664,
+       "f1_micro": 0.3728813559322034,
+       "f1_macro": 0.36666666666666664,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "JOIN",
+       "TP": 14,
+       "FP": 35,
+       "FN": 35,
+       "componentes_gold": 49,
+       "componentes_pred": 49,
+       "precision": 0.2857142857142857,
+       "recall": 0.2857142857142857,
+       "f1_micro": 0.2857142857142857,
+       "f1_macro": 0.3024691358024691,
+       "casos_activos": 27
+      },
+      {
+       "modo": "estricto",
+       "clausula": "WHERE",
+       "TP": 25,
+       "FP": 39,
+       "FN": 26,
+       "componentes_gold": 51,
+       "componentes_pred": 64,
+       "precision": 0.390625,
+       "recall": 0.49019607843137253,
+       "f1_micro": 0.43478260869565216,
+       "f1_macro": 0.38571428571428573,
+       "casos_activos": 28
+      },
+      {
+       "modo": "estricto",
+       "clausula": "GROUP BY",
+       "TP": 24,
+       "FP": 34,
+       "FN": 21,
+       "componentes_gold": 45,
+       "componentes_pred": 58,
+       "precision": 0.41379310344827586,
+       "recall": 0.5333333333333333,
+       "f1_micro": 0.46601941747572817,
+       "f1_macro": 0.46527777777777773,
+       "casos_activos": 24
+      },
+      {
+       "modo": "estricto",
+       "clausula": "HAVING",
+       "TP": 0,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 0,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": null,
+       "f1_micro": null,
+       "f1_macro": null,
+       "casos_activos": 0
+      },
+      {
+       "modo": "estricto",
+       "clausula": "ORDER BY",
+       "TP": 2,
+       "FP": 35,
+       "FN": 2,
+       "componentes_gold": 4,
+       "componentes_pred": 37,
+       "precision": 0.05405405405405406,
+       "recall": 0.5,
+       "f1_micro": 0.0975609756097561,
+       "f1_macro": 0.09090909090909091,
+       "casos_activos": 22
+      },
+      {
+       "modo": "estricto",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 0,
+       "FN": 21,
+       "componentes_gold": 21,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 10
+      },
+      {
+       "modo": "estricto",
+       "clausula": "TOTAL",
+       "TP": 133,
+       "FP": 215,
+       "FN": 181,
+       "componentes_gold": 314,
+       "componentes_pred": 348,
+       "precision": 0.382183908045977,
+       "recall": 0.42356687898089174,
+       "f1_micro": 0.40181268882175225,
+       "f1_macro": 0.3881153851146355,
+       "casos_activos": 30
+      }
+     ],
+     "validez": {
+      "casos": 30,
+      "sql_valido_sqlglot": 29,
+      "ejecutables": 28,
+      "errores": {
+       "SINTACTICO": 1,
+       "SEMANTICO": 1
+      },
+      "errores_sintacticos": 1,
+      "errores_semanticos": 1
+     },
+     "longitud_media_sql_caracteres": 404.26666666666665
+    },
+    "v21": {
+     "nombre": "QLoRA v2.1",
+     "informe": "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_v21_20261108T210949Z.json",
+     "predicciones": "outputs/exploratory_v20/eval_v21_extra/predictions/dev_v2_exploratorio_eval30_v21.jsonl",
+     "bloques": {
+      "TOTAL": {
+       "casos": 30,
+       "discriminantes": 30,
+       "EX": {
+        "aciertos": 20,
+        "tasa": 0.6666666666666666,
+        "ic95_wilson": [
+         0.4878005150467802,
+         0.8076950200327357
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 20,
+        "tasa": 0.6666666666666666,
+        "ic95_wilson": [
+         0.4878005150467802,
+         0.8076950200327357
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 5,
+        "tasa": 0.16666666666666666
+       },
+       "precision_normalizado": 0.7919254658385093,
+       "recall_normalizado": 0.8121019108280255,
+       "F1_normalizado": 0.8018867924528302,
+       "precision_estricto": 0.40372670807453415,
+       "recall_estricto": 0.4140127388535032,
+       "F1_estricto": 0.4088050314465409
+      },
+      "dificultad:INTERMEDIA": {
+       "casos": 9,
+       "discriminantes": 9,
+       "EX": {
+        "aciertos": 9,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.700854948272956,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 9,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.700854948272956,
+         1.0
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 4,
+        "tasa": 0.4444444444444444
+       },
+       "precision_normalizado": 0.9270833333333334,
+       "recall_normalizado": 0.9468085106382979,
+       "F1_normalizado": 0.9368421052631579,
+       "precision_estricto": 0.6458333333333334,
+       "recall_estricto": 0.6595744680851063,
+       "F1_estricto": 0.6526315789473685
+      },
+      "dificultad:AVANZADA": {
+       "casos": 21,
+       "discriminantes": 21,
+       "EX": {
+        "aciertos": 11,
+        "tasa": 0.5238095238095238,
+        "ic95_wilson": [
+         0.32369534446905174,
+         0.7165599402458462
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 11,
+        "tasa": 0.5238095238095238,
+        "ic95_wilson": [
+         0.32369534446905174,
+         0.7165599402458462
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 1,
+        "tasa": 0.047619047619047616
+       },
+       "precision_normalizado": 0.7345132743362832,
+       "recall_normalizado": 0.7545454545454545,
+       "F1_normalizado": 0.7443946188340808,
+       "precision_estricto": 0.3008849557522124,
+       "recall_estricto": 0.3090909090909091,
+       "F1_estricto": 0.30493273542600896
+      },
+      "familia:CTE_DOS_RUTAS": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 0,
+        "tasa": 0.0,
+        "ic95_wilson": [
+         0.0,
+         0.43448246865939283
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.20967741935483872,
+       "recall_normalizado": 0.24528301886792453,
+       "F1_normalizado": 0.22608695652173913,
+       "precision_estricto": 0.20967741935483872,
+       "recall_estricto": 0.24528301886792453,
+       "F1_estricto": 0.22608695652173913
+      },
+      "familia:CTE_ESCALAR_COALESCE": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 3,
+        "tasa": 0.6,
+        "ic95_wilson": [
+         0.23072427940911855,
+         0.8823792268590028
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 3,
+        "tasa": 0.6,
+        "ic95_wilson": [
+         0.23072427940911855,
+         0.8823792268590028
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.71875,
+       "recall_normalizado": 0.696969696969697,
+       "F1_normalizado": 0.7076923076923077,
+       "precision_estricto": 0.0,
+       "recall_estricto": 0.0,
+       "F1_estricto": 0.0
+      },
+      "familia:EXISTS_METRICA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 1,
+        "tasa": 0.2
+       },
+       "precision_normalizado": 1.0,
+       "recall_normalizado": 1.0,
+       "F1_normalizado": 1.0,
+       "precision_estricto": 0.8301886792452831,
+       "recall_estricto": 0.8301886792452831,
+       "F1_estricto": 0.8301886792452831
+      },
+      "familia:JERARQUIA_PADRE": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 2,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.11762077314099711,
+         0.7692757205908813
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 2,
+        "tasa": 0.4,
+        "ic95_wilson": [
+         0.11762077314099711,
+         0.7692757205908813
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 0,
+        "tasa": 0.0
+       },
+       "precision_normalizado": 0.9682539682539683,
+       "recall_normalizado": 0.9384615384615385,
+       "F1_normalizado": 0.953125,
+       "precision_estricto": 0.0,
+       "recall_estricto": 0.0,
+       "F1_estricto": 0.0
+      },
+      "familia:PROYECCION_ORDENADA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 2,
+        "tasa": 0.4
+       },
+       "precision_normalizado": 0.9701492537313433,
+       "recall_normalizado": 0.9701492537313433,
+       "F1_normalizado": 0.9701492537313433,
+       "precision_estricto": 0.6865671641791045,
+       "recall_estricto": 0.6865671641791045,
+       "F1_estricto": 0.6865671641791045
+      },
+      "familia:TEMPORAL_DERIVADA": {
+       "casos": 5,
+       "discriminantes": 5,
+       "EX": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EX_contrato": {
+        "aciertos": 5,
+        "tasa": 1.0,
+        "ic95_wilson": [
+         0.5655175313406071,
+         1.0
+        ]
+       },
+       "EM_estructural": {
+        "aciertos": 2,
+        "tasa": 0.4
+       },
+       "precision_normalizado": 0.8888888888888888,
+       "recall_normalizado": 0.9302325581395349,
+       "F1_normalizado": 0.9090909090909091,
+       "precision_estricto": 0.6,
+       "recall_estricto": 0.627906976744186,
+       "F1_estricto": 0.6136363636363636
+      }
+     },
+     "em_texto": 3,
+     "macro_PR": {
+      "normalizado": [
+       0.7870536870536871,
+       0.7928667628667629
+      ],
+      "estricto": [
+       0.3919725182225182,
+       0.4025474987974988
+      ]
+     },
+     "macro_F1": {
+      "normalizado": 0.7894380311046978,
+      "estricto": 0.3968259980759981
+     },
+     "componentes": [
+      {
+       "modo": "normalizado",
+       "clausula": "SELECT",
+       "TP": 100,
+       "FP": 14,
+       "FN": 14,
+       "componentes_gold": 114,
+       "componentes_pred": 114,
+       "precision": 0.8771929824561403,
+       "recall": 0.8771929824561403,
+       "f1_micro": 0.8771929824561403,
+       "f1_macro": 0.86,
+       "casos_activos": 30
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "FROM",
+       "TP": 22,
+       "FP": 7,
+       "FN": 8,
+       "componentes_gold": 30,
+       "componentes_pred": 29,
+       "precision": 0.7586206896551724,
+       "recall": 0.7333333333333333,
+       "f1_micro": 0.7457627118644068,
+       "f1_macro": 0.7333333333333333,
+       "casos_activos": 30
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "JOIN",
+       "TP": 33,
+       "FP": 13,
+       "FN": 16,
+       "componentes_gold": 49,
+       "componentes_pred": 46,
+       "precision": 0.717391304347826,
+       "recall": 0.673469387755102,
+       "f1_micro": 0.6947368421052632,
+       "f1_macro": 0.7,
+       "casos_activos": 27
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "WHERE",
+       "TP": 45,
+       "FP": 12,
+       "FN": 6,
+       "componentes_gold": 51,
+       "componentes_pred": 57,
+       "precision": 0.7894736842105263,
+       "recall": 0.8823529411764706,
+       "f1_micro": 0.8333333333333334,
+       "f1_macro": 0.7828571428571429,
+       "casos_activos": 25
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "GROUP BY",
+       "TP": 44,
+       "FP": 14,
+       "FN": 1,
+       "componentes_gold": 45,
+       "componentes_pred": 58,
+       "precision": 0.7586206896551724,
+       "recall": 0.9777777777777777,
+       "f1_micro": 0.8543689320388349,
+       "f1_macro": 0.7777777777777778,
+       "casos_activos": 24
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "HAVING",
+       "TP": 0,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 0,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": null,
+       "f1_micro": null,
+       "f1_macro": null,
+       "casos_activos": 0
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "ORDER BY",
+       "TP": 4,
+       "FP": 2,
+       "FN": 0,
+       "componentes_gold": 4,
+       "componentes_pred": 6,
+       "precision": 0.6666666666666666,
+       "recall": 1.0,
+       "f1_micro": 0.8,
+       "f1_macro": 0.8,
+       "casos_activos": 5
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "CTE",
+       "TP": 7,
+       "FP": 5,
+       "FN": 14,
+       "componentes_gold": 21,
+       "componentes_pred": 12,
+       "precision": 0.5833333333333334,
+       "recall": 0.3333333333333333,
+       "f1_micro": 0.42424242424242425,
+       "f1_macro": 0.3,
+       "casos_activos": 10
+      },
+      {
+       "modo": "normalizado",
+       "clausula": "TOTAL",
+       "TP": 255,
+       "FP": 67,
+       "FN": 59,
+       "componentes_gold": 314,
+       "componentes_pred": 322,
+       "precision": 0.7919254658385093,
+       "recall": 0.8121019108280255,
+       "f1_micro": 0.8018867924528302,
+       "f1_macro": 0.7894380311046978,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "SELECT",
+       "TP": 55,
+       "FP": 59,
+       "FN": 59,
+       "componentes_gold": 114,
+       "componentes_pred": 114,
+       "precision": 0.4824561403508772,
+       "recall": 0.4824561403508772,
+       "f1_micro": 0.4824561403508772,
+       "f1_macro": 0.46,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "FROM",
+       "TP": 11,
+       "FP": 18,
+       "FN": 19,
+       "componentes_gold": 30,
+       "componentes_pred": 29,
+       "precision": 0.3793103448275862,
+       "recall": 0.36666666666666664,
+       "f1_micro": 0.3728813559322034,
+       "f1_macro": 0.36666666666666664,
+       "casos_activos": 30
+      },
+      {
+       "modo": "estricto",
+       "clausula": "JOIN",
+       "TP": 13,
+       "FP": 33,
+       "FN": 36,
+       "componentes_gold": 49,
+       "componentes_pred": 46,
+       "precision": 0.2826086956521739,
+       "recall": 0.2653061224489796,
+       "f1_micro": 0.2736842105263158,
+       "f1_macro": 0.2839506172839506,
+       "casos_activos": 27
+      },
+      {
+       "modo": "estricto",
+       "clausula": "WHERE",
+       "TP": 25,
+       "FP": 32,
+       "FN": 26,
+       "componentes_gold": 51,
+       "componentes_pred": 57,
+       "precision": 0.43859649122807015,
+       "recall": 0.49019607843137253,
+       "f1_micro": 0.46296296296296297,
+       "f1_macro": 0.42666666666666664,
+       "casos_activos": 25
+      },
+      {
+       "modo": "estricto",
+       "clausula": "GROUP BY",
+       "TP": 22,
+       "FP": 36,
+       "FN": 23,
+       "componentes_gold": 45,
+       "componentes_pred": 58,
+       "precision": 0.3793103448275862,
+       "recall": 0.4888888888888889,
+       "f1_micro": 0.42718446601941745,
+       "f1_macro": 0.4236111111111111,
+       "casos_activos": 24
+      },
+      {
+       "modo": "estricto",
+       "clausula": "HAVING",
+       "TP": 0,
+       "FP": 0,
+       "FN": 0,
+       "componentes_gold": 0,
+       "componentes_pred": 0,
+       "precision": null,
+       "recall": null,
+       "f1_micro": null,
+       "f1_macro": null,
+       "casos_activos": 0
+      },
+      {
+       "modo": "estricto",
+       "clausula": "ORDER BY",
+       "TP": 4,
+       "FP": 2,
+       "FN": 0,
+       "componentes_gold": 4,
+       "componentes_pred": 6,
+       "precision": 0.6666666666666666,
+       "recall": 1.0,
+       "f1_micro": 0.8,
+       "f1_macro": 0.8,
+       "casos_activos": 5
+      },
+      {
+       "modo": "estricto",
+       "clausula": "CTE",
+       "TP": 0,
+       "FP": 12,
+       "FN": 21,
+       "componentes_gold": 21,
+       "componentes_pred": 12,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1_micro": 0.0,
+       "f1_macro": 0.0,
+       "casos_activos": 10
+      },
+      {
+       "modo": "estricto",
+       "clausula": "TOTAL",
+       "TP": 130,
+       "FP": 192,
+       "FN": 184,
+       "componentes_gold": 314,
+       "componentes_pred": 322,
+       "precision": 0.40372670807453415,
+       "recall": 0.4140127388535032,
+       "f1_micro": 0.4088050314465409,
+       "f1_macro": 0.3968259980759981,
+       "casos_activos": 30
+      }
+     ],
+     "validez": {
+      "casos": 30,
+      "sql_valido_sqlglot": 30,
+      "ejecutables": 28,
+      "errores": {
+       "SEMANTICO": 2
+      },
+      "errores_sintacticos": 0,
+      "errores_semanticos": 2
+     },
+     "longitud_media_sql_caracteres": 426.96666666666664
+    }
+   },
+   "pareadas": {
+    "QLoRA v1.7 vs Base": {
+     "TOTAL": {
+      "casos": 30,
+      "delta_EX": -0.1,
+      "ic95_bootstrap": [
+       -0.23333333333333334,
+       0.0
+      ],
+      "solo_B_acierta": 0,
+      "solo_A_acierta": 3,
+      "mcnemar_p_exacto": 0.25
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 9,
+      "delta_EX": -0.1111111111111111,
+      "ic95_bootstrap": [
+       -0.3333333333333333,
+       0.0
+      ],
+      "solo_B_acierta": 0,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 1.0
+     },
+     "dificultad:AVANZADA": {
+      "casos": 21,
+      "delta_EX": -0.09523809523809523,
+      "ic95_bootstrap": [
+       -0.23809523809523808,
+       0.0
+      ],
+      "solo_B_acierta": 0,
+      "solo_A_acierta": 2,
+      "mcnemar_p_exacto": 0.5
+     }
+    },
+    "QLoRA v2.0x vs Base": {
+     "TOTAL": {
+      "casos": 30,
+      "delta_EX": 0.06666666666666667,
+      "ic95_bootstrap": [
+       -0.06666666666666667,
+       0.2
+      ],
+      "solo_B_acierta": 3,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 0.625
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 9,
+      "delta_EX": 0.1111111111111111,
+      "ic95_bootstrap": [
+       0.0,
+       0.3333333333333333
+      ],
+      "solo_B_acierta": 1,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     },
+     "dificultad:AVANZADA": {
+      "casos": 21,
+      "delta_EX": 0.047619047619047616,
+      "ic95_bootstrap": [
+       -0.09523809523809523,
+       0.19047619047619047
+      ],
+      "solo_B_acierta": 2,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 1.0
+     }
+    },
+    "QLoRA v2.1 vs Base": {
+     "TOTAL": {
+      "casos": 30,
+      "delta_EX": 0.2,
+      "ic95_bootstrap": [
+       0.03333333333333333,
+       0.36666666666666664
+      ],
+      "solo_B_acierta": 7,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 0.0703125
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 9,
+      "delta_EX": 0.1111111111111111,
+      "ic95_bootstrap": [
+       0.0,
+       0.3333333333333333
+      ],
+      "solo_B_acierta": 1,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     },
+     "dificultad:AVANZADA": {
+      "casos": 21,
+      "delta_EX": 0.23809523809523808,
+      "ic95_bootstrap": [
+       0.0,
+       0.47619047619047616
+      ],
+      "solo_B_acierta": 6,
+      "solo_A_acierta": 1,
+      "mcnemar_p_exacto": 0.125
+     }
+    },
+    "QLoRA v2.0x vs QLoRA v1.7": {
+     "TOTAL": {
+      "casos": 30,
+      "delta_EX": 0.16666666666666666,
+      "ic95_bootstrap": [
+       0.03333333333333333,
+       0.3
+      ],
+      "solo_B_acierta": 5,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.0625
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 9,
+      "delta_EX": 0.2222222222222222,
+      "ic95_bootstrap": [
+       0.0,
+       0.5555555555555556
+      ],
+      "solo_B_acierta": 2,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.5
+     },
+     "dificultad:AVANZADA": {
+      "casos": 21,
+      "delta_EX": 0.14285714285714285,
+      "ic95_bootstrap": [
+       0.0,
+       0.2857142857142857
+      ],
+      "solo_B_acierta": 3,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.25
+     }
+    },
+    "QLoRA v2.1 vs QLoRA v1.7": {
+     "TOTAL": {
+      "casos": 30,
+      "delta_EX": 0.3,
+      "ic95_bootstrap": [
+       0.13333333333333333,
+       0.4666666666666667
+      ],
+      "solo_B_acierta": 9,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.00390625
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 9,
+      "delta_EX": 0.2222222222222222,
+      "ic95_bootstrap": [
+       0.0,
+       0.5555555555555556
+      ],
+      "solo_B_acierta": 2,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.5
+     },
+     "dificultad:AVANZADA": {
+      "casos": 21,
+      "delta_EX": 0.3333333333333333,
+      "ic95_bootstrap": [
+       0.14285714285714285,
+       0.5238095238095238
+      ],
+      "solo_B_acierta": 7,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.015625
+     }
+    },
+    "QLoRA v2.1 vs QLoRA v2.0x": {
+     "TOTAL": {
+      "casos": 30,
+      "delta_EX": 0.13333333333333333,
+      "ic95_bootstrap": [
+       0.03333333333333333,
+       0.26666666666666666
+      ],
+      "solo_B_acierta": 4,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.125
+     },
+     "dificultad:INTERMEDIA": {
+      "casos": 9,
+      "delta_EX": 0.0,
+      "ic95_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "solo_B_acierta": 0,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 1.0
+     },
+     "dificultad:AVANZADA": {
+      "casos": 21,
+      "delta_EX": 0.19047619047619047,
+      "ic95_bootstrap": [
+       0.047619047619047616,
+       0.38095238095238093
+      ],
+      "solo_B_acierta": 4,
+      "solo_A_acierta": 0,
+      "mcnemar_p_exacto": 0.125
+     }
+    }
+   },
+   "escenarios_por_caso": {
+    "1": 25,
+    "2": 5
+   },
+   "params": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 384,
+    "repetition_penalty": 1.0
+   }
+  },
+  "_entrenamiento": {
+   "v17": {
+    "optimizer_steps": 100,
+    "train_loss_mean": 0.1682956146262586,
+    "segundos_total_pasos": null,
+    "peak_vram_gib": 9.481890678405762,
+    "max_input_tokens": null,
+    "segundos_por_paso_medio": null,
+    "registros_train": 400
+   },
+   "struct": {
+    "optimizer_steps": 159,
+    "train_loss_mean": 0.13256908257394753,
+    "segundos_total_pasos": 5136.5140648100005,
+    "peak_vram_gib": 9.252322673797607,
+    "max_input_tokens": 931,
+    "segundos_por_paso_medio": 32.305119904465414,
+    "registros_train": 635
+   },
+   "v21": {
+    "optimizer_steps": 196,
+    "train_loss_mean": 0.11578213534782977,
+    "segundos_total_pasos": 6032.193643235993,
+    "peak_vram_gib": 9.2865309715271,
+    "max_input_tokens": 946,
+    "segundos_por_paso_medio": 30.776498179775473,
+    "registros_train": 784
+   }
+  }
+ },
+ "oe2": [
+  {
+   "conjunto": "DEV20",
+   "modelo": "Base",
+   "metrica": "EM",
+   "valor": 0.0,
+   "meta": 0.75,
+   "estado": "No cumple",
+   "consultas": 20,
+   "aciertos": 0,
+   "ic95": [
+    0.0,
+    0.16112516018512965
+   ]
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "Base",
+   "metrica": "EX",
+   "valor": 0.15,
+   "meta": 0.6,
+   "estado": "No cumple",
+   "consultas": 20,
+   "aciertos": 3,
+   "ic95": [
+    0.05236874548672649,
+    0.36041886664286427
+   ]
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "Base",
+   "metrica": "VES",
+   "valor": null,
+   "meta": 0.6,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "Base",
+   "metrica": "TS",
+   "valor": null,
+   "meta": 0.73,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v1.7",
+   "metrica": "EM",
+   "valor": 0.0,
+   "meta": 0.75,
+   "estado": "No cumple",
+   "consultas": 20,
+   "aciertos": 0,
+   "ic95": [
+    0.0,
+    0.16112516018512965
+   ]
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v1.7",
+   "metrica": "EX",
+   "valor": 0.35,
+   "meta": 0.6,
+   "estado": "No cumple",
+   "consultas": 20,
+   "aciertos": 7,
+   "ic95": [
+    0.18119182312398308,
+    0.5671457249315559
+   ]
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v1.7",
+   "metrica": "VES",
+   "valor": null,
+   "meta": 0.6,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v1.7",
+   "metrica": "TS",
+   "valor": null,
+   "meta": 0.73,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v2.0x",
+   "metrica": "EM",
+   "valor": 0.05,
+   "meta": 0.75,
+   "estado": "No cumple",
+   "consultas": 20,
+   "aciertos": 1,
+   "ic95": [
+    0.008881448702335523,
+    0.23613119546428119
+   ]
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v2.0x",
+   "metrica": "EX",
+   "valor": 0.4,
+   "meta": 0.6,
+   "estado": "No cumple",
+   "consultas": 20,
+   "aciertos": 8,
+   "ic95": [
+    0.21880653127178018,
+    0.6134185007652458
+   ]
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v2.0x",
+   "metrica": "VES",
+   "valor": null,
+   "meta": 0.6,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v2.0x",
+   "metrica": "TS",
+   "valor": null,
+   "meta": 0.73,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v2.1",
+   "metrica": "EM",
+   "valor": 0.05,
+   "meta": 0.75,
+   "estado": "No cumple",
+   "consultas": 20,
+   "aciertos": 1,
+   "ic95": [
+    0.008881448702335523,
+    0.23613119546428119
+   ]
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v2.1",
+   "metrica": "EX",
+   "valor": 0.5,
+   "meta": 0.6,
+   "estado": "No cumple",
+   "consultas": 20,
+   "aciertos": 10,
+   "ic95": [
+    0.2992980068701797,
+    0.7007019931298203
+   ]
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v2.1",
+   "metrica": "VES",
+   "valor": null,
+   "meta": 0.6,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "DEV20",
+   "modelo": "QLoRA v2.1",
+   "metrica": "TS",
+   "valor": null,
+   "meta": 0.73,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "Base",
+   "metrica": "EM",
+   "valor": 0.0,
+   "meta": 0.75,
+   "estado": "No cumple",
+   "consultas": 30,
+   "aciertos": 0,
+   "ic95": [
+    0.0,
+    0.11351339476145204
+   ]
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "Base",
+   "metrica": "EX",
+   "valor": 0.4666666666666667,
+   "meta": 0.6,
+   "estado": "No cumple",
+   "consultas": 30,
+   "aciertos": 14,
+   "ic95": [
+    0.30232388795369436,
+    0.6385770050304025
+   ]
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "Base",
+   "metrica": "VES",
+   "valor": null,
+   "meta": 0.6,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "Base",
+   "metrica": "TS",
+   "valor": null,
+   "meta": 0.73,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v1.7",
+   "metrica": "EM",
+   "valor": 0.06666666666666667,
+   "meta": 0.75,
+   "estado": "No cumple",
+   "consultas": 30,
+   "aciertos": 2,
+   "ic95": [
+    0.018477023624516822,
+    0.21323458516874166
+   ]
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v1.7",
+   "metrica": "EX",
+   "valor": 0.36666666666666664,
+   "meta": 0.6,
+   "estado": "No cumple",
+   "consultas": 30,
+   "aciertos": 11,
+   "ic95": [
+    0.21873920712263448,
+    0.5448643648137528
+   ]
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v1.7",
+   "metrica": "VES",
+   "valor": null,
+   "meta": 0.6,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v1.7",
+   "metrica": "TS",
+   "valor": null,
+   "meta": 0.73,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v2.0x",
+   "metrica": "EM",
+   "valor": 0.1,
+   "meta": 0.75,
+   "estado": "No cumple",
+   "consultas": 30,
+   "aciertos": 3,
+   "ic95": [
+    0.03459988847741868,
+    0.256210827331743
+   ]
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v2.0x",
+   "metrica": "EX",
+   "valor": 0.5333333333333333,
+   "meta": 0.6,
+   "estado": "No cumple",
+   "consultas": 30,
+   "aciertos": 16,
+   "ic95": [
+    0.3614229949695976,
+    0.6976761120463056
+   ]
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v2.0x",
+   "metrica": "VES",
+   "valor": null,
+   "meta": 0.6,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v2.0x",
+   "metrica": "TS",
+   "valor": null,
+   "meta": 0.73,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v2.1",
+   "metrica": "EM",
+   "valor": 0.16666666666666666,
+   "meta": 0.75,
+   "estado": "No cumple",
+   "consultas": 30,
+   "aciertos": 5,
+   "ic95": [
+    0.07336542325431777,
+    0.33564350658665026
+   ]
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v2.1",
+   "metrica": "EX",
+   "valor": 0.6666666666666666,
+   "meta": 0.6,
+   "estado": "Cumple (solo estimación puntual; IC95 incluye valores bajo la meta)",
+   "consultas": 30,
+   "aciertos": 20,
+   "ic95": [
+    0.4878005150467802,
+    0.8076950200327357
+   ]
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v2.1",
+   "metrica": "VES",
+   "valor": null,
+   "meta": 0.6,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  },
+  {
+   "conjunto": "EVAL30",
+   "modelo": "QLoRA v2.1",
+   "metrica": "TS",
+   "valor": null,
+   "meta": 0.73,
+   "estado": "No medido (NO DISPONIBLE)",
+   "consultas": 0,
+   "aciertos": null,
+   "ic95": null
+  }
+ ]
+}

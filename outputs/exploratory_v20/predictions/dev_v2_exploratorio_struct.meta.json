@@ -1,0 +1,68 @@
+{
+  "modelo": "struct",
+  "base_model_id": "XGenerationLab/XiYanSQL-QwenCoder-7B-2504",
+  "adaptador": {
+    "ruta": "outputs/exploratory_v20/adapters/xiyansql_v20x_struct_qv_constant_s42_exploratorio/epoch_1",
+    "config": "configs/exploratory/qlora_v20x_struct_qv_constant.yaml",
+    "historico": true,
+    "train": "data/candidates/v2.0_struct_exploratory/train_v17_400_mas_235.jsonl",
+    "r": 8,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "adapter_config_sha256": "b9c81be87976a0eee74822fcc0a61245b1d46631e7e5d15cb8c8ba1ea66074b7",
+    "adapter_model_sha256": "a767a89650a9617302d6a4b98a36749aad0b242d2a790db98ed9f943b81d717d",
+    "chat_template_jinja_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "metricas_entrenamiento_sha256": "7e9ce8f94f8d4c26203d42fb7b3da1d6f1e088f677657f3c9e77a6f1163e0528"
+  },
+  "base_model_revision": "681ba8b35480da7fd297b40fd3bb1e709148df2b",
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "versiones": {
+    "torch": "2.13.0+cu132",
+    "transformers": "5.17.0",
+    "peft": "0.21.0",
+    "bitsandbytes": "0.50.2"
+  },
+  "semilla": 0,
+  "label": "struct",
+  "parametros_generacion": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 384,
+    "repetition_penalty": 1.0
+  },
+  "generation_config_sha256": "f6c137252c921118a05f5c6ccae2f1f6bf05e226c7a8d347ea749dc617510c6d",
+  "extraccion": "extract_sql_v1",
+  "plantilla_prompt_sha256": "3976daa385afd095db28702dbd274514aab402bdfbad648729fe4580322b9c63",
+  "prompts_sha256": "f0e4c5873a6d7dd36cfac9c6042e91ad2c5e64688739abc344f2593a8efbb9a7",
+  "ids": [
+    "BDEV2-0001",
+    "BDEV2-0002",
+    "BDEV2-0003",
+    "BDEV2-0004",
+    "BDEV2-0005",
+    "BDEV2-0006",
+    "BDEV2-0007",
+    "BDEV2-0008",
+    "BDEV2-0009",
+    "BDEV2-0010",
+    "BDEV2-0011",
+    "BDEV2-0012",
+    "BDEV2-0013",
+    "BDEV2-0014",
+    "BDEV2-0015",
+    "BDEV2-0016",
+    "BDEV2-0017",
+    "BDEV2-0018",
+    "BDEV2-0019",
+    "BDEV2-0020"
+  ],
+  "manifest": null,
+  "manifest_sha256": null,
+  "predicciones_sha256": "95204c67396d3f9eeed3d0b95f095976816355f3ef7abcb6afe73e36b58be1db",
+  "fecha_utc": "2026-11-08T15:04:36+00:00",
+  "certificacion": "NO_CERTIFICADA",
+  "aviso": "Evaluación exploratoria NO CERTIFICADA: casos sin revisión humana independiente ni congelación. No sirve para seleccionar modelos, no cuenta para G1 y no se compara con informes certificados.",
+  "huella_piloto_sha256": "bf81bb045caca862ec8a53bc38fa4e80bda48dfdc25114aba8f83710c7a5fa61"
+}

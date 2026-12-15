@@ -1,0 +1,310 @@
+{
+  "modelo": "struct",
+  "base_model_id": "XGenerationLab/XiYanSQL-QwenCoder-7B-2504",
+  "adaptador": {
+    "ruta": "outputs/exploratory_v20/adapters/xiyansql_v20x_struct_qv_constant_s42_exploratorio/epoch_1",
+    "config": "configs/exploratory/qlora_v20x_struct_qv_constant.yaml",
+    "historico": true,
+    "train": "data/candidates/v2.0_struct_exploratory/train_v17_400_mas_235.jsonl",
+    "r": 8,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "adapter_config_sha256": "b9c81be87976a0eee74822fcc0a61245b1d46631e7e5d15cb8c8ba1ea66074b7",
+    "adapter_model_sha256": "a767a89650a9617302d6a4b98a36749aad0b242d2a790db98ed9f943b81d717d",
+    "chat_template_jinja_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "metricas_entrenamiento_sha256": "7e9ce8f94f8d4c26203d42fb7b3da1d6f1e088f677657f3c9e77a6f1163e0528"
+  },
+  "base_model_revision": "681ba8b35480da7fd297b40fd3bb1e709148df2b",
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "versiones": {
+    "torch": "2.13.0+cu132",
+    "transformers": "5.17.0",
+    "peft": "0.21.0",
+    "bitsandbytes": "0.50.2"
+  },
+  "semilla": 0,
+  "parametros_generacion": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 384,
+    "repetition_penalty": 1.0
+  },
+  "generation_config_sha256": "f6c137252c921118a05f5c6ccae2f1f6bf05e226c7a8d347ea749dc617510c6d",
+  "extraccion": "extract_sql_v1",
+  "plantilla_prompt_sha256": "3976daa385afd095db28702dbd274514aab402bdfbad648729fe4580322b9c63",
+  "prompts_sha256": "f0e4c5873a6d7dd36cfac9c6042e91ad2c5e64688739abc344f2593a8efbb9a7",
+  "ids": [
+    "BDEV2-0001",
+    "BDEV2-0002",
+    "BDEV2-0003",
+    "BDEV2-0004",
+    "BDEV2-0005",
+    "BDEV2-0006",
+    "BDEV2-0007",
+    "BDEV2-0008",
+    "BDEV2-0009",
+    "BDEV2-0010",
+    "BDEV2-0011",
+    "BDEV2-0012",
+    "BDEV2-0013",
+    "BDEV2-0014",
+    "BDEV2-0015",
+    "BDEV2-0016",
+    "BDEV2-0017",
+    "BDEV2-0018",
+    "BDEV2-0019",
+    "BDEV2-0020"
+  ],
+  "manifest": null,
+  "manifest_sha256": null,
+  "certificacion": "NO_CERTIFICADA",
+  "aviso": "Evaluación exploratoria NO CERTIFICADA: casos sin revisión humana independiente ni congelación. No sirve para seleccionar modelos, no cuenta para G1 y no se compara con informes certificados.",
+  "huella_piloto_sha256": "bf81bb045caca862ec8a53bc38fa4e80bda48dfdc25114aba8f83710c7a5fa61",
+  "label": "struct_corregido_v1",
+  "predicciones_sha256": "8b7b374299013cfe2dc6d1cf39d0d6dd90625a792651a2a34c627dfb39e92467",
+  "origen_predicciones": "outputs/exploratory_v20/predictions/dev_v2_exploratorio_struct.jsonl",
+  "origen_predicciones_sha256": "95204c67396d3f9eeed3d0b95f095976816355f3ef7abcb6afe73e36b58be1db",
+  "correccion": {
+    "componente": "src/evaluation/sql_repair_v21.py",
+    "componente_sha256": "97c7bba41d07f86470afe89ae83612e43d835dad66852fbf682b55b8174a27ad",
+    "usa_gold": false,
+    "gpu": false,
+    "casos": [
+      {
+        "id": "BDEV2-0001",
+        "sql_original": "SELECT c.id AS customer_id, c.document_number, c.first_name, c.last_name, SUM(sp.amount) AS sales_payments_total, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN sales_invoice AS si ON si.id = sp.sales_invoice_id JOIN customer AS c ON c.id = si.customer_id WHERE sp.paid_at >= TIMESTAMP '2027-01-01 00:00:00' AND sp.paid_at < TIMESTAMP '2027-04-01 00:00:00' GROUP BY c.id, c.document_number, c.first_name, c.last_name HAVING SUM(sp.amount) > 500;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT c.id AS customer_id, c.document_number, c.first_name, c.last_name, SUM(sp.amount) AS sales_payments_total, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN sales_invoice AS si ON si.id = sp.sales_invoice_id JOIN customer AS c ON c.id = si.customer_id WHERE sp.paid_at >= TIMESTAMP '2027-01-01 00:00:00' AND sp.paid_at < TIMESTAMP '2027-04-01 00:00:00' GROUP BY c.id, c.document_number, c.first_name, c.last_name HAVING SUM(sp.amount) > 500;"
+      },
+      {
+        "id": "BDEV2-0002",
+        "sql_original": "SELECT pt.id AS payment_type_id, pt.name, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN payment_type AS pt ON pt.id = sp.payment_type_id WHERE sp.paid_at >= TIMESTAMP '2027-03-01 00:00:00' AND sp.paid_at < TIMESTAMP '2027-04-01 00:00:00' GROUP BY pt.id, pt.name ORDER BY sales_payment_count DESC, pt.id ASC LIMIT 3;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT pt.id AS payment_type_id, pt.name, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp JOIN payment_type AS pt ON pt.id = sp.payment_type_id WHERE sp.paid_at >= TIMESTAMP '2027-03-01 00:00:00' AND sp.paid_at < TIMESTAMP '2027-04-01 00:00:00' GROUP BY pt.id, pt.name ORDER BY sales_payment_count DESC, pt.id ASC LIMIT 3;"
+      },
+      {
+        "id": "BDEV2-0003",
+        "sql_original": "SELECT sp.payment_day, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp WHERE sp.paid_at >= TIMESTAMP '2027-02-01 00:00:00' AND sp.paid_at < TIMESTAMP '2027-02-08 00:00:00' GROUP BY sp.payment_day ORDER BY sp.payment_day ASC;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": {
+          "sqlstate": "42703",
+          "categoria": "SEMANTICO",
+          "mensaje": "column sp.payment_day does not exist"
+        },
+        "error_final": {
+          "sqlstate": "42703",
+          "categoria": "SEMANTICO",
+          "mensaje": "column sp.payment_day does not exist"
+        },
+        "regeneracion": "CANDIDATO",
+        "sql_final": "SELECT sp.payment_day, COUNT(sp.id) AS sales_payment_count FROM sales_payment AS sp WHERE sp.paid_at >= TIMESTAMP '2027-02-01 00:00:00' AND sp.paid_at < TIMESTAMP '2027-02-08 00:00:00' GROUP BY sp.payment_day ORDER BY sp.payment_day ASC;"
+      },
+      {
+        "id": "BDEV2-0004",
+        "sql_original": "SELECT d.id AS dish_id, d.name, SUM(oi.quantity) AS item_quantity, SUM(oi.subtotal) AS order_items_subtotal FROM sales_order AS so JOIN order_item AS oi ON oi.order_id = so.id JOIN dish AS d ON d.id = oi.dish_id WHERE so.code = 'PED-27-042' GROUP BY d.id, d.name ORDER BY order_items_subtotal DESC;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT d.id AS dish_id, d.name, SUM(oi.quantity) AS item_quantity, SUM(oi.subtotal) AS order_items_subtotal FROM sales_order AS so JOIN order_item AS oi ON oi.order_id = so.id JOIN dish AS d ON d.id = oi.dish_id WHERE so.code = 'PED-27-042' GROUP BY d.id, d.name ORDER BY order_items_subtotal DESC;"
+      },
+      {
+        "id": "BDEV2-0005",
+        "sql_original": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.issued_at, s.id AS supplier_id, s.ruc, s.business_name FROM purchase_invoice pi JOIN supplier s ON s.id = pi.supplier_id WHERE pi.issued_at >= DATE '2027-01-01' AND pi.issued_at < DATE '2027-02-01' AND NOT EXISTS (SELECT 1 FROM purchase_payment pp WHERE pp.purchase_invoice_id = pi.id) ORDER BY pi.issued_at, pi.id;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, pi.issued_at, s.id AS supplier_id, s.ruc, s.business_name FROM purchase_invoice pi JOIN supplier s ON s.id = pi.supplier_id WHERE pi.issued_at >= DATE '2027-01-01' AND pi.issued_at < DATE '2027-02-01' AND NOT EXISTS (SELECT 1 FROM purchase_payment pp WHERE pp.purchase_invoice_id = pi.id) ORDER BY pi.issued_at, pi.id;"
+      },
+      {
+        "id": "BDEV2-0006",
+        "sql_original": "WITH supplier_invoiced AS ( SELECT pi.supplier_id, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice pi WHERE pi.issued_at >= DATE '2027-01-01' AND pi.issued_at < DATE '2027-04-01' GROUP BY pi.supplier_id ), supplier_paid AS ( SELECT pp.purchase_invoice_id, SUM(pp.amount) AS purchase_payments_total FROM purchase_payment pp GROUP BY pp.purchase_invoice_id ) SELECT s.id AS supplier_id, s.ruc, s.business_name, COALESCE(si.purchase_invoiced_total, 0) AS purchase_invoiced_total, COALESCE(sp.purchase_payments_total, 0) AS purchase_payments_total FROM supplier s LEFT JOIN supplier_invoiced si ON si.supplier_id = s.id LEFT JOIN supplier_paid sp ON sp.purchase_invoice_id = pi.id ORDER BY purchase_invoiced_total DESC, purchase_payments_total DESC;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": {
+          "sqlstate": "42P01",
+          "categoria": "SEMANTICO",
+          "mensaje": "missing FROM-clause entry for table \"pi\""
+        },
+        "error_final": {
+          "sqlstate": "42P01",
+          "categoria": "SEMANTICO",
+          "mensaje": "missing FROM-clause entry for table \"pi\""
+        },
+        "regeneracion": "CANDIDATO",
+        "sql_final": "WITH supplier_invoiced AS ( SELECT pi.supplier_id, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice pi WHERE pi.issued_at >= DATE '2027-01-01' AND pi.issued_at < DATE '2027-04-01' GROUP BY pi.supplier_id ), supplier_paid AS ( SELECT pp.purchase_invoice_id, SUM(pp.amount) AS purchase_payments_total FROM purchase_payment pp GROUP BY pp.purchase_invoice_id ) SELECT s.id AS supplier_id, s.ruc, s.business_name, COALESCE(si.purchase_invoiced_total, 0) AS purchase_invoiced_total, COALESCE(sp.purchase_payments_total, 0) AS purchase_payments_total FROM supplier s LEFT JOIN supplier_invoiced si ON si.supplier_id = s.id LEFT JOIN supplier_paid sp ON sp.purchase_invoice_id = pi.id ORDER BY purchase_invoiced_total DESC, purchase_payments_total DESC;"
+      },
+      {
+        "id": "BDEV2-0007",
+        "sql_original": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, SUM(poi.quantity_ordered) AS ordered_quantity, AVG(poi.unit_price) AS average_purchase_unit_price FROM purchase_order_item AS poi JOIN supply AS s ON s.id = poi.supply_id WHERE poi.quantity_received IS NULL GROUP BY s.id, s.name, s.unit_of_measure ORDER BY ordered_quantity DESC, s.name ASC;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, SUM(poi.quantity_ordered) AS ordered_quantity, AVG(poi.unit_price) AS average_purchase_unit_price FROM purchase_order_item AS poi JOIN supply AS s ON s.id = poi.supply_id WHERE poi.quantity_received IS NULL GROUP BY s.id, s.name, s.unit_of_measure ORDER BY ordered_quantity DESC, s.name ASC;"
+      },
+      {
+        "id": "BDEV2-0008",
+        "sql_original": "SELECT s.id AS supplier_id, s.ruc, s.business_name, COUNT(pi.id) AS purchase_invoice_count FROM purchase_invoice pi JOIN supplier s ON s.id = pi.supplier_id WHERE pi.issued_at >= DATE '2027-01-01' AND pi.issued_at < DATE '2027-07-01' GROUP BY s.id, s.ruc, s.business_name ORDER BY purchase_invoice_count DESC LIMIT 2;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT s.id AS supplier_id, s.ruc, s.business_name, COUNT(pi.id) AS purchase_invoice_count FROM purchase_invoice pi JOIN supplier s ON s.id = pi.supplier_id WHERE pi.issued_at >= DATE '2027-01-01' AND pi.issued_at < DATE '2027-07-01' GROUP BY s.id, s.ruc, s.business_name ORDER BY purchase_invoice_count DESC LIMIT 2;"
+      },
+      {
+        "id": "BDEV2-0009",
+        "sql_original": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, COUNT(im.id) AS inventory_movement_count FROM inventory_movement im JOIN supply s ON s.id = im.supply_id WHERE im.moved_at >= TIMESTAMP '2027-04-01 00:00:00' AND im.moved_at < TIMESTAMP '2027-07-01 00:00:00' AND im.movement_type = 'Adjustment' GROUP BY s.id, s.name, s.unit_of_measure HAVING COUNT(im.id) > 2;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, COUNT(im.id) AS inventory_movement_count FROM inventory_movement im JOIN supply s ON s.id = im.supply_id WHERE im.moved_at >= TIMESTAMP '2027-04-01 00:00:00' AND im.moved_at < TIMESTAMP '2027-07-01 00:00:00' AND im.movement_type = 'Adjustment' GROUP BY s.id, s.name, s.unit_of_measure HAVING COUNT(im.id) > 2;"
+      },
+      {
+        "id": "BDEV2-0010",
+        "sql_original": "SELECT s.id, s.name, s.type, s.unit_of_measure, s.current_stock, s.last_cost FROM supply s WHERE s.current_stock <= 0 ORDER BY s.name;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT s.id, s.name, s.type, s.unit_of_measure, s.current_stock, s.last_cost FROM supply s WHERE s.current_stock <= 0 ORDER BY s.name;"
+      },
+      {
+        "id": "BDEV2-0011",
+        "sql_original": "SELECT s.id, s.name, s.unit_of_measure, s.last_cost, s.average_cost, s.last_cost - s.average_cost AS cost_difference FROM supply s WHERE s.current_stock > 0 AND s.current_stock <= s.minimum_stock ORDER BY cost_difference DESC;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT s.id, s.name, s.unit_of_measure, s.last_cost, s.average_cost, s.last_cost - s.average_cost AS cost_difference FROM supply s WHERE s.current_stock > 0 AND s.current_stock <= s.minimum_stock ORDER BY cost_difference DESC;"
+      },
+      {
+        "id": "BDEV2-0012",
+        "sql_original": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, COUNT(im.id) AS inventory_movement_count, AVG(im.unit_cost) AS average_movement_unit_cost FROM inventory_movement im JOIN supply s ON s.id = im.supply_id WHERE im.moved_at >= TIMESTAMP '2027-01-01 00:00:00' AND im.moved_at < TIMESTAMP '2027-04-01 00:00:00' AND im.movement_type = 'Purchase' AND im.unit_cost IS NOT NULL GROUP BY s.id, s.name, s.unit_of_measure ORDER BY inventory_movement_count DESC;",
+        "acciones": [
+          {
+            "regla": "R2_orden_metricas",
+            "detalle": "métricas ['inventory_movement_count', 'average_movement_unit_cost'] → ['average_movement_unit_cost', 'inventory_movement_count']"
+          }
+        ],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT s.id AS supply_id, s.name, s.unit_of_measure, AVG(im.unit_cost) AS average_movement_unit_cost, COUNT(im.id) AS inventory_movement_count FROM inventory_movement AS im JOIN supply AS s ON s.id = im.supply_id WHERE im.moved_at >= CAST('2027-01-01 00:00:00' AS TIMESTAMP) AND im.moved_at < CAST('2027-04-01 00:00:00' AS TIMESTAMP) AND im.movement_type = 'Purchase' AND NOT im.unit_cost IS NULL GROUP BY s.id, s.name, s.unit_of_measure ORDER BY inventory_movement_count DESC;"
+      },
+      {
+        "id": "BDEV2-0013",
+        "sql_original": "SELECT aa.id AS parent_account_id, aa.code AS parent_code, aa.name AS parent_name, SUM(jed.debit) AS total_debit FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS aa ON aa.id = jed.account_id WHERE je.entry_date >= DATE '2027-01-01' AND je.entry_date < DATE '2027-04-01' GROUP BY aa.id, aa.code, aa.name ORDER BY total_debit DESC;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT aa.id AS parent_account_id, aa.code AS parent_code, aa.name AS parent_name, SUM(jed.debit) AS total_debit FROM journal_entry_detail AS jed JOIN journal_entry AS je ON je.id = jed.entry_id JOIN accounting_account AS aa ON aa.id = jed.account_id WHERE je.entry_date >= DATE '2027-01-01' AND je.entry_date < DATE '2027-04-01' GROUP BY aa.id, aa.code, aa.name ORDER BY total_debit DESC;"
+      },
+      {
+        "id": "BDEV2-0014",
+        "sql_original": "SELECT aa.id AS account_id, aa.code, aa.name, COUNT(DISTINCT je.id) AS journal_entry_count FROM journal_entry_detail jed JOIN accounting_account aa ON aa.id = jed.account_id JOIN journal_entry je ON je.id = jed.entry_id WHERE je.entry_date >= DATE '2027-04-01' AND je.entry_date < DATE '2027-07-01' GROUP BY aa.id, aa.code, aa.name ORDER BY journal_entry_count DESC, aa.id ASC LIMIT 2;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT aa.id AS account_id, aa.code, aa.name, COUNT(DISTINCT je.id) AS journal_entry_count FROM journal_entry_detail jed JOIN accounting_account aa ON aa.id = jed.account_id JOIN journal_entry je ON je.id = jed.entry_id WHERE je.entry_date >= DATE '2027-04-01' AND je.entry_date < DATE '2027-07-01' GROUP BY aa.id, aa.code, aa.name ORDER BY journal_entry_count DESC, aa.id ASC LIMIT 2;"
+      },
+      {
+        "id": "BDEV2-0015",
+        "sql_original": "SELECT je.entry_date, COUNT(je.id) AS journal_entry_count FROM journal_entry je WHERE je.book = 'Diario' AND je.entry_date >= DATE '2027-03-01' AND je.entry_date < DATE '2027-03-08' GROUP BY je.entry_date ORDER BY je.entry_date ASC;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT je.entry_date, COUNT(je.id) AS journal_entry_count FROM journal_entry je WHERE je.book = 'Diario' AND je.entry_date >= DATE '2027-03-01' AND je.entry_date < DATE '2027-03-08' GROUP BY je.entry_date ORDER BY je.entry_date ASC;"
+      },
+      {
+        "id": "BDEV2-0016",
+        "sql_original": "SELECT aa.id AS account_id, aa.code AS account_code, aa.name AS account_name, SUM(jed.debit) AS total_debit, SUM(jed.credit) AS total_credit FROM journal_entry_detail AS jed JOIN accounting_account AS aa ON aa.id = jed.account_id JOIN journal_entry AS je ON je.id = jed.entry_id WHERE je.code = 'AS-27-0103' GROUP BY aa.id, aa.code, aa.name ORDER BY total_debit DESC, total_credit DESC;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT aa.id AS account_id, aa.code AS account_code, aa.name AS account_name, SUM(jed.debit) AS total_debit, SUM(jed.credit) AS total_credit FROM journal_entry_detail AS jed JOIN accounting_account AS aa ON aa.id = jed.account_id JOIN journal_entry AS je ON je.id = jed.entry_id WHERE je.code = 'AS-27-0103' GROUP BY aa.id, aa.code, aa.name ORDER BY total_debit DESC, total_credit DESC;"
+      },
+      {
+        "id": "BDEV2-0017",
+        "sql_original": "WITH ordered_dishes AS ( SELECT SUM(oi.subtotal) AS dish_sales_amount FROM sales_order so JOIN order_item oi ON oi.order_id = so.id WHERE so.ordered_at >= TIMESTAMP '2027-05-01 00:00:00' AND so.ordered_at < TIMESTAMP '2027-06-01 00:00:00' ), invoiced_sales AS ( SELECT SUM(si.total_amount) AS invoiced_sales_total FROM sales_invoice si WHERE si.issued_at >= DATE '2027-05-01' AND si.issued_at < DATE '2027-06-01' ) SELECT od.dish_sales_amount, is.invoiced_sales_total FROM ordered_dishes od CROSS JOIN invoiced_sales is;",
+        "acciones": [
+          {
+            "regla": "R1_alias_reservado",
+            "detalle": [
+              "is→is_t"
+            ]
+          }
+        ],
+        "observaciones": [],
+        "error_original": {
+          "sqlstate": "42601",
+          "categoria": "SINTACTICO",
+          "mensaje": "syntax error at or near \".\""
+        },
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "WITH ordered_dishes AS ( SELECT SUM(oi.subtotal) AS dish_sales_amount FROM sales_order so JOIN order_item oi ON oi.order_id = so.id WHERE so.ordered_at >= TIMESTAMP '2027-05-01 00:00:00' AND so.ordered_at < TIMESTAMP '2027-06-01 00:00:00' ), invoiced_sales AS ( SELECT SUM(si.total_amount) AS invoiced_sales_total FROM sales_invoice si WHERE si.issued_at >= DATE '2027-05-01' AND si.issued_at < DATE '2027-06-01' ) SELECT od.dish_sales_amount, is_t.invoiced_sales_total FROM ordered_dishes od CROSS JOIN invoiced_sales is_t;"
+      },
+      {
+        "id": "BDEV2-0018",
+        "sql_original": "SELECT sup.id AS supplier_id, sup.ruc, sup.business_name, COUNT(pi.id) AS purchase_invoice_count, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi JOIN supplier AS sup ON sup.id = pi.supplier_id WHERE pi.issued_at >= DATE '2027-01-01' AND pi.issued_at < DATE '2027-04-01' AND NOT EXISTS (SELECT 1 FROM journal_entry AS je WHERE je.purchase_invoice_id = pi.id) GROUP BY sup.id, sup.ruc, sup.business_name;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT sup.id AS supplier_id, sup.ruc, sup.business_name, COUNT(pi.id) AS purchase_invoice_count, SUM(pi.total_amount) AS purchase_invoiced_total FROM purchase_invoice AS pi JOIN supplier AS sup ON sup.id = pi.supplier_id WHERE pi.issued_at >= DATE '2027-01-01' AND pi.issued_at < DATE '2027-04-01' AND NOT EXISTS (SELECT 1 FROM journal_entry AS je WHERE je.purchase_invoice_id = pi.id) GROUP BY sup.id, sup.ruc, sup.business_name;"
+      },
+      {
+        "id": "BDEV2-0019",
+        "sql_original": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, COUNT(je.id) AS journal_entry_count FROM purchase_invoice AS pi LEFT JOIN journal_entry AS je ON je.purchase_invoice_id = pi.id WHERE pi.issued_at >= DATE '2027-01-01' AND pi.issued_at < DATE '2027-04-01' GROUP BY pi.id, pi.series, pi.number ORDER BY journal_entry_count DESC, pi.issued_at, pi.id;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT pi.id AS purchase_invoice_id, pi.series, pi.number, COUNT(je.id) AS journal_entry_count FROM purchase_invoice AS pi LEFT JOIN journal_entry AS je ON je.purchase_invoice_id = pi.id WHERE pi.issued_at >= DATE '2027-01-01' AND pi.issued_at < DATE '2027-04-01' GROUP BY pi.id, pi.series, pi.number ORDER BY journal_entry_count DESC, pi.issued_at, pi.id;"
+      },
+      {
+        "id": "BDEV2-0020",
+        "sql_original": "SELECT si.id AS sales_invoice_id, si.voucher_type, si.series, si.number, si.issued_at, si.total_amount AS invoiced_sales_total, c.id AS customer_id, c.document_number, c.first_name, c.last_name FROM sales_invoice si JOIN customer c ON c.id = si.customer_id WHERE si.issued_at >= DATE '2027-02-01' AND si.issued_at < DATE '2027-03-01' AND EXISTS (SELECT 1 FROM journal_entry je WHERE je.sales_invoice_id = si.id) ORDER BY si.issued_at, si.id;",
+        "acciones": [],
+        "observaciones": [],
+        "error_original": null,
+        "error_final": null,
+        "regeneracion": null,
+        "sql_final": "SELECT si.id AS sales_invoice_id, si.voucher_type, si.series, si.number, si.issued_at, si.total_amount AS invoiced_sales_total, c.id AS customer_id, c.document_number, c.first_name, c.last_name FROM sales_invoice si JOIN customer c ON c.id = si.customer_id WHERE si.issued_at >= DATE '2027-02-01' AND si.issued_at < DATE '2027-03-01' AND EXISTS (SELECT 1 FROM journal_entry je WHERE je.sales_invoice_id = si.id) ORDER BY si.issued_at, si.id;"
+      }
+    ]
+  },
+  "fecha_utc": "2026-11-08T15:53:37+00:00"
+}

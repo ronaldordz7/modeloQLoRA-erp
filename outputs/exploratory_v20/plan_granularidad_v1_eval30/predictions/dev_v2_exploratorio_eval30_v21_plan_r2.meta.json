@@ -1,0 +1,239 @@
+{
+  "modelo": "v21",
+  "base_model_id": "XGenerationLab/XiYanSQL-QwenCoder-7B-2504",
+  "adaptador": {
+    "ruta": "outputs/exploratory_v20/adapters/xiyansql_v21_struct_qv_constant_s42_exploratorio/epoch_1",
+    "config": "configs/exploratory/qlora_v21_struct_qv_constant.yaml",
+    "historico": true,
+    "train": "data/candidates/v2.1_struct_exploratory/train_v20x_635_mas_149.jsonl",
+    "r": 8,
+    "target_modules": [
+      "v_proj",
+      "q_proj"
+    ],
+    "adapter_config_sha256": "2bf159a1e3e4d370d21a3d6baf8b33c76e1c4ec9eecc6c7c2a9f25a9dfe7299d",
+    "adapter_model_sha256": "a552f91aaa8bba2405835f31cbea71c58be503ce13e2549fd7b2c10165b518f8",
+    "chat_template_jinja_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "metricas_entrenamiento_sha256": "e661b3986f841a308adc7c6a81ae6a96101fdf96e1d48061151c4b23ee96a620"
+  },
+  "base_model_revision": "681ba8b35480da7fd297b40fd3bb1e709148df2b",
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "versiones": {
+    "torch": "2.13.0+cu132",
+    "transformers": "5.17.0",
+    "peft": "0.21.0",
+    "bitsandbytes": "0.50.2"
+  },
+  "semilla": 0,
+  "parametros_generacion": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 384,
+    "repetition_penalty": 1.0
+  },
+  "generation_config_sha256": "f6c137252c921118a05f5c6ccae2f1f6bf05e226c7a8d347ea749dc617510c6d",
+  "extraccion": "extract_sql_v1",
+  "plantilla_prompt_sha256": "3976daa385afd095db28702dbd274514aab402bdfbad648729fe4580322b9c63",
+  "prompts_sha256": "00029f8a0d6a48fcea12b08e4a5b0e1f08642a10db9baa538a835558fd8db050",
+  "ids": [
+    "EV21-JER-01",
+    "EV21-JER-02",
+    "EV21-JER-03",
+    "EV21-JER-04",
+    "EV21-JER-05",
+    "EV21-CTE2-01",
+    "EV21-CTE2-02",
+    "EV21-CTE2-03",
+    "EV21-CTE2-04",
+    "EV21-CTE2-05",
+    "EV21-TMP-01",
+    "EV21-TMP-02",
+    "EV21-TMP-03",
+    "EV21-TMP-04",
+    "EV21-TMP-05",
+    "EV21-EXI-01",
+    "EV21-EXI-02",
+    "EV21-EXI-03",
+    "EV21-EXI-04",
+    "EV21-EXI-05",
+    "EV21-ESC-01",
+    "EV21-ESC-02",
+    "EV21-ESC-03",
+    "EV21-ESC-04",
+    "EV21-ESC-05",
+    "EV21-PRO-01",
+    "EV21-PRO-02",
+    "EV21-PRO-03",
+    "EV21-PRO-04",
+    "EV21-PRO-05"
+  ],
+  "manifest": null,
+  "manifest_sha256": null,
+  "certificacion": "NO_CERTIFICADA",
+  "aviso": "Evaluación exploratoria NO CERTIFICADA: casos sin revisión humana independiente ni congelación. No sirve para seleccionar modelos, no cuenta para G1 y no se compara con informes certificados.",
+  "huella_piloto_sha256": "b3168a85997041537b00634edb310f2b5e9e94607e52779e9d6f37d59b13b12c",
+  "label": "eval30_v21_plan_r2",
+  "predicciones_sha256": "53ec63ef5224129f8eea7050aac4a9074bc7260a23b613c76a1cad10204e5ffb",
+  "origen_predicciones": "outputs/exploratory_v20/eval_v21_extra/predictions/dev_v2_exploratorio_eval30_v21.jsonl",
+  "origen_predicciones_sha256": "fe70fde88567b471acc4acae5251875c8b0325e2dafb59d344a09604fb6d978b",
+  "planificacion": {
+    "componente": "src/evaluation/plan_two_routes_v21.py",
+    "componente_sha256": "91ec1e483957b7796ff6039724778bef6ee0a3cb173b377a500a7edce1403652",
+    "usa_gold": false,
+    "usa_fixtures": false,
+    "gpu": false,
+    "casos": [
+      {
+        "id": "EV21-JER-01",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-JER-02",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-JER-03",
+        "estado": "SIN_CAMBIO",
+        "motivo": "ambiguo: la dimensión parent_account no es una tabla con id en el M-Schema"
+      },
+      {
+        "id": "EV21-JER-04",
+        "estado": "SIN_CAMBIO",
+        "motivo": "ambiguo: la dimensión parent_account no es una tabla con id en el M-Schema"
+      },
+      {
+        "id": "EV21-JER-05",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-CTE2-01",
+        "estado": "PLANIFICADO",
+        "motivo": "rutas purchase_invoice→supplier | purchase_payment→supplier; salida desde evidence"
+      },
+      {
+        "id": "EV21-CTE2-02",
+        "estado": "PLANIFICADO",
+        "motivo": "rutas sales_invoice→customer | sales_payment→customer; salida desde evidence"
+      },
+      {
+        "id": "EV21-CTE2-03",
+        "estado": "PLANIFICADO",
+        "motivo": "rutas journal_entry→supplier | purchase_payment→supplier; salida desde evidence"
+      },
+      {
+        "id": "EV21-CTE2-04",
+        "estado": "PLANIFICADO",
+        "motivo": "rutas journal_entry→customer | sales_invoice→customer; salida desde evidence"
+      },
+      {
+        "id": "EV21-CTE2-05",
+        "estado": "SIN_CAMBIO",
+        "motivo": "v2.1 ya agrega cada ruta por separado"
+      },
+      {
+        "id": "EV21-TMP-01",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-TMP-02",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: se exige una única dimensión igual a group_by"
+      },
+      {
+        "id": "EV21-TMP-03",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-TMP-04",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-TMP-05",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-EXI-01",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-EXI-02",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-EXI-03",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-EXI-04",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-EXI-05",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: intent/comparison/filters/conditions"
+      },
+      {
+        "id": "EV21-ESC-01",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: se exige una única dimensión igual a group_by"
+      },
+      {
+        "id": "EV21-ESC-02",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: se exige una única dimensión igual a group_by"
+      },
+      {
+        "id": "EV21-ESC-03",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: se exige una única dimensión igual a group_by"
+      },
+      {
+        "id": "EV21-ESC-04",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: se exige una única dimensión igual a group_by"
+      },
+      {
+        "id": "EV21-ESC-05",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: se exige una única dimensión igual a group_by"
+      },
+      {
+        "id": "EV21-PRO-01",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: 1 tabla(s) de hechos (se exigen dos rutas)"
+      },
+      {
+        "id": "EV21-PRO-02",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: 1 tabla(s) de hechos (se exigen dos rutas)"
+      },
+      {
+        "id": "EV21-PRO-03",
+        "estado": "SIN_CAMBIO",
+        "motivo": "ambiguo: periodo con concepto específico, grano o límites incompletos"
+      },
+      {
+        "id": "EV21-PRO-04",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: se exige una única dimensión igual a group_by"
+      },
+      {
+        "id": "EV21-PRO-05",
+        "estado": "SIN_CAMBIO",
+        "motivo": "no aplica: se exige una única dimensión igual a group_by"
+      }
+    ]
+  },
+  "fecha_utc": "2026-11-08T21:44:07+00:00"
+}

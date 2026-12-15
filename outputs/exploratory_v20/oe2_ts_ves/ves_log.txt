@@ -1,0 +1,10 @@
+base: 2013406 filas en 7.6 s
+DEV20 base VES=15.0 correctas=3/20 mitades=15.0/15.0 medibles=100% FIABLE
+DEV20 v17 VES=34.9 correctas=7/20 mitades=34.9/34.9 medibles=71% NO FIABLE
+DEV20 struct VES=39.9 correctas=8/20 mitades=39.9/39.9 medibles=88% NO FIABLE
+DEV20 v21 VES=54.8 correctas=11/20 mitades=54.9/54.8 medibles=82% NO FIABLE
+EVAL30 base VES=40.1 correctas=13/30 mitades=40.1/40.1 medibles=92% FIABLE
+EVAL30 v17 VES=36.3 correctas=11/30 mitades=36.3/36.3 medibles=91% FIABLE
+EVAL30 struct VES=53.0 correctas=16/30 mitades=53.0/53.0 medibles=94% FIABLE
+EVAL30 v21 VES=66.7 correctas=20/30 mitades=66.7/66.6 medibles=95% FIABLE
+-> /home/ronaldo/proyectos/modeloQLoRA/outputs/exploratory_v20/oe2_ts_ves/ves/resultados_20261108T230842Z.json

@@ -1,0 +1,237 @@
+{
+  "modelo": "struct",
+  "base_model_id": "XGenerationLab/XiYanSQL-QwenCoder-7B-2504",
+  "adaptador": {
+    "ruta": "outputs/exploratory_v20/adapters/xiyansql_v20x_struct_qv_constant_s42_exploratorio/epoch_1",
+    "config": "configs/exploratory/qlora_v20x_struct_qv_constant.yaml",
+    "historico": true,
+    "train": "data/candidates/v2.0_struct_exploratory/train_v17_400_mas_235.jsonl",
+    "r": 8,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "adapter_config_sha256": "b9c81be87976a0eee74822fcc0a61245b1d46631e7e5d15cb8c8ba1ea66074b7",
+    "adapter_model_sha256": "a767a89650a9617302d6a4b98a36749aad0b242d2a790db98ed9f943b81d717d",
+    "chat_template_jinja_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "metricas_entrenamiento_sha256": "7e9ce8f94f8d4c26203d42fb7b3da1d6f1e088f677657f3c9e77a6f1163e0528"
+  },
+  "base_model_revision": "681ba8b35480da7fd297b40fd3bb1e709148df2b",
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "versiones": {
+    "torch": "2.13.0+cu132",
+    "transformers": "5.17.0",
+    "peft": "0.21.0",
+    "bitsandbytes": "0.50.2"
+  },
+  "semilla": 0,
+  "label": "struct_proyeccion_v1",
+  "parametros_generacion": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 384,
+    "repetition_penalty": 1.0
+  },
+  "generation_config_sha256": "f6c137252c921118a05f5c6ccae2f1f6bf05e226c7a8d347ea749dc617510c6d",
+  "extraccion": "extract_sql_v1",
+  "plantilla_prompt_sha256": "3976daa385afd095db28702dbd274514aab402bdfbad648729fe4580322b9c63",
+  "prompts_sha256": "0a8faeabf86cef3bc43e3d2658d26da02e59c8b2e7cb6280afa5ae3e6bb16e7d",
+  "ids": [
+    "BDEV2-0001",
+    "BDEV2-0002",
+    "BDEV2-0003",
+    "BDEV2-0004",
+    "BDEV2-0005",
+    "BDEV2-0006",
+    "BDEV2-0007",
+    "BDEV2-0008",
+    "BDEV2-0009",
+    "BDEV2-0010",
+    "BDEV2-0011",
+    "BDEV2-0012",
+    "BDEV2-0013",
+    "BDEV2-0014",
+    "BDEV2-0015",
+    "BDEV2-0016",
+    "BDEV2-0017",
+    "BDEV2-0018",
+    "BDEV2-0019",
+    "BDEV2-0020"
+  ],
+  "manifest": null,
+  "manifest_sha256": null,
+  "predicciones_sha256": "944744509ca78f37071a3a85df4f932dffc61b14474e6297f46c215a13c835b3",
+  "fecha_utc": "2026-11-08T15:41:33+00:00",
+  "certificacion": "NO_CERTIFICADA",
+  "aviso": "Evaluación exploratoria NO CERTIFICADA: casos sin revisión humana independiente ni congelación. No sirve para seleccionar modelos, no cuenta para G1 y no se compara con informes certificados.",
+  "huella_piloto_sha256": "bf81bb045caca862ec8a53bc38fa4e80bda48dfdc25114aba8f83710c7a5fa61",
+  "variante_prompt": "proyeccion_v1",
+  "variante_texto": "Return exactly these output columns, in this order, and no other column:\n1. For each entry of `dimensions`, in the given order, the identity fields of that dimension. Alias the identifier of an entity dimension as <dimension>_id and keep its other identity fields with their column name.\n   Entity dimensions: supply(id, name, unit_of_measure); supplier(id, business_name); customer(id, first_name, last_name); dish(id, name); payment_type(id, name); accounting_account(id, code, name); journal_entry(id, entry_date); sales_invoice(id, series, number); purchase_invoice(id, series, number); sales_order(id, code); purchase_order_item(id); inventory_movement(id).\n   Scalar dimensions, one column each: voucher_type, order_type, movement_type, book, account_type (column type).\n   Derived dimensions, one column each: supply_type (alias type), payment_day (alias payment_day), journal_entry_date (alias journal_entry_date), source_type (alias source_type), accounting_status (alias accounting_status).\n   Role dimensions: child_account(id, code, name of the child_account role); parent_account(id, code, name of the parent_account role).\n2. Then one column for each entry of `metrics`, in the given order, aliased with the exact metric name.",
+  "variante_sha256": "3c6ac06b5fb0e5c79963dc3403ac182a5bac35f69039a00768784b6442415db2",
+  "politica_proyeccion": "configs/request_contract_v1.1_policies_draft.json",
+  "politica_proyeccion_sha256": "a7293c16e210b071c92e96f75875604dfa69d2fa6e226f7893c004723b4cd9dc",
+  "prompts_base_sha256": "f0e4c5873a6d7dd36cfac9c6042e91ad2c5e64688739abc344f2593a8efbb9a7",
+  "registro_proyeccion": {
+    "BDEV2-0001": {
+      "estado": "DEPENDE_P-DIM",
+      "marcas": [
+        {
+          "estado": "DEPENDE_P-DIM",
+          "detalle": "identificadores PROPUESTA_TECNICA no aplicados: {'customer': 'document_number'}"
+        }
+      ]
+    },
+    "BDEV2-0002": {
+      "estado": "DETERMINADA",
+      "marcas": []
+    },
+    "BDEV2-0003": {
+      "estado": "ESPECIAL_PENDIENTE_REVISION",
+      "marcas": [
+        {
+          "estado": "ESPECIAL_PENDIENTE_REVISION",
+          "detalle": [
+            "payment_day"
+          ]
+        }
+      ]
+    },
+    "BDEV2-0004": {
+      "estado": "DETERMINADA",
+      "marcas": []
+    },
+    "BDEV2-0005": {
+      "estado": "DEPENDE_P-DIM",
+      "marcas": [
+        {
+          "estado": "DEPENDE_P-DIM",
+          "detalle": "identificadores PROPUESTA_TECNICA no aplicados: {'purchase_invoice': 'voucher_type', 'supplier': 'ruc'}"
+        },
+        {
+          "estado": "POSIBLE_P-ATTR/P-DIM-OPC",
+          "detalle": "listado: atributos opcionales sin aprobar"
+        }
+      ]
+    },
+    "BDEV2-0006": {
+      "estado": "DEPENDE_P-DIM",
+      "marcas": [
+        {
+          "estado": "DEPENDE_P-DIM",
+          "detalle": "identificadores PROPUESTA_TECNICA no aplicados: {'supplier': 'ruc'}"
+        },
+        {
+          "estado": "P-COMP",
+          "detalle": "objeto comparison pendiente"
+        }
+      ]
+    },
+    "BDEV2-0007": {
+      "estado": "DETERMINADA",
+      "marcas": []
+    },
+    "BDEV2-0008": {
+      "estado": "DEPENDE_P-DIM",
+      "marcas": [
+        {
+          "estado": "DEPENDE_P-DIM",
+          "detalle": "identificadores PROPUESTA_TECNICA no aplicados: {'supplier': 'ruc'}"
+        }
+      ]
+    },
+    "BDEV2-0009": {
+      "estado": "DETERMINADA",
+      "marcas": []
+    },
+    "BDEV2-0010": {
+      "estado": "POSIBLE_P-ATTR/P-DIM-OPC",
+      "marcas": [
+        {
+          "estado": "POSIBLE_P-ATTR/P-DIM-OPC",
+          "detalle": "listado: atributos opcionales sin aprobar"
+        }
+      ]
+    },
+    "BDEV2-0011": {
+      "estado": "P-COMP",
+      "marcas": [
+        {
+          "estado": "P-COMP",
+          "detalle": "objeto comparison pendiente"
+        }
+      ]
+    },
+    "BDEV2-0012": {
+      "estado": "DETERMINADA",
+      "marcas": []
+    },
+    "BDEV2-0013": {
+      "estado": "AMBIGUA_ALIAS_ROL",
+      "marcas": [
+        {
+          "estado": "AMBIGUA_ALIAS_ROL",
+          "detalle": "alias de code/name del rol no definidos: ['parent_account']"
+        }
+      ]
+    },
+    "BDEV2-0014": {
+      "estado": "DETERMINADA",
+      "marcas": []
+    },
+    "BDEV2-0015": {
+      "estado": "ESPECIAL_PENDIENTE_REVISION",
+      "marcas": [
+        {
+          "estado": "ESPECIAL_PENDIENTE_REVISION",
+          "detalle": [
+            "journal_entry_date"
+          ]
+        }
+      ]
+    },
+    "BDEV2-0016": {
+      "estado": "DETERMINADA",
+      "marcas": []
+    },
+    "BDEV2-0017": {
+      "estado": "P-COMP",
+      "marcas": [
+        {
+          "estado": "P-COMP",
+          "detalle": "objeto comparison pendiente"
+        }
+      ]
+    },
+    "BDEV2-0018": {
+      "estado": "DEPENDE_P-DIM",
+      "marcas": [
+        {
+          "estado": "DEPENDE_P-DIM",
+          "detalle": "identificadores PROPUESTA_TECNICA no aplicados: {'supplier': 'ruc'}"
+        }
+      ]
+    },
+    "BDEV2-0019": {
+      "estado": "DEPENDE_P-DIM",
+      "marcas": [
+        {
+          "estado": "DEPENDE_P-DIM",
+          "detalle": "identificadores PROPUESTA_TECNICA no aplicados: {'purchase_invoice': 'voucher_type'}"
+        }
+      ]
+    },
+    "BDEV2-0020": {
+      "estado": "DEPENDE_P-DIM",
+      "marcas": [
+        {
+          "estado": "DEPENDE_P-DIM",
+          "detalle": "identificadores PROPUESTA_TECNICA no aplicados: {'sales_invoice': 'voucher_type', 'customer': 'document_number'}"
+        },
+        {
+          "estado": "POSIBLE_P-ATTR/P-DIM-OPC",
+          "detalle": "listado: atributos opcionales sin aprobar"
+        }
+      ]
+    }
+  }
+}

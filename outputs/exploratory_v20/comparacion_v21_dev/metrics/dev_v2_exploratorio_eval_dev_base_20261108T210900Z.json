@@ -1,0 +1,2512 @@
+{
+  "certificacion": "NO_CERTIFICADA",
+  "aviso": "Evaluación exploratoria NO CERTIFICADA: casos sin revisión humana independiente ni congelación. No sirve para seleccionar modelos, no cuenta para G1 y no se compara con informes certificados.",
+  "resumen": {
+    "casos": 20,
+    "predicciones": 20,
+    "EM_local_no_spider": {
+      "em_texto": 0.0,
+      "em_estructural": 0.0
+    },
+    "PRF": {
+      "estricto": {
+        "SELECT": {
+          "micro": {
+            "precision": 0.5483870967741935,
+            "recall": 0.37362637362637363,
+            "f1": 0.4444444444444444
+          },
+          "macro_f1": 0.40044733044733044,
+          "casos_activos": 20
+        },
+        "FROM": {
+          "micro": {
+            "precision": 0.55,
+            "recall": 0.55,
+            "f1": 0.55
+          },
+          "macro_f1": 0.55,
+          "casos_activos": 20
+        },
+        "JOIN": {
+          "micro": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "macro_f1": 0.0,
+          "casos_activos": 16
+        },
+        "WHERE": {
+          "micro": {
+            "precision": 0.23076923076923078,
+            "recall": 0.225,
+            "f1": 0.22784810126582278
+          },
+          "macro_f1": 0.30701754385964913,
+          "casos_activos": 19
+        },
+        "GROUP BY": {
+          "micro": {
+            "precision": 0.7391304347826086,
+            "recall": 0.4473684210526316,
+            "f1": 0.5573770491803278
+          },
+          "macro_f1": 0.4354166666666667,
+          "casos_activos": 16
+        },
+        "HAVING": {
+          "micro": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "macro_f1": 1.0,
+          "casos_activos": 2
+        },
+        "ORDER BY": {
+          "micro": {
+            "precision": 0.5555555555555556,
+            "recall": 0.5555555555555556,
+            "f1": 0.5555555555555556
+          },
+          "macro_f1": 0.4444444444444444,
+          "casos_activos": 9
+        },
+        "CTE": {
+          "micro": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "macro_f1": 0.0,
+          "casos_activos": 2
+        },
+        "TOTAL": {
+          "micro": {
+            "precision": 0.42391304347826086,
+            "recall": 0.3436123348017621,
+            "f1": 0.3795620437956204
+          },
+          "macro_f1": 0.3700806847390506,
+          "casos_activos": 20
+        }
+      },
+      "normalizado": {
+        "SELECT": {
+          "micro": {
+            "precision": 0.8387096774193549,
+            "recall": 0.5714285714285714,
+            "f1": 0.6797385620915033
+          },
+          "macro_f1": 0.6472366522366523,
+          "casos_activos": 20
+        },
+        "FROM": {
+          "micro": {
+            "precision": 0.7,
+            "recall": 0.7,
+            "f1": 0.7
+          },
+          "macro_f1": 0.7,
+          "casos_activos": 20
+        },
+        "JOIN": {
+          "micro": {
+            "precision": 0.48,
+            "recall": 0.5217391304347826,
+            "f1": 0.5
+          },
+          "macro_f1": 0.5208333333333334,
+          "casos_activos": 16
+        },
+        "WHERE": {
+          "micro": {
+            "precision": 0.2564102564102564,
+            "recall": 0.25,
+            "f1": 0.25316455696202533
+          },
+          "macro_f1": 0.32456140350877194,
+          "casos_activos": 19
+        },
+        "GROUP BY": {
+          "micro": {
+            "precision": 0.8260869565217391,
+            "recall": 0.5,
+            "f1": 0.6229508196721312
+          },
+          "macro_f1": 0.5291666666666667,
+          "casos_activos": 16
+        },
+        "HAVING": {
+          "micro": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "macro_f1": 1.0,
+          "casos_activos": 2
+        },
+        "ORDER BY": {
+          "micro": {
+            "precision": 0.5555555555555556,
+            "recall": 0.5555555555555556,
+            "f1": 0.5555555555555556
+          },
+          "macro_f1": 0.4444444444444444,
+          "casos_activos": 9
+        },
+        "CTE": {
+          "micro": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "macro_f1": 0.0,
+          "casos_activos": 2
+        },
+        "TOTAL": {
+          "micro": {
+            "precision": 0.6195652173913043,
+            "recall": 0.5022026431718062,
+            "f1": 0.5547445255474452
+          },
+          "macro_f1": 0.5515358111848218,
+          "casos_activos": 20
+        }
+      }
+    },
+    "TS": "NO IMPLEMENTADO",
+    "VES": "NO IMPLEMENTADO",
+    "EX": {
+      "aciertos": 3,
+      "denominador_discriminantes": 20,
+      "EX": 0.15,
+      "EX_contrato": 0.1,
+      "no_discriminantes": [],
+      "casos_invalidos": [],
+      "errores": {
+        "SINTACTICO": 1
+      },
+      "gold_inconsistente_con_esperado": [],
+      "casos_con_mutantes_no_distinguidos": [
+        "BDEV2-0002",
+        "BDEV2-0006",
+        "BDEV2-0008",
+        "BDEV2-0012",
+        "BDEV2-0014",
+        "BDEV2-0016",
+        "BDEV2-0017",
+        "BDEV2-0018",
+        "BDEV2-0019",
+        "BDEV2-0020"
+      ]
+    }
+  },
+  "casos": {
+    "BDEV2-0001": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 6,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 1,
+          "gold": 4,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 6,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 1,
+          "gold": 4,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 1,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 1
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 8,
+          "distinguidos": 8,
+          "no_distinguidos": []
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0002": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 1,
+          "gold": 3,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 3,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 3
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 6,
+          "distinguidos": 5,
+          "no_distinguidos": [
+            "PREDICADO"
+          ]
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0003": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 3,
+            "gold_coincide_con_esperado": true,
+            "ex": true,
+            "ex_contrato": true,
+            "motivo": "",
+            "filas_pred": 3
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 5,
+          "distinguidos": 5,
+          "no_distinguidos": []
+        },
+        "gold_consistente": true,
+        "ex": true,
+        "ex_contrato": true,
+        "estado": "EX_OK"
+      }
+    },
+    "BDEV2-0004": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 0,
+          "gold": 4,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 0
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 1,
+          "gold": 4,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 0
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 3
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 3,
+          "distinguidos": 3,
+          "no_distinguidos": []
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0005": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 7,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 3,
+          "pred": 3
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 7,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 3,
+          "pred": 3
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 2
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 7,
+          "distinguidos": 7,
+          "no_distinguidos": []
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0006": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 2,
+          "gold": 5,
+          "pred": 4
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 0
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 4,
+          "gold": 5,
+          "pred": 4
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 2,
+          "gold": 2,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 0
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 3
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 17,
+          "distinguidos": 8,
+          "no_distinguidos": [
+            "BORDE",
+            "BORDE",
+            "PREDICADO",
+            "JOIN",
+            "JOIN",
+            "NULL",
+            "NULL",
+            "AGREGADO",
+            "AGREGADO"
+          ]
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0007": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 5,
+          "pred": 4
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "GROUP BY": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 4,
+          "gold": 5,
+          "pred": 4
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "GROUP BY": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 2
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 3,
+          "distinguidos": 3,
+          "no_distinguidos": []
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0008": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 4,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 4,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 2
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 6,
+          "distinguidos": 5,
+          "no_distinguidos": [
+            "PREDICADO"
+          ]
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0009": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 2,
+          "gold": 4,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 3,
+          "pred": 3
+        },
+        "GROUP BY": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 4,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 3,
+          "pred": 3
+        },
+        "GROUP BY": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 2
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 7,
+          "distinguidos": 7,
+          "no_distinguidos": []
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0010": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 2,
+          "gold": 4,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 4,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 2
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 2,
+          "distinguidos": 2,
+          "no_distinguidos": []
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0011": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 6,
+          "pred": 5
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "WHERE": {
+          "tp": 2,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 4,
+          "gold": 6,
+          "pred": 5
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "WHERE": {
+          "tp": 2,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 3,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 3
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 5,
+          "distinguidos": 5,
+          "no_distinguidos": []
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0012": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 5,
+          "pred": 4
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 2,
+          "gold": 4,
+          "pred": 4
+        },
+        "GROUP BY": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 4,
+          "gold": 5,
+          "pred": 4
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 2,
+          "gold": 4,
+          "pred": 4
+        },
+        "GROUP BY": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 2
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 7,
+          "distinguidos": 6,
+          "no_distinguidos": [
+            "PREDICADO"
+          ]
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0013": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 0,
+          "gold": 4,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 3,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 3,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 2,
+          "gold": 4,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 3,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 1,
+          "gold": 3,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 4
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 6,
+          "distinguidos": 6,
+          "no_distinguidos": []
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0014": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 1,
+          "gold": 4,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 1,
+          "gold": 3,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 2,
+          "gold": 4,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 1,
+          "gold": 3,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 2
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 7,
+          "distinguidos": 6,
+          "no_distinguidos": [
+            "PREDICADO"
+          ]
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0015": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 3,
+          "pred": 3
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 1,
+          "gold": 2,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 3,
+          "pred": 3
+        },
+        "GROUP BY": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 3,
+            "gold_coincide_con_esperado": true,
+            "ex": true,
+            "ex_contrato": true,
+            "motivo": "",
+            "filas_pred": 3
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 6,
+          "distinguidos": 6,
+          "no_distinguidos": []
+        },
+        "gold_consistente": true,
+        "ex": true,
+        "ex_contrato": true,
+        "estado": "EX_OK"
+      }
+    },
+    "BDEV2-0016": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 2,
+          "gold": 5,
+          "pred": 5
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "GROUP BY": {
+          "tp": 3,
+          "gold": 3,
+          "pred": 3
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 5,
+          "gold": 5,
+          "pred": 5
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 2,
+          "gold": 2,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "GROUP BY": {
+          "tp": 3,
+          "gold": 3,
+          "pred": 3
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": true,
+            "ex_contrato": false,
+            "motivo": "",
+            "filas_pred": 2
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 3,
+          "distinguidos": 2,
+          "no_distinguidos": [
+            "AGREGADO"
+          ]
+        },
+        "gold_consistente": true,
+        "ex": true,
+        "ex_contrato": false,
+        "estado": "EX_OK"
+      }
+    },
+    "BDEV2-0017": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 1
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 1,
+            "gold_coincide_con_esperado": true
+          },
+          {
+            "fixture": 1,
+            "filas_gold": 1,
+            "gold_coincide_con_esperado": true
+          }
+        ],
+        "error": {
+          "categoria": "SINTACTICO",
+          "motivo": "42601"
+        },
+        "discriminante": true,
+        "mutantes": {
+          "total": 12,
+          "distinguidos": 10,
+          "no_distinguidos": [
+            "PREDICADO",
+            "NULL"
+          ]
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "SINTACTICO"
+      }
+    },
+    "BDEV2-0018": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 3,
+          "gold": 5,
+          "pred": 4
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 3,
+          "pred": 3
+        },
+        "GROUP BY": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 4,
+          "gold": 5,
+          "pred": 4
+        },
+        "FROM": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 3,
+          "pred": 3
+        },
+        "GROUP BY": {
+          "tp": 2,
+          "gold": 3,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 2
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 8,
+          "distinguidos": 7,
+          "no_distinguidos": [
+            "PREDICADO"
+          ]
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0019": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 1,
+          "gold": 5,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 1,
+          "gold": 4,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 2,
+          "gold": 5,
+          "pred": 2
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 1
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 2,
+          "pred": 2
+        },
+        "GROUP BY": {
+          "tp": 1,
+          "gold": 4,
+          "pred": 1
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 3
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 5,
+          "distinguidos": 3,
+          "no_distinguidos": [
+            "BORDE",
+            "PREDICADO"
+          ]
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    },
+    "BDEV2-0020": {
+      "em_texto": false,
+      "em_estructural": false,
+      "prf_estricto": {
+        "SELECT": {
+          "tp": 2,
+          "gold": 9,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 0,
+          "gold": 1,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 3,
+          "pred": 3
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "prf_normalizado": {
+        "SELECT": {
+          "tp": 2,
+          "gold": 9,
+          "pred": 3
+        },
+        "FROM": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 1
+        },
+        "JOIN": {
+          "tp": 1,
+          "gold": 1,
+          "pred": 2
+        },
+        "WHERE": {
+          "tp": 0,
+          "gold": 3,
+          "pred": 3
+        },
+        "GROUP BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 2
+        },
+        "HAVING": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "ORDER BY": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        },
+        "CTE": {
+          "tp": 0,
+          "gold": 0,
+          "pred": 0
+        }
+      },
+      "ejecucion": {
+        "escenarios": [
+          {
+            "fixture": 0,
+            "filas_gold": 2,
+            "gold_coincide_con_esperado": true,
+            "ex": false,
+            "ex_contrato": false,
+            "motivo": "nº de columnas",
+            "filas_pred": 2
+          }
+        ],
+        "error": null,
+        "discriminante": true,
+        "mutantes": {
+          "total": 7,
+          "distinguidos": 6,
+          "no_distinguidos": [
+            "PREDICADO"
+          ]
+        },
+        "gold_consistente": true,
+        "ex": false,
+        "ex_contrato": false,
+        "estado": "RESULTADO_DISTINTO"
+      }
+    }
+  },
+  "procedencia": {
+    "label": "dev_base",
+    "manifest": null,
+    "manifest_sha256": null,
+    "huella_piloto_sha256": "bf81bb045caca862ec8a53bc38fa4e80bda48dfdc25114aba8f83710c7a5fa61",
+    "predicciones_sha256": "f091a5b8a34823b2e75f21906656fe7b1be8786d8f377e6d914f37ef3eaaa74b",
+    "modelo": {
+      "modelo": "base",
+      "base_model_id": "XGenerationLab/XiYanSQL-QwenCoder-7B-2504",
+      "base_model_revision": "681ba8b35480da7fd297b40fd3bb1e709148df2b",
+      "adaptador": null,
+      "semilla": 0,
+      "parametros_generacion": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 384,
+        "repetition_penalty": 1.0
+      },
+      "generation_config_sha256": "f6c137252c921118a05f5c6ccae2f1f6bf05e226c7a8d347ea749dc617510c6d",
+      "extraccion": "extract_sql_v1",
+      "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "versiones": {
+        "torch": "2.13.0+cu132",
+        "transformers": "5.17.0",
+        "peft": "0.21.0",
+        "bitsandbytes": "0.50.2"
+      }
+    },
+    "fecha_utc": "2026-11-08T21:09:00+00:00"
+  }
+}

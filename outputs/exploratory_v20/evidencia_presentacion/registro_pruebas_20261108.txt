@@ -1,0 +1,4 @@
+Registro de pruebas automáticas XiYanSQL — 2026-11-09T02:05Z — sin GPU; PostgreSQL no levantado (las pruebas que lo requieren se omiten)
+.................................s.......................... [ 90%]
+...s.................................                                    [100%]
+354 passed, 31 skipped, 12 subtests passed in 24.41s

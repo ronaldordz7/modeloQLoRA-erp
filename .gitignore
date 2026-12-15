@@ -21,7 +21,8 @@ __pycache__/
 # Artefactos de entrenamiento (publicados en Hugging Face:
 # https://huggingface.co/ronaldordz7/xiyansql-qlora-adapters)
 outputs/adapters/
-outputs/exploratory_v20/
+outputs/exploratory_v20/adapters/
+outputs/exploratory_v20/evidencia_presentacion/.ultima_captura
 outputs/logs/
 *.safetensors
 *.bin
