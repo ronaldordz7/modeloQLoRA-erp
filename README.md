@@ -89,7 +89,9 @@ Las dos versiones usan la misma receta que v1.7 (1 época, lote 1 × acumulació
 - El registro de cada entrenamiento está en `outputs/exploratory_v20/metrics/xiyansql_<versión>_struct_qv_constant_s42_exploratorio.json`. Incluye la configuración y su SHA-256, el SHA-256 de los datos y de los pesos, la semilla, los pasos, la pérdida media, el tiempo de cada paso, la VRAM y las versiones.
 - **La pérdida de cada paso no se conservó.** El script la muestra en consola, pero solo guarda la media.
 - **No hay pérdida de validación.** En v2.0x y v2.1 la configuración tiene `validation: null`. La selección se hizo con DEV20 y EVAL30 (EX, EM y F1), no con la pérdida.
-- Los pesos de v2.0x y v2.1 aún no están publicados en Hugging Face. El SHA-256 de `adapter_model.safetensors` de v2.1 es `a552f91aaa8bba2405835f31cbea71c58be503ce13e2549fd7b2c10165b518f8`.
+- Pesos publicados en Hugging Face:
+  - v2.0x: [`v2.0x_struct_qv_constant_s42`](https://huggingface.co/ronaldordz7/xiyansql-qlora-adapters/tree/main/v2.0x_struct_qv_constant_s42). SHA-256 de `adapter_model.safetensors`: `a767a89650a9617302d6a4b98a36749aad0b242d2a790db98ed9f943b81d717d`
+  - v2.1: [`v2.1_struct_qv_constant_s42`](https://huggingface.co/ronaldordz7/xiyansql-qlora-adapters/tree/main/v2.1_struct_qv_constant_s42). SHA-256 de `adapter_model.safetensors`: `a552f91aaa8bba2405835f31cbea71c58be503ce13e2549fd7b2c10165b518f8`
 
 ### Conclusiones
 
@@ -246,8 +248,9 @@ base = AutoModelForCausalLM.from_pretrained(
     base_id, quantization_config=BitsAndBytesConfig(load_in_4bit=True), device_map="auto"
 )
 model = PeftModel.from_pretrained(
-    base, "ronaldordz7/xiyansql-qlora-adapters", subfolder="v1.9_curated_candidate"
+    base, "ronaldordz7/xiyansql-qlora-adapters", subfolder="v2.1_struct_qv_constant_s42"
 )
+# Otras carpetas: v2.0x_struct_qv_constant_s42, v1.9_curated_candidate, v1.7_json_v10_balanced (la que usa el ERP), …
 ```
 
 Entrenar:
@@ -279,4 +282,4 @@ Pruebas:
 
 ## Licencia
 
-El código se distribuye bajo la licencia [MIT](LICENSE). Los datos sintéticos, las predicciones y las métricas del proyecto se distribuyen bajo [CC BY 4.0](LICENSE-DATA.md). El modelo base y los adaptadores publicados en Hugging Face tienen sus propias licencias; consúltalas en sus páginas.
+El código se distribuye bajo la licencia [MIT](LICENSE). Los datos sintéticos, las predicciones y las métricas del proyecto se distribuyen bajo [CC BY 4.0](LICENSE-DATA.md). Los pesos de los adaptadores publicados en [Hugging Face](https://huggingface.co/ronaldordz7/xiyansql-qlora-adapters) también se distribuyen bajo [MIT](LICENSE). El modelo base [`XGenerationLab/XiYanSQL-QwenCoder-7B-2504`](https://huggingface.co/XGenerationLab/XiYanSQL-QwenCoder-7B-2504) tiene su propia licencia (Apache-2.0); los adaptadores no incluyen sus pesos.
