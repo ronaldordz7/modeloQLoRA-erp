@@ -1,0 +1,246 @@
+{
+  "pregunta": "RQ1: ¿mejora el ajuste QLoRA la exactitud de ejecución (EX) del modelo base?",
+  "certificacion": "NO_CERTIFICADA (conjuntos exploratorios escritos por el autor)",
+  "conjuntos": {
+    "DEV20": {
+      "casos": 20,
+      "modelos": {
+        "Base": {
+          "EX": {
+            "aciertos": 3,
+            "tasa": 0.15,
+            "ic95_wilson": [
+              0.05236874548672649,
+              0.36041886664286427
+            ]
+          },
+          "discriminantes": 20,
+          "informe": "outputs/exploratory_v20/comparacion_v21_dev/metrics/dev_v2_exploratorio_eval_dev_base_20261108T210939Z.json",
+          "predicciones_sha256": "f091a5b8a34823b2e75f21906656fe7b1be8786d8f377e6d914f37ef3eaaa74b",
+          "parametros_generacion": {
+            "do_sample": false,
+            "num_beams": 1,
+            "max_new_tokens": 384,
+            "repetition_penalty": 1.0
+          },
+          "semilla": 0
+        },
+        "QLoRA v1.7": {
+          "EX": {
+            "aciertos": 7,
+            "tasa": 0.35,
+            "ic95_wilson": [
+              0.18119182312398308,
+              0.5671457249315559
+            ]
+          },
+          "discriminantes": 20,
+          "informe": "outputs/exploratory_v20/comparacion_v21_dev/metrics/dev_v2_exploratorio_eval_dev_v17_20261108T210942Z.json",
+          "predicciones_sha256": "bd1c51f2fe981f0e5f61811fd8da5667292f525626b04ef4ed430324deda02e4",
+          "parametros_generacion": {
+            "do_sample": false,
+            "num_beams": 1,
+            "max_new_tokens": 384,
+            "repetition_penalty": 1.0
+          },
+          "semilla": 0
+        },
+        "QLoRA v2.0x": {
+          "EX": {
+            "aciertos": 8,
+            "tasa": 0.4,
+            "ic95_wilson": [
+              0.21880653127178018,
+              0.6134185007652458
+            ]
+          },
+          "discriminantes": 20,
+          "informe": "outputs/exploratory_v20/comparacion_v21_dev/metrics/dev_v2_exploratorio_eval_dev_struct_20261108T210945Z.json",
+          "predicciones_sha256": "95204c67396d3f9eeed3d0b95f095976816355f3ef7abcb6afe73e36b58be1db",
+          "parametros_generacion": {
+            "do_sample": false,
+            "num_beams": 1,
+            "max_new_tokens": 384,
+            "repetition_penalty": 1.0
+          },
+          "semilla": 0
+        },
+        "QLoRA v2.1": {
+          "EX": {
+            "aciertos": 10,
+            "tasa": 0.5,
+            "ic95_wilson": [
+              0.2992980068701797,
+              0.7007019931298203
+            ]
+          },
+          "discriminantes": 20,
+          "informe": "outputs/exploratory_v20/comparacion_v21_dev/metrics/dev_v2_exploratorio_eval_dev_v21_20261108T210948Z.json",
+          "predicciones_sha256": "5d2dd1357c562d6411ee8b1a85500bf60c195473afee89ba92d79f749bc21e8b",
+          "parametros_generacion": {
+            "do_sample": false,
+            "num_beams": 1,
+            "max_new_tokens": 384,
+            "repetition_penalty": 1.0
+          },
+          "semilla": 0
+        }
+      },
+      "frente_al_base": {
+        "QLoRA v1.7": {
+          "casos": 20,
+          "delta_EX": 0.2,
+          "ic95_bootstrap": [
+            0.05,
+            0.4
+          ],
+          "solo_B_acierta": 4,
+          "solo_A_acierta": 0,
+          "mcnemar_p_exacto": 0.125
+        },
+        "QLoRA v2.0x": {
+          "casos": 20,
+          "delta_EX": 0.25,
+          "ic95_bootstrap": [
+            0.05,
+            0.5
+          ],
+          "solo_B_acierta": 6,
+          "solo_A_acierta": 1,
+          "mcnemar_p_exacto": 0.125
+        },
+        "QLoRA v2.1": {
+          "casos": 20,
+          "delta_EX": 0.35,
+          "ic95_bootstrap": [
+            0.1,
+            0.6
+          ],
+          "solo_B_acierta": 8,
+          "solo_A_acierta": 1,
+          "mcnemar_p_exacto": 0.0390625
+        }
+      }
+    },
+    "EVAL30": {
+      "casos": 30,
+      "modelos": {
+        "Base": {
+          "EX": {
+            "aciertos": 14,
+            "tasa": 0.4666666666666667,
+            "ic95_wilson": [
+              0.30232388795369436,
+              0.6385770050304025
+            ]
+          },
+          "discriminantes": 30,
+          "informe": "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_base_20261108T210940Z.json",
+          "predicciones_sha256": "7e3ea3a52ed19712e3115f62db1c676aa53fd1b1e0b286a36dc25a405a50d4ba",
+          "parametros_generacion": {
+            "do_sample": false,
+            "num_beams": 1,
+            "max_new_tokens": 384,
+            "repetition_penalty": 1.0
+          },
+          "semilla": 0
+        },
+        "QLoRA v1.7": {
+          "EX": {
+            "aciertos": 11,
+            "tasa": 0.36666666666666664,
+            "ic95_wilson": [
+              0.21873920712263448,
+              0.5448643648137528
+            ]
+          },
+          "discriminantes": 30,
+          "informe": "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_v17_20261108T210943Z.json",
+          "predicciones_sha256": "86548f68f2622f2185d5aa48a6a3e7d18a414fa5dc2460e45236157d3028647b",
+          "parametros_generacion": {
+            "do_sample": false,
+            "num_beams": 1,
+            "max_new_tokens": 384,
+            "repetition_penalty": 1.0
+          },
+          "semilla": 0
+        },
+        "QLoRA v2.0x": {
+          "EX": {
+            "aciertos": 16,
+            "tasa": 0.5333333333333333,
+            "ic95_wilson": [
+              0.3614229949695976,
+              0.6976761120463056
+            ]
+          },
+          "discriminantes": 30,
+          "informe": "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_struct_20261108T210946Z.json",
+          "predicciones_sha256": "7106c210bc81ced2a87ac5f242e344ab73de49014a3858cb67df293ec6e6be8f",
+          "parametros_generacion": {
+            "do_sample": false,
+            "num_beams": 1,
+            "max_new_tokens": 384,
+            "repetition_penalty": 1.0
+          },
+          "semilla": 0
+        },
+        "QLoRA v2.1": {
+          "EX": {
+            "aciertos": 20,
+            "tasa": 0.6666666666666666,
+            "ic95_wilson": [
+              0.4878005150467802,
+              0.8076950200327357
+            ]
+          },
+          "discriminantes": 30,
+          "informe": "outputs/exploratory_v20/eval_v21_extra/metrics/dev_v2_exploratorio_eval_eval30_v21_20261108T210949Z.json",
+          "predicciones_sha256": "fe70fde88567b471acc4acae5251875c8b0325e2dafb59d344a09604fb6d978b",
+          "parametros_generacion": {
+            "do_sample": false,
+            "num_beams": 1,
+            "max_new_tokens": 384,
+            "repetition_penalty": 1.0
+          },
+          "semilla": 0
+        }
+      },
+      "frente_al_base": {
+        "QLoRA v1.7": {
+          "casos": 30,
+          "delta_EX": -0.1,
+          "ic95_bootstrap": [
+            -0.23333333333333334,
+            0.0
+          ],
+          "solo_B_acierta": 0,
+          "solo_A_acierta": 3,
+          "mcnemar_p_exacto": 0.25
+        },
+        "QLoRA v2.0x": {
+          "casos": 30,
+          "delta_EX": 0.06666666666666667,
+          "ic95_bootstrap": [
+            -0.06666666666666667,
+            0.2
+          ],
+          "solo_B_acierta": 3,
+          "solo_A_acierta": 1,
+          "mcnemar_p_exacto": 0.625
+        },
+        "QLoRA v2.1": {
+          "casos": 30,
+          "delta_EX": 0.2,
+          "ic95_bootstrap": [
+            0.03333333333333333,
+            0.36666666666666664
+          ],
+          "solo_B_acierta": 7,
+          "solo_A_acierta": 1,
+          "mcnemar_p_exacto": 0.0703125
+        }
+      }
+    }
+  }
+}

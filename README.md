@@ -77,6 +77,20 @@ Prueba funcional de saldos contables (octubre 2026, 4 cuentas): v1.7, v1.8.3 y v
 
 Con solo 7 casos ninguna versión superaba con claridad a v1.7. Eso motivó el benchmark DEV20/EVAL30 y los datasets por familia de v2.0x (635 ejemplos) y v2.1.
 
+### Datos y registro de entrenamiento de v2.0x y v2.1
+
+Las dos versiones usan la misma receta que v1.7 (1 época, lote 1 × acumulación 4, lr 1e-4 constante, semilla 42) y se entrenaron desde el modelo base.
+
+| Versión | Ejemplos de entrenamiento | Archivo de entrenamiento | Pasos | Pérdida media de entrenamiento | Duración |
+|---|---:|---|---:|---:|---:|
+| v2.0x | **635** (400 de v1.7 + 235 por familia) | `data/candidates/v2.0_struct_exploratory/train_v17_400_mas_235.jsonl` | 159 | 0.1326 | 86 min |
+| v2.1 | **784** (635 de v2.0x + 149 semánticos validados en PostgreSQL) | `data/candidates/v2.1_struct_exploratory/train_v20x_635_mas_149.jsonl` | 196 | 0.1158 | 101 min |
+
+- El registro de cada entrenamiento está en `outputs/exploratory_v20/metrics/xiyansql_<versión>_struct_qv_constant_s42_exploratorio.json`. Incluye la configuración y su SHA-256, el SHA-256 de los datos y de los pesos, la semilla, los pasos, la pérdida media, el tiempo de cada paso, la VRAM y las versiones.
+- **La pérdida de cada paso no se conservó.** El script la muestra en consola, pero solo guarda la media.
+- **No hay pérdida de validación.** En v2.0x y v2.1 la configuración tiene `validation: null`. La selección se hizo con DEV20 y EVAL30 (EX, EM y F1), no con la pérdida.
+- Los pesos de v2.0x y v2.1 aún no están publicados en Hugging Face. El SHA-256 de `adapter_model.safetensors` de v2.1 es `a552f91aaa8bba2405835f31cbea71c58be503ce13e2549fd7b2c10165b518f8`.
+
 ### Conclusiones
 
 - **El fine-tuning aporta.** v2.1 mejora a la base en EX (+20 pp y +35 pp) y en F1 por componentes (+30 pp en EVAL30).
@@ -197,7 +211,7 @@ Hubo 6 casos que empeoraron y 1 que mejoró, sobre todo por columnas y orden dis
 | `data/` | Datasets: `raw/`, `gold/`, `processed/`, `candidates/`, `benchmarks/` |
 | `audits/` | Revisiones, procedencia y decisiones por versión |
 | `outputs/metrics/` | Métricas de entrenamiento y evaluación (v1.6.3 → v2.0) |
-| `outputs/exploratory_v20/` | Resultados v2.0x/v2.1: predicciones, métricas DEV20/EVAL30, TS/VES, informe OE2 y análisis |
+| `outputs/exploratory_v20/` | Resultados v2.0x/v2.1: predicciones, métricas DEV20/EVAL30, TS/VES, informe OE2, salidas por pregunta de RQ1 (`rq1/`) y análisis |
 | `tests/` | Pruebas con `pytest` |
 | `docs/` | Protocolos de benchmark, decisiones de datasets y notas por versión (`docs/historial/`) |
 | `docs/erp_modelo_r/` | Informes de la integración en el ERP: benchmark 350, 7 corridas de estabilidad, reservados, v1.7 vs v2.1, definiciones y mejora de noviembre |
@@ -248,6 +262,16 @@ Pruebas:
 ./venvQLoRA/bin/python -m pytest tests/
 ```
 
+## Reproducibilidad
+
+| Qué | Cómo |
+|---|---|
+| Versiones exactas | [`requirements-lock.txt`](requirements-lock.txt): Python 3.12.3, torch 2.13.0+cu132, transformers 5.17.0, peft 0.21.0, bitsandbytes 0.50.2 |
+| Decodificación | Voraz en todas las evaluaciones: `do_sample=False`, `num_beams=1`, `max_new_tokens=384`. No hay muestreo, así que la temperatura no se aplica. Semilla `0`, registrada en cada `.meta.json` de `predictions/` |
+| Entrenamiento | Semilla `42` (`configs/*.yaml`) |
+| **RQ1** (efecto del ajuste QLoRA frente al modelo base) | `./venvQLoRA/bin/python src/evaluation/rq1_por_pregunta.py`. No necesita GPU. Lee las predicciones versionadas y escribe [`outputs/exploratory_v20/rq1/`](outputs/exploratory_v20/rq1/): `rq1_por_pregunta.csv` (una fila por pregunta y modelo, con SQL Gold, SQL del modelo, EX y EM) y `rq1_resumen.json` (ΔEX, IC95 bootstrap con 10 000 remuestreos y semilla 0, McNemar exacto) |
+| Asistente híbrido (Modelo R) por caso | En el repositorio del ERP: `eval/sql/results/publicado/modelo_r_350_estabilidad/` (7 corridas × 350 casos, con EX, TS, VES y SQL por caso). Guía completa: `ai-service/docs/REPRODUCIR_EVALUACION.md` |
+
 ## Seguridad
 
 - Los scripts de evaluación por ejecución usan **solo** `DATABASE_URL_READONLY`, transacciones `READ ONLY` y `statement_timeout`.
@@ -255,4 +279,4 @@ Pruebas:
 
 ## Licencia
 
-[Apache-2.0](LICENSE). El modelo base tiene su propia licencia; consúltala en su página de Hugging Face.
+El código se distribuye bajo la licencia [MIT](LICENSE). Los datos sintéticos, las predicciones y las métricas del proyecto se distribuyen bajo [CC BY 4.0](LICENSE-DATA.md). El modelo base y los adaptadores publicados en Hugging Face tienen sus propias licencias; consúltalas en sus páginas.
