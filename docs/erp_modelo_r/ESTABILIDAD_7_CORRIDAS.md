@@ -1,5 +1,7 @@
 # Estabilidad de Modelo R (benchmark congelado de 350; evaluación histórica y de regresión)
 
+**Configuración evaluada (1-12-2026):** perfil `final` del ERP (`ai-service/scripts/perf/perfiles_modelo_r.json`, commit `9dd6129`, del 30-11), aplicado por `ejecutar_corrida.ps1`. Es la consolidada, más las reglas semánticas del 29-11 (`AI_ROBUST=claves,estados,sin_movimientos,metricas,empates`), más «definiciones» del 30-11 (`pedidos,inventario,jerarquia,periodos,pronosticos`). No es la configuración B del 29-11 (consolidada + `AI_ROBUST` sin definiciones; EX 82,29 % en una corrida). QLoRA v1.7, réplica congelada de PostgreSQL 16 en solo lectura, intérprete OpenAI con `reasoning effort = low`.
+
 | Corrida | EX oficial | EX réplica | VES | R-VES | TS | p50 ms* | p95 ms* | Rechazos | HTTP≠200 | Llamadas | Tokens ent./sal. | Costo US$ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | corrida_1 | 82.0 | 84.0 | 81.58 | 77.37 | 66.29 | 8924 | 14005 | 17 | 0 | 350 | 1653139/128410 | 0.25247079 |

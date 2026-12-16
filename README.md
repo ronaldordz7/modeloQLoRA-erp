@@ -137,6 +137,11 @@ Cada componente se activa con banderas (`AI_METRICS_CATALOG`, `AI_RAG_INTERPRETE
 | 25-11 | Mejora contable (catálogo, año, reparación, explicación) | 47.43 % | 48.20 | 32.00 % |
 | 26-11 | Estrategia D: RAG v2.1 en el intérprete | 63.71 % | 64.95 | 40.57 % |
 | **26-11** | **Configuración consolidada** | **83.14 %** (291/350) | **83.80** | **50.29 %** |
+| 29-11 | Consolidada, repetida sobre la réplica congelada de la base (A′) | 82.00 % | 83.41 | 51.14 % |
+| 29-11 | + reglas semánticas (`AI_ROBUST`: claves, estados, sin movimientos, métricas, empates) (B) | 82.29 % | 81.74 | 66.86 % |
+| **01-12** | **Configuración final** = B + «definiciones» del 30-11; media ± DE de 7 corridas (ver abajo) | **81.88 % ± 0.99** | **81.52** | **66.78 %** |
+
+Desde el 29-11 las corridas se hacen sobre una réplica congelada de la base, porque el 26-11 se registraron datos nuevos en Neon. Por eso las cifras del 29-11 en adelante no se comparan directamente con las del 26-11.
 
 Frente a la corrida inicial: **135 casos mejoran y 4 empeoran** (McNemar exacto, p = 4·10⁻³⁵).
 
@@ -146,6 +151,8 @@ Por dificultad: Fácil 88/90 · Media 162/190 · Difícil 41/70.
 ### Estabilidad: 7 corridas independientes
 
 Como el intérprete de OpenAI no es determinista, se repitió el benchmark de 350 siete veces con la configuración final ([`ESTABILIDAD_7_CORRIDAS.md`](docs/erp_modelo_r/ESTABILIDAD_7_CORRIDAS.md)).
+
+**Configuración de las 7 corridas (1-12-2026):** perfil `final` de `ai-service/scripts/perf/perfiles_modelo_r.json` en el ERP (commit `9dd6129`, del 30-11). Es la consolidada, más las reglas semánticas del 29-11 (`AI_ROBUST=claves,estados,sin_movimientos,metricas,empates`), más el componente «definiciones» del 30-11, que añade a `AI_ROBUST` las opciones `pedidos,inventario,jerarquia,periodos,pronosticos`. **No es la configuración B del 29-11**, que se midió en una sola corrida (EX 82.29 %).
 
 | Corrida | EX oficial | EX réplica | VES | R-VES | TS | p50 (ms)* | p95 (ms)* | Rechazos |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
